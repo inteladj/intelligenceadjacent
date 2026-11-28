@@ -17,9 +17,12 @@ episode: "IA-006"
 severity: High
 status: under investigation
 pillar: Incidents
-updated: 2026-11-27
+updated: 2026-11-28
 draft: false
 corrections:
+  - date: 2026-11-28
+    change: "Update: AP, citing one person familiar who was not authorized to speak publicly, reported that the Cloud One intrusion happened in early 2026, was a \"minor nuisance,\" affected no mission-critical or classified systems, and was mitigated by the Pentagon's Cyber Defense Command. The White House National Security Council and Homeland Security Council are investigating. PBS NewsHour reported that a US official confirmed the breach, said it was earlier this year, and said it was mitigated with no interruptions. That contrasts with Reuters' earlier report that the intrusion was found during upgrade work in the past month: officials now place the intrusion itself earlier in the year. The Air Force still declines to comment. No on-record Defense Department statement and no attribution."
+    reason: "New reporting. Sources: AP via KARE 11, https://www.kare11.com/article/news/nation-world/hackers-got-into-the-air-force-cloud-computing-system/507-78622b71-2b45-4e20-9602-c7eeddee274e ; PBS NewsHour, https://x.com/NewsHour/status/2126786791076143433"
   - date: 2026-11-27
     change: "Update: Air Force Cloud One is now reported by Reuters and confirmed by a US official to NBC News (published Nov 27, 2026, 15:28 UTC). The Air Force still does not comment. No timing, scope, attribution or link to the other incidents has been confirmed. The Air Force has not confirmed it on the record."
     reason: "New reporting. Source: NBC News, https://www.nbcnews.com/news/us-news/hackers-attack-penetrate-air-forces-computing-platform-rcna611559"
@@ -56,6 +59,8 @@ Two things are not on the record at all. No official source has linked these inc
 | Nov 27, 2026, about 11:00 | Reuters publishes its Cloud One exclusive | Reported | Reuters |
 | Nov 27, 2026, 12:40 | FinCEN alert still live; no CISA advisory on any of the four incidents | Checked | FinCEN, CISA |
 | Nov 27, 2026, 15:28 | NBC News reports that a US official confirmed the Cloud One hack, without details on timing or impact. The Air Force again declines to comment on specific systems. | Reported; confirmed by a US official | NBC News |
+| Nov 28, 2026, 17:59 | AP reports, citing one person familiar who was not authorized to speak publicly, that the Cloud One intrusion happened in early 2026, was a "minor nuisance," affected no mission-critical or classified systems, and was mitigated by the Pentagon's Cyber Defense Command. The White House National Security Council and Homeland Security Council are investigating. The Air Force declines to comment on specific systems. | Reported | AP |
+| Nov 28, 2026, 21:14 | PBS NewsHour reports that a US official confirmed the Cloud One breach, said the intrusion was earlier this year, and said it was mitigated with no interruptions. | Reported | PBS NewsHour |
 
 ## Scope: what each agency has and hasn't said
 
@@ -68,7 +73,7 @@ Two things are not on the record at all. No official source has linked these inc
 | FinCEN | **Confirmed** | Alert, relief order, spokesperson | Attacker, entry point, start date, data touched, restoration date |
 | CIA and ODNI open-source intelligence system | **Reported** | ODNI official: no disruptions to critical capabilities or classified systems. CIA declined to comment. | Scope, timing, data, attacker; whether resolved (sources disagree) |
 | NGA | **Reported** (two outlets) | NGA did not respond to the NYT. A Defense Department official told CNN the department does not comment on the status of its networks or systems. | Everything beyond what two NYT sources and one CNN source said: what NGA data or systems were involved, and when |
-| Air Force Cloud One | **Reported** by Reuters; confirmed by a US official to NBC News | Air Force declined to comment on specific systems | Timing, vulnerability, attacker, how far they got, whether data was stolen, any link to the other incidents |
+| Air Force Cloud One | **Reported** by Reuters, AP and PBS NewsHour; a US official confirmed the breach to NBC News and to PBS NewsHour | Air Force declined to comment on specific systems. No on-record Defense Department statement. | A precise date, the vulnerability, the attacker, whether data was stolen, any official link to the other incidents |
 
 ## What's known, incident by incident
 
@@ -90,13 +95,19 @@ The only on-record statement came from an ODNI official, who told CNN and the NY
 
 The NYT reported that NGA was also affected, according to two of its sources. NGA did not respond to the NYT. CNN updated its report on Nov 25, 2026 at 20:40 UTC: two of its sources said a Defense Department agency was also affected, and one of them identified it as NGA. Asked about NGA, a Defense Department official told CNN that "as a matter of policy, the Department does not comment on the status of its networks or systems." That is not a confirmation or a denial. NGA is now reported by two outlets with their own sources, and it is still unconfirmed. It remains the least detailed item on this page: neither outlet says what NGA data or systems were involved, or when.
 
-### Air Force Cloud One (reported; confirmed by a US official to NBC News)
+### Air Force Cloud One (reported; a US official confirmed it to NBC News and PBS NewsHour)
 
 > **Update (Nov 27, 2026):** At 15:28 UTC, NBC News reported that a US official confirmed the hack of Cloud One. The official gave no details on timing or impact. The Air Force still does not comment on specific networks and systems. Nothing about timing, scope, attribution or a link to the other incidents has been confirmed. ([NBC News](https://www.nbcnews.com/news/us-news/hackers-attack-penetrate-air-forces-computing-platform-rcna611559))
+
+> **Update (Nov 28, 2026):** The Associated Press, citing one person familiar with the incident who was not authorized to speak publicly, reported that the Cloud One intrusion happened in early 2026, was a "minor nuisance," affected no mission-critical or classified systems, and was mitigated by the Pentagon's Cyber Defense Command. The White House National Security Council and Homeland Security Council are investigating, the person said. PBS NewsHour reported that a US official confirmed the breach, said the intrusion was earlier this year, and said it was mitigated with no interruptions. That timing contrasts with Reuters' earlier report that the intrusion was found during upgrade work in the past month: officials now place the intrusion itself earlier in the year. The Air Force still declines to comment on specific systems. There is no on-record Defense Department statement and no attribution. ([AP, via KARE 11](https://www.kare11.com/article/news/nation-world/hackers-got-into-the-air-force-cloud-computing-system/507-78622b71-2b45-4e20-9602-c7eeddee274e), [PBS NewsHour](https://x.com/NewsHour/status/2126786791076143433))
 
 Reuters reported at about 11:00 UTC on Nov 27, 2026 that hackers had breached Cloud One, citing three people familiar with the matter (five anonymous sources in total contributed details). Per Reuters, Cloud One started in 2017 and combines cloud resources from Microsoft, Amazon, Oracle and Alphabet. It runs applications for personnel, pay, logistics and maintenance, including a command and control system that collates air defense radar feeds and a system that tracks munitions across more than 200 Air Force locations.
 
 The intrusion was discovered "within the past month or so" during upgrade work, two sources said. One source said the attackers exploited a software vulnerability to reach the control plane, and compared that access to a universal remote. Reuters could not identify the vulnerability, the attacker, the scope, or whether data was stolen. Per Reuters' sources, Cyber Command was called in to assess the damage, back-office migrations were paused, updates to running applications were blocked and some users lost admin rights. The Air Force told Reuters it "does not comment on the security posture, vulnerabilities or operational status of specific networks and systems." No CVE has been tied to this report.
+
+On Nov 28, 2026, AP and PBS NewsHour reported further details, still from unnamed officials rather than an on-record Air Force or Defense Department statement. AP, citing one person familiar who was not authorized to speak publicly, said the intrusion happened in early 2026, was a "minor nuisance," did not affect mission-critical or classified systems, and had been mitigated by the Pentagon's Cyber Defense Command. The same person said the White House National Security Council and Homeland Security Council are investigating. PBS NewsHour reported at 21:14 UTC that a US official confirmed the breach, said the intrusion took place earlier this year, and said it was mitigated with no interruptions.
+
+Those later accounts still leave a gap with Reuters' Nov 27 reporting. Reuters' sources said the intrusion was discovered "within the past month or so" during upgrade work. Officials, as reported on Nov 28, now place the intrusion itself earlier in the year. A discovery date and an intrusion date are not the same thing, and neither has been confirmed on the record by the Air Force or the Defense Department. The Air Force still declines to comment on specific systems. No official source has named an attacker or linked Cloud One to the other incidents on this page.
 
 ## Detection and response: what the record supports
 
@@ -145,7 +156,7 @@ Questions that would change this page:
 - **FinCEN:** which systems were reached, how, since when, and whether the Nov 18 filing disruption and the intrusion share a cause.
 - **The intelligence system:** an on-record confirmation from the CIA or ODNI, what data was exposed, and whether the issue is resolved.
 - **NGA:** a statement from NGA or the Defense Department, and what NGA data or systems were involved.
-- **Cloud One:** an on-record Air Force or Defense Department confirmation (the NBC News confirmation came from a US official who was not named), the vulnerability involved, the discovery date, and whether data left the platform.
+- **Cloud One:** an on-record Air Force or Defense Department confirmation (US officials have confirmed the breach to NBC News and PBS NewsHour, but neither agency has spoken on the record), a precise date, the vulnerability involved, and whether data left the platform.
 - **All four:** any official attribution, any official link between them, and any CISA advisory with indicators defenders can use.
 
 If any of these get answered, this page is updated first and the change is logged below with a UTC timestamp.
@@ -173,15 +184,18 @@ If any of these get answered, this page is updated first and the change is logge
 11. The Verge, "US financial crimes bureau discloses 'cybersecurity incident'" (Nov 25, 2026, 01:00 UTC). https://www.theverge.com/policy/1041957/fincen-treasury-cybersecurity-incident
 12. CISA, news and cybersecurity advisories listings (checked Nov 27, 2026, 12:50 UTC). https://www.cisa.gov/news-events/cybersecurity-advisories
 13. NBC News, "Hackers attack and penetrate Air Force's computing platform" (Nov 27, 2026, 15:28 UTC). https://www.nbcnews.com/news/us-news/hackers-attack-penetrate-air-forces-computing-platform-rcna611559
+14. Associated Press, "Hackers got into the Air Force cloud computing system but critical parts not impacted" (Nov 28, 2026, 17:59 UTC; via KARE 11). https://www.kare11.com/article/news/nation-world/hackers-got-into-the-air-force-cloud-computing-system/507-78622b71-2b45-4e20-9602-c7eeddee274e
+15. PBS NewsHour, post on the Cloud One breach (Nov 28, 2026, 21:14 UTC). https://x.com/NewsHour/status/2126786791076143433
 
 ## Corrections log
 
 | Date | Change | Reason |
 |---|---|---|
+| Nov 28, 2026 | Update: AP, citing one person familiar who was not authorized to speak publicly, reported that the Cloud One intrusion happened in early 2026, was a "minor nuisance," affected no mission-critical or classified systems, and was mitigated by the Pentagon's Cyber Defense Command. The White House National Security Council and Homeland Security Council are investigating. PBS NewsHour reported that a US official confirmed the breach, said it was earlier this year, and said it was mitigated with no interruptions. That contrasts with Reuters' earlier report that the intrusion was found during upgrade work in the past month: officials now place the intrusion itself earlier in the year. The Air Force still declines to comment. No on-record Defense Department statement and no attribution. | New reporting ([AP, via KARE 11](https://www.kare11.com/article/news/nation-world/hackers-got-into-the-air-force-cloud-computing-system/507-78622b71-2b45-4e20-9602-c7eeddee274e), [PBS NewsHour](https://x.com/NewsHour/status/2126786791076143433)) |
 | Nov 27, 2026 | Update: Air Force Cloud One is now reported by Reuters and confirmed by a US official to NBC News (Nov 27, 2026, 15:28 UTC). The Air Force still does not comment. No timing, scope, attribution or link to the other incidents has been confirmed. | New reporting ([source](https://www.nbcnews.com/news/us-news/hackers-attack-penetrate-air-forces-computing-platform-rcna611559)) |
 | Nov 27, 2026 | NGA is now reported by two outlets, not one. CNN's updated English report (Nov 25, 2026, 20:40 UTC) says two of its sources said a Defense Department agency was affected and one named NGA; a Defense Department official declined to comment. Removed the claims that no second outlet had its own sourcing and that CNN's report did not mention NGA. Corrected the CNN timeline entry (English report first posted Nov 24, 2026, 21:53 UTC; 02:50 UTC on Nov 25 was the Spanish edition). NGA remains unconfirmed. Re-checked Nov 27, 2026, 15:33 UTC: no official status change. | We had read CNN's Spanish edition, which does not include the NGA line ([source](https://cbs58.com/news/cia-hit-by-hack-impacting-unclassified-information)) |
 | Nov 27, 2026 | Page created. Status of every item as of Nov 27, 2026, 12:50 UTC; re-checked 13:50 UTC, unchanged. | Initial publication |
 
 ## About this page
 
-Last updated Nov 27, 2026. Facts were checked against primary sources on Nov 27, 2026, last at 15:33 UTC; Cloud One re-checked against NBC News at 17:29 UTC. If a source changes, we update this page and log it above.
+Last updated Nov 28, 2026. Facts were checked against primary sources on Nov 27, 2026, last at 15:33 UTC; Cloud One was re-checked against NBC News at 17:29 UTC on Nov 27, and against AP (via KARE 11) and PBS NewsHour at 21:22 UTC on Nov 28, 2026. If a source changes, we update this page and log it above.

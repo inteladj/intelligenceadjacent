@@ -27,6 +27,9 @@ updated: 2026-12-01
 draft: false
 corrections:
   - date: 2026-12-01
+    change: Added CISA's Nov 30, 2026 alert on agentic offensive frameworks.
+    reason: New official source
+  - date: 2026-12-01
     change: Page reformatted to the standard notes template; no factual changes.
     reason: Formatting only
   - date: 2026-11-27
@@ -38,7 +41,7 @@ corrections:
 
 ## TL;DR
 
-- **What:** In one week, four primary sources described attackers using AI to move faster through systems they could already reach.
+- **What:** In one week, four primary sources described attackers using AI to move faster through systems they could already reach. On Nov 30, 2026, CISA said it has observed and responded to numerous incidents involving agentic offensive frameworks in the United States.
 - **Status:** The confirmed entry points were internet-facing systems. Most had a known fix or a password that should not have worked. MiCollab was the exception: a zero-day, per Accenture.
 - **Do this now:** Cut exposure, patch internet-facing systems fast, and watch for machine-speed behavior.
 - **The contrast:** People assume AI attacks need AI defenses. What's true is the same basics: less exposure, faster patching, MFA, least privilege, and logs that live somewhere the attacker cannot edit.
@@ -48,8 +51,9 @@ corrections:
 - **Switzerland and Italy.** The Swiss NCSC confirmed its first AI-agent attacks, and says every case it knows of ended in a successful compromise. CSIRT Italia named four agent frameworks seen in real campaigns.
 - **ARTEX.** Microsoft says many threat actors have abused the ARTEX framework, and names six, state-sponsored and financially motivated, that it has seen integrating it into their tooling.
 - **Check Point.** GreyNoise found a campaign against at least 22 organizations through 24 Check Point Security Management Servers, using a flaw patched in July 2026. GreyNoise believes the actor used LLMs and agentic systems.
+- **CISA.** On Nov 30, 2026, CISA said it has observed and responded to numerous incidents involving agentic offensive frameworks, including ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, across federal civilian agencies, state, local, tribal, and territorial governments, and critical infrastructure organizations.
 
-The pattern is the point. None of these sources describes a new attack technique.
+The pattern is the point. None of these sources describes a new attack technique. CISA says the same: AOFs do not change the tactics, techniques, and procedures attackers use, or the vulnerabilities they target. They change speed and scale.
 
 | 32 minutes | 24 servers | About 2x |
 | --- | --- | --- |
@@ -66,6 +70,8 @@ The pattern is the point. None of these sources describes a new attack technique
 
 All times UTC. Dates are when the source says the event happened, not when it was reported.
 
+> **Update (Dec 1, 2026):** On Nov 30, 2026, CISA published an alert, "Defending Against Malicious Use of Agentic Offensive Frameworks." CISA says it has observed cyber threat actors using agentic offensive frameworks (AOFs) such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI. As of November 2026, CISA has observed and responded to numerous incidents involving AOFs in the United States across Federal Civilian Executive Branch agencies; state, local, tribal, and territorial governments; and critical infrastructure organizations. CISA says AOFs do not change the tactics, techniques, and procedures attackers use, or the vulnerabilities they target. They increase the speed and scale of intrusions, including how many organizations are targeted and how many attack paths are tried. CISA does not name victims or attribute the activity. ([CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks))
+
 | Time (UTC) | Event | Who says so |
 | --- | --- | --- |
 | Jul 22, 2026 | Check Point ships a Jumbo hotfix for CVE-2026-16232 and notes in-the-wild use against "a handful of customers". CISA adds it to KEV the same day. | Check Point, CISA |
@@ -81,6 +87,7 @@ All times UTC. Dates are when the source says the event happened, not when it wa
 | Nov 24, 2026 | The Swiss NCSC confirms first AI-agent attacks. Mitel revises its advisory to 2.0. | NCSC, Mitel |
 | Nov 25, 2026 | Microsoft publishes its ARTEX defender guide. CISA adds all five MiCollab CVEs to KEV at 19:48 UTC. | Microsoft, CISA |
 | Nov 28, 2026 | KEV due date for four MiCollab CVEs. CVE-2026-133311 is due Dec 9, 2026. | CISA |
+| Nov 30, 2026 | CISA publishes "Defending Against Malicious Use of Agentic Offensive Frameworks." CISA says it has observed and responded to numerous incidents involving AOFs, including ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, across federal civilian agencies, state, local, tribal, and territorial governments, and critical infrastructure organizations in the United States. | CISA |
 
 ## Scope and impact
 
@@ -91,6 +98,7 @@ What each source actually says about scale:
 - **The Swiss NCSC** reports attacks across at least two sectors, including critical infrastructure operators. It does not name the sectors.
 - **CSIRT Italia** describes "mass compromise campaigns" in Italy. It does not give a count.
 - **Microsoft** says many threat actors have abused ARTEX, and names six: Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon.
+- **CISA** says that, as of November 2026, it has observed and responded to numerous incidents involving AOFs in the United States across federal civilian agencies, state, local, tribal, and territorial governments, and critical infrastructure organizations. CISA does not name the organizations, give a count, or attribute the activity.
 
 What nobody has confirmed: any victim names, the actor behind the MiCollab or GT13 activity, or any link between those two campaigns and ARTEX.
 
@@ -142,6 +150,8 @@ Microsoft is blunt that ARTEX "does not introduce new attack techniques" and, by
 
 CSIRT Italia saw four frameworks in real campaigns: ARTEX, CyberStrikeAI, DeepSeek Harness (Red Team) and PentAGI. Its write-up of DeepSeek Harness describes a built-in system prompt that frames attacks as a scored team exercise to get past model guardrails. It also describes a coordinator agent that hands work to five specialist agents.
 
+On Nov 30, 2026, CISA named five frameworks it has seen used in incidents: ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI. CISA describes AOFs as large language model-driven offensive frameworks that use agents to automate stages of offensive activity.
+
 ### Check Point GT13
 
 CVE-2026-16232 is an authentication bypass in the SmartConsole login using an application token. Check Point rates it CVSS 9.3. Check Point says exploitation needs the Management Server reachable from the internet without Trusted Client restrictions.
@@ -182,26 +192,26 @@ artex-enrich/*
 norma/*
 ```
 
-Behavioral signals that all four primaries point to:
+Behavioral signals that the primary sources point to:
 
-- **Machine-speed bursts.** Many varied requests in a short window, with retries of the same technique, then an immediate jump to the next stage (Microsoft).
+- **Machine-speed bursts.** Many varied requests in a short window, with retries of the same technique, then an immediate jump to the next stage (Microsoft). CISA also says to monitor for high-volume bursts of activity, and for disabled security tools, consistent with AOF-enabled compromise.
 - **Web server processes spawning shells.** Watch for new script files in upload directories, and short-lived web shells with incrementing names (Microsoft).
-- **Outbound traffic from servers to places they never talk to.** That covers AI platforms, tunnels, webhook services and out-of-band testing domains (CSIRT Italia, Accenture).
+- **Outbound traffic from servers to places they never talk to.** That covers AI platforms, tunnels, webhook services and out-of-band testing domains (CSIRT Italia, Accenture). CISA also says to examine outgoing traffic that deviates from a system's normal operations, because AOFs may connect to external services while exploiting vulnerabilities or exfiltrating data.
 - **A service account behaving like a person in a hurry.** MiCollab's LDAP connector authenticated to many domain controllers and requested bursts of RC4 Kerberos tickets (Accenture).
-- **Logs that shrink.** Compare local logs with proxy, WAF and gateway logs (Accenture).
+- **Logs that shrink.** Compare local logs with proxy, WAF and gateway logs (Accenture). CISA says to collect and offload security and operational logs to a separate SIEM that defenders monitor and protect from tampering.
 
 ## Protect yourself roadmap
 
 ### Individuals and families
 
-- Turn on MFA or a passkey for your work email and VPN if your employer offers it. The Swiss NCSC lists this as a core defense.
+- Turn on MFA or a passkey for your work email and VPN if your employer offers it. The Swiss NCSC lists this as a core defense. CISA recommends phishing-resistant MFA and dropping legacy authentication methods.
 - Expect convincing follow-on phishing after any breach notice from your employer or a vendor. Verify through a channel you already know.
 - If you run a home lab or self-hosted service, take its admin pages off the open internet.
 
 ### Small business
 
-- **Find what is exposed.** List every admin page, VPN, phone system and file server reachable from the internet. CISA's free Cyber Hygiene scanning helps eligible US organizations.
-- **Patch the exposed list first.** The Swiss NCSC's bar is critical internet-facing fixes within 24 hours.
+- **Find what is exposed.** List every admin page, VPN, phone system and file server reachable from the internet. CISA's free Cyber Hygiene scanning helps eligible US organizations. CISA also says to limit internet-facing assets, and to use compensating controls where the exposure cannot be removed.
+- **Patch the exposed list first.** The Swiss NCSC's bar is critical internet-facing fixes within 24 hours. CISA says to apply updates promptly, prioritize the highest-risk vulnerabilities, and, if you cannot patch immediately, remove the asset or add compensating controls.
 - **Kill default and reused passwords** on anything exposed. Agents try those first.
 - **If you run MiCollab:** apply Mitel's patch or restrict external access to AWV. Ask your Mitel partner to check for compromise, not just version.
 
@@ -220,7 +230,13 @@ Behavioral signals that all four primaries point to:
 - **Everywhere:**
   - baseline how fast your admin and service identities normally act
   - alert on bursts
-  - send logs off-host
+  - send logs off-host. CISA says to centralize security and operational logs in a separate SIEM that you monitor and protect from tampering
+  - adopt phishing-resistant MFA and eliminate legacy authentication methods (CISA)
+  - apply least privilege, including for public-facing appliances and service principals (CISA)
+  - segment networks so a compromise is harder to spread (CISA)
+  - write and rehearse incident response playbooks for AOF-enabled incidents, including public-facing exploitation, identity compromise, API authorization abuse, and exposure of secrets or credentials (CISA)
+  - designate authorized owners to carry out preapproved, tested containment steps (CISA)
+  - practice forensic collection so you can preserve evidence quickly, including support bundles, disk images, files, and memory captures (CISA)
   - consider deception (decoys, tarpits, honeytokens), which Microsoft says reduced attack traffic reaching real assets in its testing
 
 ### What not to panic about
@@ -241,6 +257,7 @@ The AI part of each story comes with a different level of certainty:
 - **GreyNoise believes** agentic systems were involved, alongside hands-on-keyboard work.
 - **The Swiss NCSC** says it confirmed AI-agent use in the cases it knows of.
 - **Microsoft** names six actors it has seen integrating ARTEX.
+- **CISA** says it has observed and responded to numerous incidents involving AOFs, and names five frameworks: ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI. It does not name victims or attribute the activity.
 
 None of these sources ties the MiCollab or Check Point activity to ARTEX or to each other.
 
@@ -250,6 +267,7 @@ Microsoft and CSIRT Italia both frame these tools as dual-use. They are the same
 
 ## Free tools, trainings, and runbooks
 
+- [CISA, Defending Against Malicious Use of Agentic Offensive Frameworks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks): Nov 30, 2026 alert on AOFs, with recommended actions for reducing exposure, improving detection, and rehearsing incident response
 - [CISA Cyber Hygiene Services](https://www.cisa.gov/cyber-hygiene-services): free external vulnerability scanning for eligible US organizations
 - [UK NCSC 10 Steps to Cyber Security](https://www.ncsc.gov.uk/collection/10-steps)
 - [Microsoft: automatic attack disruption](https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption)
@@ -264,6 +282,7 @@ Microsoft and CSIRT Italia both frame these tools as dual-use. They are the same
 - [Mitel, MISA-2026-0012](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012), Nov 16, 2026, rev 2.0 Nov 24, 2026. Used for: the five AWV flaws, the patch date, and the note that chaining them can amplify their impact.
 - [Accenture APEX Labs, When patch day comes too late](https://accenture.github.io/cyber-intelligence/micollab-exploitation/), Nov 2026. Used for: pre-patch exploitation, the 32-minute timeline, the AI-tooling assessment, and MiCollab indicators.
 - [CISA, Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133323), version 2026.11.25. Used for: the five MiCollab KEV listings and due dates.
+- [CISA, Defending Against Malicious Use of Agentic Offensive Frameworks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), Nov 30, 2026. Used for: CISA's observation of numerous AOF incidents across federal civilian agencies, state, local, tribal, and territorial governments, and critical infrastructure organizations; the five named frameworks; CISA's statement that AOFs do not change attacker tactics or targeted vulnerabilities; and the recommended exposure, detection, and incident-response actions.
 - CVE Program: [CVE-2026-133323](https://www.cve.org/CVERecord?id=CVE-2026-133323), [CVE-2026-133303](https://www.cve.org/CVERecord?id=CVE-2026-133303), [CVE-2026-133275](https://www.cve.org/CVERecord?id=CVE-2026-133275), [CVE-2026-133324](https://www.cve.org/CVERecord?id=CVE-2026-133324), [CVE-2026-133311](https://www.cve.org/CVERecord?id=CVE-2026-133311), [CVE-2026-16232](https://www.cve.org/CVERecord?id=CVE-2026-16232). Used for: official CVE identifiers and weakness classes.
 - [Swiss NCSC, Cyberattacks involving AI agents: First confirmed cases in Switzerland](https://www.bacs.admin.ch/en/26-ki-agenten-1-en), Nov 24, 2026. Used for: first confirmed AI-agent attacks, compromise outcomes, and the growth figure for internet-reachable agents.
 - [ACN / CSIRT Italia, BL01/261123/CSIRT-ITA](https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate), Nov 23, 2026 (Italian; summaries here are our translation). Used for: the four agent frameworks seen in real campaigns.
@@ -282,6 +301,7 @@ Microsoft and CSIRT Italia both frame these tools as dual-use. They are the same
 
 | Date | Change | Reason |
 | --- | --- | --- |
+| Dec 1, 2026 | Added CISA's Nov 30, 2026 alert on agentic offensive frameworks. | New official source |
 | Dec 1, 2026 | Page reformatted to the standard notes template; no factual changes. | Formatting only |
 | Nov 27, 2026 | Page created | Initial publication |
 
@@ -289,6 +309,6 @@ Microsoft and CSIRT Italia both frame these tools as dual-use. They are the same
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-005. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Last updated Dec 1, 2026, when the page was reformatted to the standard notes template with no factual changes. Facts were checked against primary sources on Nov 26, 2026. If a source changes, we update this page and log it above.
+Times on this page are UTC only. Last updated Dec 1, 2026, to add CISA's Nov 30, 2026 alert on agentic offensive frameworks. Facts were checked against primary sources on Nov 26, 2026, and the CISA alert was checked on Dec 1, 2026. If a source changes, we update this page and log it above.
 
 Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

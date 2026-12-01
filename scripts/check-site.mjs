@@ -152,7 +152,7 @@ const home = fs.existsSync(path.join(dist, 'index.html')) ? read(path.join(dist,
 if (!home.includes('tired of the hype')) fail('home page is missing the positioning line');
 if (!home.includes('Security news, minus the hype.')) fail('home page is missing the tagline');
 if (!home.includes('/wordmark-lockup.svg')) fail('home page is missing the wordmark');
-if (!home.includes('ai-cracked-encryption-rumor')) fail('home page is missing the latest episode');
+if (!home.includes('college-board-account-incident-dec-2026')) fail('home page is missing the latest episode');
 if (home.includes('First episode coming soon.')) fail('home page still shows the empty state');
 
 const support = fs.existsSync(path.join(dist, 'support/index.html'))

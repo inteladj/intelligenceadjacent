@@ -3,7 +3,7 @@ title: "Patching React2Shell doesn't revoke the keys they already stole"
 date: 2026-12-01
 slug: react2keys
 summary: "CloudSEK reports that React2Keys, an automated campaign exploiting React2Shell (CVE-2025-55182) from Nov 9 to Nov 19, 2026, stole more than 50,000 secrets from more than 19,000 hosts at more than 400 organizations. Patching the app does not revoke stolen credentials or remove a planted SSH key. Update, then rotate secrets, then inspect authorized_keys."
-youtube: "https://youtu.be/-Bom0tefXk0"
+youtube: "https://youtu.be/MYVqqzgokHM"
 tags:
   - react
   - nextjs
@@ -26,6 +26,9 @@ corrections:
   - date: 2026-12-01
     change: Set draft to false; added the public long-form URL and companion Short video IDs.
     reason: Long-form and two Shorts published on Dec 1, 2026
+  - date: 2026-12-01
+    change: Replaced the long-form and companion Short video IDs after a re-voice of mispronounced names. The previous uploads were removed once the replacements were public and processed.
+    reason: Narration re-recorded so names and acronyms use the pronunciation lexicon.
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against primary records. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -196,12 +199,13 @@ The lesson is not "AI invented a new class of break-in." In CloudSEK's telling, 
 | --- | --- | --- |
 | Dec 1, 2026 | Page drafted (long-form episode; video not yet public). Source re-check: CloudSEK replaced the credential-category graphic; counts unchanged; payment subtitle no longer lists Razorpay. Script was not patched. | Initial draft |
 | Dec 1, 2026 | Set draft to false; added the public long-form URL and companion Short video IDs. | Long-form and two Shorts published on Dec 1, 2026 |
+| Dec 1, 2026 | Replaced the long-form and companion Short video IDs after a re-voice of mispronounced names. The previous uploads were removed once the replacements were public and processed. | Narration re-recorded so names and acronyms use the pronunciation lexicon. |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-008. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-The long-form video is [https://youtu.be/-Bom0tefXk0](https://youtu.be/-Bom0tefXk0) (video ID -Bom0tefXk0). Companion Shorts: [Patching React2Shell doesn't revoke the stolen keys](https://youtu.be/S4LIwBOEBD0) (video ID S4LIwBOEBD0) and [50,000 secrets, a year after a perfect-ten flaw](https://youtu.be/LsQUe7_Ifyo) (video ID LsQUe7_Ifyo).
+The long-form video is [https://youtu.be/MYVqqzgokHM](https://youtu.be/MYVqqzgokHM) (video ID MYVqqzgokHM). Companion Shorts: [Patching React2Shell doesn't revoke the stolen keys](https://youtu.be/CEmVkziZyRA) (video ID CEmVkziZyRA) and [50,000 secrets, a year after a perfect-ten flaw](https://youtu.be/t_WcwQXkmFc) (video ID t_WcwQXkmFc).
 
 Times on this page are UTC only. Campaign facts are attributed to CloudSEK unless a vendor advisory or a government catalog is the source. CloudSEK did not name the operator, and this page does not guess. Organization names from CloudSEK's "top affected" table are omitted; those organizations have not confirmed the listing here.
 

@@ -148,11 +148,48 @@ for (const file of builtText) {
   }
 }
 
+function publishedEpisodeOrder() {
+  const dir = path.join(root, 'src/content/episodes');
+  if (!fs.existsSync(dir)) return [];
+  const items = fs
+    .readdirSync(dir)
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => {
+      const front = read(path.join(dir, name)).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+      const slug = front.match(/^slug:\s*["']?([a-z0-9-]+)/m)?.[1] ?? '';
+      const episode = (front.match(/^episode:\s*["']?([^"'\n]+?)["']?\s*$/m)?.[1] ?? '').trim();
+      const date = front.match(/^date:\s*([0-9-]+)/m)?.[1] ?? '';
+      const draft = /^draft:\s*true\s*$/m.test(front);
+      const digits = episode.match(/(\d+)/);
+      return {
+        slug,
+        episode,
+        date,
+        draft,
+        number: digits ? Number.parseInt(digits[1], 10) : null,
+      };
+    })
+    .filter((item) => item.slug && !item.draft);
+  items.sort((a, b) => {
+    if (a.number !== null && b.number !== null && a.number !== b.number) return b.number - a.number;
+    if ((a.number === null) !== (b.number === null)) return a.number === null ? 1 : -1;
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    return a.slug.localeCompare(b.slug);
+  });
+  return items;
+}
+
+const episodeOrder = publishedEpisodeOrder();
+
 const home = fs.existsSync(path.join(dist, 'index.html')) ? read(path.join(dist, 'index.html')) : '';
 if (!home.includes('tired of the hype')) fail('home page is missing the positioning line');
 if (!home.includes('Security news, minus the hype.')) fail('home page is missing the tagline');
 if (!home.includes('/wordmark-lockup.svg')) fail('home page is missing the wordmark');
-if (!home.includes('college-board-account-incident-dec-2026')) fail('home page is missing the latest episode');
+const latestEpisode = episodeOrder[0];
+if (!latestEpisode) fail('no published episode to check on the home page');
+else if (!home.includes(latestEpisode.slug)) {
+  fail(`home page is missing the latest episode (${latestEpisode.episode || latestEpisode.slug})`);
+}
 if (home.includes('First episode coming soon.')) fail('home page still shows the empty state');
 
 const support = fs.existsSync(path.join(dist, 'support/index.html'))
@@ -180,6 +217,13 @@ const episodesIndex = fs.existsSync(path.join(dist, 'episodes/index.html'))
   : '';
 if (!episodesIndex.includes('CVE-2026-132224')) fail('episodes page is missing the episode');
 if (episodesIndex.includes('First episode coming soon.')) fail('episodes page still shows the empty state');
+const listedSlugs = [...episodesIndex.matchAll(/href="\/episodes\/([a-z0-9-]+)\//g)].map((match) => match[1]);
+const expectedSlugs = episodeOrder.map((item) => item.slug);
+if (listedSlugs.join('\n') !== expectedSlugs.join('\n')) {
+  fail(
+    `episodes page is not in descending episode number (found ${listedSlugs.join(', ') || 'no cards'})`,
+  );
+}
 
 const episodeHtml = fs.existsSync(path.join(dist, 'episodes/optimizely-cve-2026-132224/index.html'))
   ? read(path.join(dist, 'episodes/optimizely-cve-2026-132224/index.html'))

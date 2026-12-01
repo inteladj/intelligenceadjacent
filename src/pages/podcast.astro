@@ -20,7 +20,7 @@ const episodes = getPodcastEpisodes();
 
   <section class="feed-box" aria-labelledby="feed-heading">
     <h2 id="feed-heading">Podcast feed</h2>
-    <p>Paste this address into any podcast app.</p>
+    <p>Paste this address into any podcast app, or listen on Spotify.</p>
     <div class="feed-row">
       <input
         id="feed-url"
@@ -34,13 +34,34 @@ const episodes = getPodcastEpisodes();
       <a class="button button-secondary" href="/podcast.xml">Open feed</a>
     </div>
     <p class="feed-status visually-hidden" role="status" aria-live="polite" data-copy-status></p>
+    <p class="listen-on">
+      <a
+        class="spotify-badge"
+        href={site.spotify}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="/badges/spotify-podcast-badge.svg"
+          alt="Listen on Spotify"
+          width="330"
+          height="80"
+        />
+      </a>
+    </p>
   </section>
 
   <div class="prose narrow">
     <h2>How to subscribe</h2>
     <p>
-      Every app has a way to follow a show from a feed address. Copy the feed URL above, then follow the steps
-      for your app. Menu names can change between versions.
+      If you use Spotify, open the show from the badge above or the link below, then tap Follow. For other
+      apps, copy the feed URL above, then follow the steps for your app. Menu names can change between versions.
+    </p>
+
+    <h3>Spotify</h3>
+    <p>
+      Open <a href={site.spotify} target="_blank" rel="noopener noreferrer">Intelligence Adjacent on Spotify</a>,
+      or search for "Intelligence Adjacent" in the Spotify app, then tap Follow.
     </p>
 
     <h3>Apple Podcasts</h3>

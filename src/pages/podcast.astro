@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+import { formatDate, isoDate } from '../lib/format';
+import { formatDuration, formatMegabytes, getPodcastEpisodes, podcast } from '../lib/podcast';
+
+const description =
+  'Listen to Intelligence Adjacent as a podcast. The audio from every long-form episode, in any podcast app, with a link to the full notes.';
+const feedUrl = podcast.feed.feedUrl;
+const episodes = getPodcastEpisodes();
+---
+
+<Base title="Podcast" description={description}>
+  <p class="kicker">Listen</p>
+  <h1>Podcast</h1>
+  <p class="lede">
+    The audio from every long-form episode, as a podcast. Same research, same corrections, no video
+    needed. Each episode links back to its notes page for the sources and the steps.
+  </p>
+
+  <section class="feed-box" aria-labelledby="feed-heading">
+    <h2 id="feed-heading">Podcast feed</h2>
+    <p>Paste this address into any podcast app.</p>
+    <div class="feed-row">
+      <input
+        id="feed-url"
+        class="feed-input"
+        type="text"
+        readonly
+        value={feedUrl}
+        aria-label="Podcast feed URL"
+      />
+      <button type="button" class="button feed-copy" data-copy-target="feed-url">Copy feed URL</button>
+      <a class="button button-secondary" href="/podcast.xml">Open feed</a>
+    </div>
+    <p class="feed-status visually-hidden" role="status" aria-live="polite" data-copy-status></p>
+  </section>
+
+  <div class="prose narrow">
+    <h2>How to subscribe</h2>
+    <p>
+      Every app has a way to follow a show from a feed address. Copy the feed URL above, then follow the steps
+      for your app. Menu names can change between versions.
+    </p>
+
+    <h3>Apple Podcasts</h3>
+    <ul>
+      <li>
+        <strong>iPhone and iPad:</strong> open Podcasts, tap Library, tap the More button (...), choose
+        Follow a Show by URL, paste the feed URL, then tap Follow.
+      </li>
+      <li>
+        <strong>Mac:</strong> open Podcasts, choose File &gt; Follow a Show by URL, paste the feed URL,
+        then click Follow.
+      </li>
+    </ul>
+
+    <h3>Pocket Casts</h3>
+    <p>
+      Open Discover, paste the feed URL into the search field, open the show that appears, then tap the
+      follow or + button.
+    </p>
+
+    <h3>Overcast</h3>
+    <p>Tap the + button, choose Add URL, paste the feed URL, then tap Done.</p>
+
+    <h3>AntennaPod (Android)</h3>
+    <p>
+      Tap the More button (...), choose Add Podcast, choose to add a podcast by its RSS address, paste the
+      feed URL, then confirm.
+    </p>
+
+    <h3>Any other podcast app</h3>
+    <p>
+      Look for "Add by URL", "Add by RSS address", "Follow a show by URL", or a search box that accepts a
+      feed address. Paste the feed URL. If an app has none of those, it probably does not support following
+      a feed directly.
+    </p>
+
+    <h2>About the audio</h2>
+    <p>
+      The narration is AI-generated, and the episodes are labeled that way on YouTube too. AI helps gather
+      sources and draft; a human reviews the claims, the links, and the recommendations before an episode is
+      published. Shorts are not in the feed. See <a href="/about/">About</a> and
+      <a href="/corrections/">Corrections</a>.
+    </p>
+    <p>
+      Questions and corrections go to <a href={`mailto:${site.email}`}>{site.email}</a>.
+    </p>
+  </div>
+
+  <section aria-labelledby="episodes-heading" class="podcast-episodes">
+    <div class="section-heading">
+      <h2 id="episodes-heading">Episodes</h2>
+    </div>
+    <div class="cards">
+      {
+        episodes.map((episode) => {
+          const date = new Date(episode.pubDate);
+          return (
+            <article class="card">
+              <p class="card-meta">
+                <span>{episode.ia}</span>
+                <time datetime={isoDate(date)}>{formatDate(date)}</time>
+                <span>{formatDuration(episode.mp3.durationSeconds)}</span>
+                <span>{formatMegabytes(episode.mp3.bytes)} MP3</span>
+              </p>
+              <h3>
+                <a href={`/episodes/${episode.slug}/`}>{episode.title}</a>
+              </h3>
+              <audio class="podcast-audio" controls preload="none" src={episode.mp3.url}>
+                Your browser does not support audio playback.
+                <a href={episode.mp3.url}>Download the MP3</a>.
+              </audio>
+              <p>
+                <a href={`/episodes/${episode.slug}/`}>Notes and sources</a>
+              </p>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+</Base>
+
+<script>
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((button) => {
+    const input = document.getElementById(button.dataset.copyTarget ?? '') as HTMLInputElement | null;
+    if (!input) return;
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(input.value);
+        button.textContent = 'Copied';
+        if (status) status.textContent = 'Feed URL copied to clipboard';
+      } catch {
+        input.focus();
+        input.select();
+        button.textContent = 'Selected';
+        if (status) status.textContent = 'Clipboard unavailable. The feed URL is selected so you can copy it.';
+      }
+      window.setTimeout(() => {
+        button.textContent = label;
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  });
+</script>

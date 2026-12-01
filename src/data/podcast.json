@@ -1,0 +1,155 @@
+{
+  "feed": {
+    "title": "Intelligence Adjacent",
+    "link": "https://intelligenceadjacent.com/",
+    "feedUrl": "https://intelligenceadjacent.com/podcast.xml",
+    "language": "en-us",
+    "author": "Intelligence Adjacent",
+    "ownerName": "Intelligence Adjacent",
+    "ownerEmail": "hello@intelligenceadjacent.com",
+    "category": "Technology",
+    "explicit": false,
+    "type": "episodic",
+    "summary": "Security news, explained by someone who's tired of the hype. What happened, whether it matters to you, and exactly what to do about it. Narration is a synthetic voice."
+  },
+  "coverUrl": "https://intelligenceadjacent.com/podcast-cover.jpg",
+  "copyright": "Intelligence Adjacent",
+  "episodes": [
+    {
+      "ia": "IA-010",
+      "episodeNumber": 10,
+      "guid": "intelligenceadjacent.com/podcast/ia-010",
+      "title": "The rumor said AI cracked encryption. The paper's first word was Galactic.",
+      "description": "On Nov 30, 2026, Anthropic published four theoretical papers on lattice cryptography, and the Cryptography Incident Review Group issued its first assessment. The result is a quantum, quasi-polynomial algorithm against certain module-lattice problems that underpin NIST's post-quantum standards, ML-KEM and ML-DSA. CIRG says the cost against current parameter sets is galactic: even 2^1000 quantum operations would be far below that cost for the smallest sets. Anthropic said the findings do not have practical, real-world consequences for today's security systems. No RSA-2048 break was shown. Bitcoin and Ethereum do not use these lattices.\n\nThis episode covers the rumor week, what the papers and CIRG actually said, how to read the next \"AI cracked encryption\" headline, and what to do: don't panic, watch for \"move your crypto now\" pitches, and keep the post-quantum transition going.\n\nCompanion notes, sources and the steps: https://intelligenceadjacent.com/episodes/ai-cracked-encryption-rumor/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-01T14:43:24Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/ai-cracked-encryption-rumor/",
+      "slug": "ai-cracked-encryption-rumor",
+      "youtubeUrl": "https://youtu.be/WFsqwPXwUqQ",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-010/ia-010-ai-cracked-encryption-rumor.mp3",
+        "bytes": 10519645,
+        "durationSeconds": 656,
+        "file": "ia-010-ai-cracked-encryption-rumor.mp3"
+      }
+    },
+    {
+      "ia": "IA-009",
+      "episodeNumber": 9,
+      "guid": "intelligenceadjacent.com/podcast/ia-009",
+      "title": "Don't click the College Board reset. Go to the site yourself.",
+      "description": "College Board says unauthorized activity reached the systems used to create accounts and submit CSS Profile financial aid applications. Attackers accessed basic account information for a subset of users and started password resets in some cases. College Board published its update on Nov 27, 2026, and last updated it on Nov 29, 2026, at 19:00 UTC. Type CollegeBoard.org yourself. Do not click a reset link.\n\nCompanion notes, sources and the steps: https://intelligenceadjacent.com/episodes/college-board-account-incident-dec-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-01T14:00:33Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/college-board-account-incident-dec-2026/",
+      "slug": "college-board-account-incident-dec-2026",
+      "youtubeUrl": "https://youtu.be/TaP14W7jMHU",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-009/ia-009-college-board-account-incident-dec-2026.mp3",
+        "bytes": 10815546,
+        "durationSeconds": 674,
+        "file": "ia-009-college-board-account-incident-dec-2026.mp3"
+      }
+    },
+    {
+      "ia": "IA-008",
+      "episodeNumber": 8,
+      "guid": "intelligenceadjacent.com/podcast/ia-008",
+      "title": "Patching React2Shell doesn't revoke the keys they already stole",
+      "description": "A year after React2Shell was disclosed as a perfect-ten remote code execution flaw, and after CISA added it to the Known Exploited Vulnerabilities list, CloudSEK reports that an automated campaign still harvested more than 50,000 secrets in November 2026. Patching the app does not revoke the credentials already stolen, and it does not remove a planted SSH key.\n\nCloudSEK named the campaign React2Keys. From a recovered dump, it reconstructed a window from 18:21 UTC on Nov 9, 2026, when scan tooling went live, to 06:39 UTC on Nov 19, 2026, the last write it observed. In that record: 19,043 confirmed-vulnerable Next.js hosts, infrastructure associated with over 400 organizations, a 1.9-million-line exfiltration log, and a toolkit of more than 900,000 files. CloudSEK did not name the operator. This episode does not guess.\n\nThe flaw is CVE-2025-55182, disclosed by the React team on Dec 3, 2025. CISA added it to the KEV catalog on Dec 5, 2025. It was still listed as of the Nov 27, 2026 catalog release. Next.js was tracked under CVE-2025-66478, later rejected and associated with CVE-2025-55182. Use current vendor instructions when you patch.\n\nIf a host was still vulnerable, or was exposed during that window, treat it as an incident: patch, rotate every secret that host could reach, and inspect authorized_keys for keys you did not place.\n\nCompanion notes with the UTC timeline, a roadmap by audience, detection pointers, and every source:\nhttps://intelligenceadjacent.com/episodes/react2keys/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-01T11:53:15Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/react2keys/",
+      "slug": "react2keys",
+      "youtubeUrl": "https://youtu.be/MYVqqzgokHM",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-008/ia-008-react2keys.mp3",
+        "bytes": 9691238,
+        "durationSeconds": 604,
+        "file": "ia-008-react2keys.mp3"
+      }
+    },
+    {
+      "ia": "IA-006",
+      "episodeNumber": 6,
+      "guid": "intelligenceadjacent.com/podcast/ia-006",
+      "title": "Four federal breaches, one confirmed: FinCEN, the CIA system and Air Force Cloud One",
+      "description": "Correction, Nov 27, 2026: NGA is reported by two outlets, not one. CNN's updated report (Nov 25, 2026, 20:40 UTC) says one of its sources named NGA; the episode says CNN didn't mention it. NGA remains unconfirmed. Details are in the notes.\n\nFour federal breaches have made headlines since Nov 24, 2026. Only one is confirmed by the agency that runs it.\n\nCONFIRMED: FinCEN, part of the Treasury Department, says it is investigating a cybersecurity incident that resulted in unauthorized access to a limited subset of its systems, and has taken some systems offline. Its Order FIN-2026-R002 moves certain filing deadlines to Dec 30, 2026, and four bank regulators say they won't penalize late filings caused by the disruption.\n\nREPORTED: The New York Times, CNN and others report, citing unnamed sources, a breach of an open-source intelligence system used by the CIA and ODNI. The CIA declined to comment; an ODNI official said there were no disruptions to critical capabilities or classified systems. The NYT and CNN also report, citing unnamed sources, that NGA was affected; NGA did not respond to the NYT, and a Defense Department official declined to comment to CNN.\n\nREPORTED: Reuters reports, citing five anonymous sources, that hackers breached the Air Force's Cloud One platform, reaching its control plane through a software flaw. The Air Force declined to comment on specific systems.\n\nNo official source links these incidents, and no attacker has been officially named for any of them. This episode does not speculate about either.\n\nCompanion notes with the UTC timeline, the status board, a roadmap by audience, and every source:\nhttps://intelligenceadjacent.com/episodes/federal-breach-wave/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-11-27T14:05:00Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/federal-breach-wave/",
+      "slug": "federal-breach-wave",
+      "youtubeUrl": "https://youtu.be/Czqqqj-qfsE",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-006/ia-006-federal-breach-wave.mp3",
+        "bytes": 10937195,
+        "durationSeconds": 682,
+        "file": "ia-006-federal-breach-wave.mp3"
+      }
+    },
+    {
+      "ia": "IA-005",
+      "episodeNumber": 5,
+      "guid": "intelligenceadjacent.com/podcast/ia-005",
+      "title": "AI-assisted intrusions are here, and they walk through old doors",
+      "description": "Three reports from one week say attackers are using AI to move faster, not to do anything new.\n\nMitel MiCollab: Accenture APEX Labs assesses, with high confidence, that five MiCollab flaws (MISA-2026-0012, including CVE-2026-133323, CVSS 10.0) were exploited before Mitel's Nov 16, 2026 patch. At one victim, the actor reached a domain controller 32 minutes after its first request. Accenture also assesses that AI-assisted tooling drove parts of the intrusion. CISA added all five CVEs to KEV on Nov 25, 2026.\n\nSwitzerland and Italy: the Swiss NCSC confirmed its first AI-agent attacks on Nov 24, 2026, and says every case it knows of ended in a successful compromise. CSIRT Italia names ARTEX, CyberStrikeAI, DeepSeek Harness (Red Team) and PentAGI in real campaigns. Microsoft names six threat actors it has seen integrating ARTEX into their tooling.\n\nCheck Point: GreyNoise tracked a campaign (GT13) against at least 22 organizations through 24 Check Point Security Management Servers, using CVE-2026-16232, patched Jul 22, 2026. GreyNoise believes the actor used LLMs and agentic systems.\n\nNone of these sources links the three campaigns to each other or to ARTEX. What to do: cut internet exposure, patch critical internet-facing flaws fast, MFA or passkeys, least privilege, and watch for machine-speed behavior. Companion notes with the UTC timeline, defanged indicators, the roadmap by audience, and every source:\n\nhttps://intelligenceadjacent.com/episodes/ai-assisted-intrusions/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-11-27T14:00:08Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/ai-assisted-intrusions/",
+      "slug": "ai-assisted-intrusions",
+      "youtubeUrl": "https://youtu.be/5jTouUn5GS0",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-005/ia-005-ai-assisted-intrusions.mp3",
+        "bytes": 11409051,
+        "durationSeconds": 711,
+        "file": "ia-005-ai-assisted-intrusions.mp3"
+      }
+    },
+    {
+      "ia": "IA-004",
+      "episodeNumber": 4,
+      "guid": "intelligenceadjacent.com/podcast/ia-004",
+      "title": "Drupal's installer patch didn't hold: what to do this weekend",
+      "description": "On Nov 25, 2026, Drupal published SA-CORE-2026-019 (CVE-2026-136716, Highly critical, 21/25). It says the Nov 18 fix for an exploited installer flaw, SA-CORE-2026-017 (CVE-2026-132165, on the CISA KEV list since Nov 24, 2026), left some sites in unusual or incomplete install states still open to unauthenticated takeover through install.php, production sites included. Drupal says the new issue is exploited in the wild, and that the affected state is not visible in the admin interface.\n\nWhat to do: update to 11.4.14, 11.3.23 or 10.6.23, run update.php (or drush updatedb) on every site, block /core/install.php at the web server and test it, then check user 1 and your logs since Nov 18, 2026. Companion notes with the UTC timeline, the version table, the curl and log checks, and every source:\n\nhttps://intelligenceadjacent.com/episodes/drupal-installer-sa-core-2026-019/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-11-26T03:06:08Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/drupal-installer-sa-core-2026-019/",
+      "slug": "drupal-installer-sa-core-2026-019",
+      "youtubeUrl": "https://youtu.be/8YKwJH4nglU",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-004/ia-004-drupal-installer-sa-core-2026-019.mp3",
+        "bytes": 9694580,
+        "durationSeconds": 604,
+        "file": "ia-004-drupal-installer-sa-core-2026-019.mp3"
+      }
+    },
+    {
+      "ia": "IA-003",
+      "episodeNumber": 3,
+      "guid": "intelligenceadjacent.com/podcast/ia-003",
+      "title": "One GitHub account inside 1Password: what was taken and what to do",
+      "description": "1Password says an attacker used one employee's corporate GitHub account to copy private source code, reach its CI/CD system, and push malicious code to backend services. That code downloaded account records for a subset of customers: names, email addresses, account IDs, sign-in times, and tokens from certain invitation and recovery emails. 1Password says vaults, vault items, and the keys that protect them were not accessed.\n\nThe practical risk now is phishing that uses real names and real addresses. Don't sign in from a link. Open the app or type the address yourself. Companion notes, the full list of what was and wasn't taken, a phishing checklist for your team, and every source:\n\nhttps://intelligenceadjacent.com/episodes/1password-backend-incident-nov-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-11-25T19:03:40Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/1password-backend-incident-nov-2026/",
+      "slug": "1password-backend-incident-nov-2026",
+      "youtubeUrl": "https://youtu.be/rmWYI3Aqzow",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-003/ia-003-1password-backend-incident-nov-2026.mp3",
+        "bytes": 9934075,
+        "durationSeconds": 619,
+        "file": "ia-003-1password-backend-incident-nov-2026.mp3"
+      }
+    },
+    {
+      "ia": "IA-001",
+      "episodeNumber": 1,
+      "guid": "intelligenceadjacent.com/podcast/ia-001",
+      "title": "The testing script that could skim a card (CVE-2026-132224)",
+      "description": "Correction, Nov 27, 2026: Optimizely's Nov 25, 2026 update moves the timeline earlier. 07:51 UTC was the start of the main attack, not the first malicious code. Early test code reached a few projects from 01:20 UTC on Nov 16, one in production at 03:54 UTC, and every project was cleaned by 22:24 UTC at the latest. Optimizely also now confirms the screenshots, cookie theft and iOS second stage that this episode labels researcher-only, and says no confirmed card or crypto losses have been found so far. Details are in the notes.\n\nOptimizely says that on Nov 16, 2026, attackers abused a Web Experimentation signup-flow flaw, impersonated users, and planted JavaScript in Project JavaScript on some customer projects. That code was served through a snippet many sites already trusted. This was not, the vendor says, a stolen-password breach. CISA added CVE-2026-132224 to its Known Exploited Vulnerabilities catalog on Nov 24, 2026, with a Nov 27 due date.\n\nIf you run that snippet, treat Nov 16, 2026 as an incident: ask Optimizely for your projects' exact exposure times, or review 01:20 to 22:24 UTC, and start with the vendor's checklist. Researcher-reported details (the broader kit, the crypto receipts, the CSP sample) are labeled as such. No unconfirmed victim sites are named.\n\nCompanion notes, sources and the full steps: https://intelligenceadjacent.com/episodes/optimizely-cve-2026-132224/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-11-24T22:39:28Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/optimizely-cve-2026-132224/",
+      "slug": "optimizely-cve-2026-132224",
+      "youtubeUrl": "https://youtu.be/hk2jcpPv5Cc",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-001/ia-001-optimizely-cve-2026-132224.mp3",
+        "bytes": 8638395,
+        "durationSeconds": 538,
+        "file": "ia-001-optimizely-cve-2026-132224.mp3"
+      }
+    }
+  ]
+}

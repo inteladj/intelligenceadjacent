@@ -3,7 +3,7 @@ title: "The rumor said AI cracked encryption. The paper's first word was Galacti
 date: 2026-12-01
 slug: ai-cracked-encryption-rumor
 summary: "On Nov 30, 2026, Anthropic published theoretical papers on lattice cryptography, and the Cryptography Incident Review Group issued its first assessment. The result is a quantum algorithm against certain post-quantum lattice problems. CIRG says the cost against current ML-KEM and ML-DSA parameter sets is galactic. Anthropic said the findings do not have practical, real-world consequences for today's security systems. No RSA-2048 break was shown."
-youtube: "https://youtu.be/e3ITDsA4xfc"
+youtube: "https://youtu.be/WFsqwPXwUqQ"
 tags:
   - encryption
   - post-quantum
@@ -27,6 +27,9 @@ corrections:
   - date: 2026-12-01
     change: "Replaced the long-form and both Shorts. This page now links https://youtu.be/e3ITDsA4xfc (e3ITDsA4xfc), https://youtu.be/R8LKVfSXoI8 (R8LKVfSXoI8), and https://youtu.be/G8dkVm1Apow (G8dkVm1Apow)."
     reason: The first public uploads pronounced AI too slowly and left long gaps in the opener.
+  - date: 2026-12-01
+    change: "Replaced the long-form and both Shorts again. This page now links https://youtu.be/WFsqwPXwUqQ (WFsqwPXwUqQ), https://youtu.be/FcRo0P6dI54 (FcRo0P6dI54), and https://youtu.be/5hCLX1iNJ-M (5hCLX1iNJ-M)."
+    reason: "Re-voiced with fewer repeated names and steadier name pronunciation; replaced e3ITDsA4xfc, R8LKVfSXoI8, and G8dkVm1Apow."
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against primary records. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -205,18 +208,19 @@ NIST had not published a statement on these papers as of the research pass for t
 
 ## Corrections log
 
-No corrections to the underlying facts. The YouTube videos were replaced the same morning to fix pacing and the pronunciation of AI.
+No corrections to the underlying facts. The YouTube videos were replaced the same morning to fix pacing and the pronunciation of AI. They were replaced again the same day for fewer repeated names and steadier name pronunciation.
 
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 1, 2026 | Page created | Initial publication |
 | Dec 1, 2026 | Long-form and both Shorts replaced; this page now links e3ITDsA4xfc, R8LKVfSXoI8, and G8dkVm1Apow | The first public uploads pronounced AI too slowly and left long gaps in the opener |
+| Dec 1, 2026 | Replaced the long-form and both Shorts again. This page now links https://youtu.be/WFsqwPXwUqQ (WFsqwPXwUqQ), https://youtu.be/FcRo0P6dI54 (FcRo0P6dI54), and https://youtu.be/5hCLX1iNJ-M (5hCLX1iNJ-M). | Re-voiced with fewer repeated names and steadier name pronunciation; replaced e3ITDsA4xfc, R8LKVfSXoI8, and G8dkVm1Apow. |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-010. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-The long-form video is [https://youtu.be/e3ITDsA4xfc](https://youtu.be/e3ITDsA4xfc) (video ID e3ITDsA4xfc). Companion Shorts: [The rumor said AI cracked encryption. The paper's first word was Galactic.](https://youtu.be/R8LKVfSXoI8) (video ID R8LKVfSXoI8) and [Your bitcoin was not just broken by an AI](https://youtu.be/G8dkVm1Apow) (video ID G8dkVm1Apow).
+The long-form video is [https://youtu.be/WFsqwPXwUqQ](https://youtu.be/WFsqwPXwUqQ) (video ID WFsqwPXwUqQ). Companion Shorts: [The rumor said AI cracked encryption. The paper's first word was Galactic.](https://youtu.be/FcRo0P6dI54) (video ID FcRo0P6dI54) and [Your bitcoin was not just broken by an AI](https://youtu.be/5hCLX1iNJ-M) (video ID 5hCLX1iNJ-M).
 
 Times on this page are UTC only. Public dates use month-day-year. If CIRG, Anthropic, or NIST later updates the record, the change will be recorded in the corrections log above.
 

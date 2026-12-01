@@ -56,6 +56,7 @@ export function GET(context: APIContext) {
     `<itunes:explicit>${f.explicit ? 'true' : 'false'}</itunes:explicit>`,
     `<itunes:image href="${esc(podcast.coverUrl)}" />`,
     `<itunes:category text="${esc(f.category)}" />`,
+    '<itunes:category text="News"><itunes:category text="Tech News" /></itunes:category>',
     `<itunes:owner><itunes:name>${esc(f.ownerName)}</itunes:name><itunes:email>${esc(f.ownerEmail)}</itunes:email></itunes:owner>`,
   ];
   for (const episode of episodes) {
@@ -69,6 +70,7 @@ export function GET(context: APIContext) {
       `<content:encoded>${cdata(htmlDescription(episode.description))}</content:encoded>`,
       `<enclosure url="${esc(episode.mp3.url)}" length="${episode.mp3.bytes}" type="audio/mpeg" />`,
       `<itunes:title>${esc(episode.title)}</itunes:title>`,
+      `<itunes:author>${esc(f.author)}</itunes:author>`,
       `<itunes:duration>${episode.mp3.durationSeconds}</itunes:duration>`,
       `<itunes:episode>${episode.episodeNumber}</itunes:episode>`,
       '<itunes:episodeType>full</itunes:episodeType>',

@@ -110,6 +110,7 @@ const required = [
   'podcast/index.html',
   'podcast.xml',
   'podcast-cover.jpg',
+  'badges/spotify-podcast-badge.svg',
   'CNAME',
   'mark.svg',
   'wordmark-lockup.svg',
@@ -214,6 +215,17 @@ if (cname !== 'intelligenceadjacent.com') fail(`CNAME is ${JSON.stringify(cname)
 const rss = fs.existsSync(path.join(dist, 'rss.xml')) ? read(path.join(dist, 'rss.xml')) : '';
 if (!rss.includes('Intelligence Adjacent')) fail('RSS feed is missing the channel title');
 if (!rss.includes('CVE-2026-132224')) fail('RSS feed is missing the episode');
+
+const podcastPage = fs.existsSync(path.join(dist, 'podcast/index.html'))
+  ? read(path.join(dist, 'podcast/index.html'))
+  : '';
+if (!podcastPage.includes('https://open.spotify.com/show/5O1PdNd8gm4K4OYth0WVYm')) {
+  fail('podcast page is missing the Spotify show URL');
+}
+if (!podcastPage.includes('Listen on Spotify')) fail('podcast page is missing the Spotify badge');
+if (!podcastPage.includes('/badges/spotify-podcast-badge.svg')) {
+  fail('podcast page is missing the Spotify badge image');
+}
 
 const episodesIndex = fs.existsSync(path.join(dist, 'episodes/index.html'))
   ? read(path.join(dist, 'episodes/index.html'))

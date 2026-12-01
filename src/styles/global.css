@@ -1144,6 +1144,33 @@ h1 {
   outline-offset: 2px;
 }
 
+.listen-on {
+  margin: 1rem 0 0;
+}
+
+.spotify-badge {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 6px;
+}
+
+.spotify-badge img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+}
+
+.spotify-badge:hover {
+  color: inherit;
+  opacity: 0.92;
+}
+
+.spotify-badge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .podcast-episodes {
   margin-top: 3rem;
 }

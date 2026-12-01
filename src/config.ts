@@ -12,6 +12,7 @@ export const site = {
   youtube: 'https://www.youtube.com/@intelligenceadjacent',
   x: 'https://x.com/inteladj',
   xLabel: 'X (@inteladj)',
+  spotify: 'https://open.spotify.com/show/5O1PdNd8gm4K4OYth0WVYm',
   supportUrl: 'https://ko-fi.com/intelligenceadjacent',
   supportLabel: 'Ko-fi',
 } as const;

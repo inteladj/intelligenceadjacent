@@ -12,4 +12,4 @@ npm run dev
 npm run build
 ```
 
-Episodes live in `src/content/episodes` and start from `episode-template.md`.
+Episodes live in `src/content/episodes` and start from `episode-template.md`. Every notes page, including Short-only and breaking episodes, must follow the full outline in `docs/notes-template.md` (the live reference is the IA-003 notes page). The site check fails a pull request that omits a required section or the timeline table.

@@ -224,6 +224,174 @@ const terms = fs.existsSync(path.join(dist, 'terms/index.html'))
 if (!terms.includes('/corrections/')) fail('terms page is missing the corrections link');
 if (!terms.toLowerCase().includes('not legal advice')) fail('terms page is missing the advice limit');
 
+const episodesDir = path.join(root, 'src/content/episodes');
+const REQUIRED_H2 = [
+  'TL;DR',
+  'Am I affected?',
+  'What happened',
+  'Technical breakdown',
+  'Detection and indicators',
+  'Protect yourself roadmap',
+  'Broader context and lessons learned',
+  'Free tools, trainings, and runbooks',
+  'Sources',
+  'Corrections log',
+  'About this page',
+];
+const REQUIRED_ROADMAP_H3 = [
+  'Individuals and families',
+  'Small business',
+  'Enterprise',
+  'What not to panic about',
+];
+const REQUIRED_SOURCE_H3 = ['Cited and authoritative', 'Research and inspiration'];
+const TIMELINE_HEADERS = ['Time (UTC)', 'Event', 'Who says so'];
+const NEAR_TIME = /^(time|when|date)(\s*\(utc\))?$/i;
+
+function stripMd(value) {
+  return value.replace(/<[^>]+>/g, '').replace(/\\([|_*-])/g, '$1').trim();
+}
+
+function splitTableRow(line) {
+  let body = line.trim();
+  if (body.startsWith('|')) body = body.slice(1);
+  if (body.endsWith('|')) body = body.slice(0, -1);
+  return body.split('|').map((cell) => stripMd(cell.replace(/\s+/g, ' ')));
+}
+
+function markdownTables(body) {
+  const lines = body.split(/\n/);
+  const tables = [];
+  let i = 0;
+  while (i < lines.length) {
+    if (!/^\|.+\|/.test(lines[i]) || i + 1 >= lines.length || !/^\|[\s:|-]+\|/.test(lines[i + 1])) {
+      i += 1;
+      continue;
+    }
+    const start = i;
+    const rows = [splitTableRow(lines[i])];
+    i += 2;
+    while (i < lines.length && /^\|.+\|/.test(lines[i])) {
+      rows.push(splitTableRow(lines[i]));
+      i += 1;
+    }
+    tables.push({ start, headers: rows[0], rows: rows.slice(1), before: lines[start] });
+  }
+  return tables;
+}
+
+function sectionBetween(body, startHeading, endTest) {
+  const lines = body.split(/\n/);
+  const start = lines.findIndex((line) => line.trim() === startHeading);
+  if (start === -1) return '';
+  let end = lines.length;
+  for (let i = start + 1; i < lines.length; i += 1) {
+    if (endTest(lines[i].trim())) {
+      end = i;
+      break;
+    }
+  }
+  return lines.slice(start + 1, end).join('\n');
+}
+
+function checkEpisodeMarkdown(file, text) {
+  const relative = path.relative(root, file);
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  if (!match) {
+    fail(`${relative} is missing YAML front matter`);
+    return;
+  }
+  const front = match[1];
+  const body = match[2];
+  for (const field of ['title', 'date', 'slug', 'summary', 'episode', 'severity', 'status', 'pillar']) {
+    const present =
+      new RegExp(`^${field}\\s*:`, 'm').test(front) &&
+      !new RegExp(`^${field}\\s*:\\s*(""|''|)$`, 'm').test(front);
+    if (!present) fail(`${relative} front matter is missing ${field}`);
+  }
+
+  if (!/>\s*\*\*How this was made\.\*\*/.test(body) && !/> \*\*How this was made\.\*\*/.test(body)) {
+    fail(`${relative} is missing the "How this was made" callout`);
+  }
+
+  const h2 = [...body.matchAll(/^## (.+)$/gm)].map((item) => item[1].trim());
+  for (const heading of REQUIRED_H2) {
+    if (!h2.includes(heading)) fail(`${relative} is missing required section "## ${heading}"`);
+  }
+
+  const roadmap = sectionBetween(body, '## Protect yourself roadmap', (line) => line.startsWith('## '));
+  const roadmapH3 = [...roadmap.matchAll(/^### (.+)$/gm)].map((item) => item[1].trim());
+  for (const heading of REQUIRED_ROADMAP_H3) {
+    if (!roadmapH3.includes(heading)) {
+      fail(`${relative} is missing required roadmap heading "### ${heading}"`);
+    }
+  }
+
+  const sources = sectionBetween(body, '## Sources', (line) => line.startsWith('## '));
+  const sourceH3 = [...sources.matchAll(/^### (.+)$/gm)].map((item) => item[1].trim());
+  for (const heading of REQUIRED_SOURCE_H3) {
+    if (!sourceH3.includes(heading)) {
+      fail(`${relative} is missing required sources heading "### ${heading}"`);
+    }
+  }
+
+  const tldr = sectionBetween(body, '## TL;DR', (line) => line.startsWith('## '));
+  const tldrTables = markdownTables(tldr);
+  const stat = tldrTables.find((table) => table.headers.length === 3 && table.headers[0] !== 'Time (UTC)');
+  if (!stat) {
+    fail(`${relative} is missing the 3-column stat-strip table under TL;DR`);
+  }
+
+  const tables = markdownTables(body);
+  const exact = tables.find(
+    (table) =>
+      table.headers.length === TIMELINE_HEADERS.length &&
+      TIMELINE_HEADERS.every((header, index) => table.headers[index] === header),
+  );
+  if (!exact) {
+    const near = tables.find(
+      (table) =>
+        table.headers.length >= 3 &&
+        (NEAR_TIME.test(table.headers[0]) || /event|what happened|what/i.test(table.headers[1])),
+    );
+    if (near) {
+      fail(
+        `${relative} timeline headers must be exactly "${TIMELINE_HEADERS.join(' | ')}" (found "${near.headers.join(' | ')}"); only the exact headers render as the timeline component`,
+      );
+    } else {
+      fail(`${relative} is missing a timeline table with headers "${TIMELINE_HEADERS.join(' | ')}"`);
+    }
+  }
+
+  const slugMatch = front.match(/^slug:\s*["']?([a-z0-9-]+)/m);
+  const youtubeEmpty = /^youtube:\s*(""|''|$)/m.test(front) || !/^youtube:\s*/m.test(front);
+  return { slug: slugMatch ? slugMatch[1] : '', youtubeEmpty };
+}
+
+const episodeFiles = fs.existsSync(episodesDir)
+  ? fs
+      .readdirSync(episodesDir)
+      .filter((name) => name.endsWith('.md'))
+      .map((name) => path.join(episodesDir, name))
+  : [];
+if (episodeFiles.length === 0) fail('no episode markdown files found in src/content/episodes');
+
+for (const file of episodeFiles) {
+  const info = checkEpisodeMarkdown(file, read(file));
+  if (!info?.slug) continue;
+  const built = path.join(dist, 'episodes', info.slug, 'index.html');
+  if (!fs.existsSync(built)) continue;
+  const html = read(built);
+  const relative = path.relative(root, built);
+  if (!html.includes('class="timeline"')) {
+    fail(`${relative} is missing the timeline component (check the Time (UTC) | Event | Who says so table)`);
+  }
+  if (!html.includes('How this was made')) fail(`${relative} is missing the "How this was made" callout`);
+  if (!info.youtubeEmpty && !html.includes('Watch the video')) {
+    fail(`${relative} is missing the video link`);
+  }
+}
+
 if (failures.length > 0) {
   for (const message of failures) console.error(`check: ${message}`);
   process.exit(1);

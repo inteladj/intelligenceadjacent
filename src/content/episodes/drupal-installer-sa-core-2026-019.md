@@ -18,9 +18,12 @@ episode: "IA-004"
 severity: High
 status: actively exploited
 pillar: Exploited vulnerabilities and patches
-updated: 2026-11-26
+updated: 2026-12-01
 draft: false
 corrections:
+  - date: 2026-12-01
+    change: Page reformatted to the standard notes template; no factual changes.
+    reason: Formatting only
   - date: 2026-11-26
     change: Page created
     reason: Initial publication
@@ -56,7 +59,7 @@ Drupal 7 is not affected, according to Pantheon and HeroDevs. Drupal 8, Drupal 9
 
 All times are UTC. Where Drupal hasn't published a time of day, we say so.
 
-| When (UTC) | What happened | Source |
+| Time (UTC) | Event | Who says so |
 | --- | --- | --- |
 | Nov 16, 2026 | Drupal pre-announces core security releases for Nov 18, 2026, between 17:00 and 21:00 UTC, rated Critical 18/25. It warns that "exploits might be developed within hours or days." | PSA-2026-11-16 |
 | Nov 18, 2026 | SA-CORE-2026-017 (CVE-2026-132165) ships. Fixed in 11.4.13, 11.3.22 and 10.6.22. As first sent, it's Critical 18/25 with a proof of concept, not known attacks. | SA-CORE-2026-017; security-news list |
@@ -165,18 +168,18 @@ If any of this looks wrong, stop and follow Drupal's "Your Drupal site got hacke
 
 ## Protect yourself roadmap
 
-### If you just visit Drupal sites
+### Individuals and families
 
 There's nothing to patch on your end. This is a server-side problem. The usual rule applies if a site you trust starts acting strangely or asks you to log in again out of nowhere: close the tab and go back in through a bookmark.
 
-### Small business or a site run by an agency
+### Small business
 
 1. Ask whoever runs your site three questions today: Are we on 11.4.14, 11.3.23 or 10.6.23? Did you run the database update? Is `/core/install.php` blocked?
 2. If you're on a managed host, read its notice. Pantheon says its platform blocks the known path, and U-M says Acquia-hosted sites are protected too. Both still say to update.
 3. Make sure user 1's email is an address your business controls, not a former contractor's.
 4. Get the curl check result in writing. "We patched last week" isn't an answer anymore.
 
-### Enterprise and agencies running many sites
+### Enterprise
 
 1. Inventory every Drupal install, including staging, forgotten microsites, multisite children and anything a vendor stood up for a campaign.
 2. Patch to the 019 releases and run `drush updatedb` across the fleet. Track the database update as its own step in your change ticket.
@@ -260,6 +263,7 @@ Drupal's security team did a lot right here: an advance warning with a UTC relea
 
 | Date | Change | Reason |
 | --- | --- | --- |
+| Dec 1, 2026 | Page reformatted to the standard notes template; no factual changes. | Formatting only |
 | Nov 26, 2026 | Page created | Initial publication |
 | Nov 26, 2026, 02:44 UTC | Rechecked CISA KEV catalog 2026.11.25 | CVE-2026-136716 still not listed |
 

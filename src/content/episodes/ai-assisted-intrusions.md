@@ -23,9 +23,12 @@ episode: "IA-005"
 severity: High
 status: actively exploited
 pillar: AI and security
-updated: 2026-11-27
+updated: 2026-12-01
 draft: false
 corrections:
+  - date: 2026-12-01
+    change: Page reformatted to the standard notes template; no factual changes.
+    reason: Formatting only
   - date: 2026-11-27
     change: Page created
     reason: Initial publication
@@ -35,16 +38,22 @@ corrections:
 
 ## TL;DR
 
-In one week, four primary sources described attackers using AI to move faster:
+- **What:** In one week, four primary sources described attackers using AI to move faster through systems they could already reach.
+- **Status:** The confirmed entry points were internet-facing systems. Most had a known fix or a password that should not have worked. MiCollab was the exception: a zero-day, per Accenture.
+- **Do this now:** Cut exposure, patch internet-facing systems fast, and watch for machine-speed behavior.
+- **The contrast:** People assume AI attacks need AI defenses. What's true is the same basics: less exposure, faster patching, MFA, least privilege, and logs that live somewhere the attacker cannot edit.
+
 
 - **Mitel MiCollab.** Accenture APEX Labs assesses, with high confidence, that five MiCollab flaws were exploited before Mitel's Nov 16, 2026 patch. At one victim the actor went from first request to a domain controller login in 32 minutes. Accenture also assesses that AI-assisted tooling drove parts of the intrusion.
 - **Switzerland and Italy.** The Swiss NCSC confirmed its first AI-agent attacks, and says every case it knows of ended in a successful compromise. CSIRT Italia named four agent frameworks seen in real campaigns.
 - **ARTEX.** Microsoft says many threat actors have abused the ARTEX framework, and names six, state-sponsored and financially motivated, that it has seen integrating it into their tooling.
 - **Check Point.** GreyNoise found a campaign against at least 22 organizations through 24 Check Point Security Management Servers, using a flaw patched in July 2026. GreyNoise believes the actor used LLMs and agentic systems.
 
-The pattern is the point. None of these sources describes a new attack technique. Every confirmed entry point was a system exposed to the internet. Most had a known fix or a password that should not have worked. MiCollab was the exception: a zero-day, per Accenture.
+The pattern is the point. None of these sources describes a new attack technique.
 
-> **What people assume vs what's true.** People assume AI attacks need AI defenses. What's true: the Swiss and Italian agencies, Microsoft, Accenture and GreyNoise all point to the same basics. Less exposure, faster patching, MFA, least privilege, and logs that live somewhere the attacker cannot edit.
+| 32 minutes | 24 servers | About 2x |
+| --- | --- | --- |
+| From first request to a domain controller login at one MiCollab victim, per Accenture | Check Point management data on the GT13 relay box, per GreyNoise | Growth in internet-reachable AI attack agents since October 2026, per the Swiss NCSC |
 
 ## Am I affected?
 
@@ -57,8 +66,8 @@ The pattern is the point. None of these sources describes a new attack technique
 
 All times UTC. Dates are when the source says the event happened, not when it was reported.
 
-| Date (UTC) | Event | Source |
-|---|---|---|
+| Time (UTC) | Event | Who says so |
+| --- | --- | --- |
 | Jul 22, 2026 | Check Point ships a Jumbo hotfix for CVE-2026-16232 and notes in-the-wild use against "a handful of customers". CISA adds it to KEV the same day. | Check Point, CISA |
 | Jul 2026 | ARTEX is published as open source on GitHub. | Microsoft |
 | Oct 2, 2026 | GT13 actor compromises an HFS server it later uses as a relay box. | GreyNoise |
@@ -74,16 +83,6 @@ All times UTC. Dates are when the source says the event happened, not when it wa
 | Nov 28, 2026 | KEV due date for four MiCollab CVEs. CVE-2026-133311 is due Dec 9, 2026. | CISA |
 
 ## Scope and impact
-
-<div class="stats-bar">
-
-**32 minutes** from first request to a domain controller login at one MiCollab victim (Accenture)
-
-**24 servers** of Check Point management data on the GT13 relay box (GreyNoise)
-
-**About 2x** growth in internet-reachable AI attack agents since October 2026 (Swiss NCSC)
-
-</div>
 
 What each source actually says about scale:
 
@@ -102,7 +101,7 @@ What nobody has confirmed: any victim names, the actor behind the MiCollab or GT
 Mitel's advisory covers five flaws in the Audio, Web and Video Conferencing (AWV) component. Mitel notes that chaining them "can significantly amplify their impact."
 
 | CVE | Type (Mitel / CWE) | CVSS 3.1 | KEV due |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | CVE-2026-133323 | Blind command injection / CWE-78 | 10.0 | Nov 28, 2026 |
 | CVE-2026-133303 | XML injection / CWE-91 | 9.0 | Nov 28, 2026 |
 | CVE-2026-133275 | Arbitrary file upload / CWE-434 | 5.3 | Nov 28, 2026 |
@@ -112,7 +111,7 @@ Mitel's advisory covers five flaws in the Audio, Web and Video Conferencing (AWV
 Accenture's victim timeline, measured from the first observed request:
 
 | Elapsed | What Accenture saw |
-|---|---|
+| --- | --- |
 | T+1 min | Authentication bypass |
 | T+12 min | First web shell command |
 | T+30 min | Root on the server; system logs reset |
@@ -193,7 +192,7 @@ Behavioral signals that all four primaries point to:
 
 ## Protect yourself roadmap
 
-### If you're an individual
+### Individuals and families
 
 - Turn on MFA or a passkey for your work email and VPN if your employer offers it. The Swiss NCSC lists this as a core defense.
 - Expect convincing follow-on phishing after any breach notice from your employer or a vendor. Verify through a channel you already know.
@@ -262,15 +261,15 @@ Microsoft and CSIRT Italia both frame these tools as dual-use. They are the same
 
 ### Cited and authoritative
 
-- Mitel, [MISA-2026-0012](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012), Nov 16, 2026, rev 2.0 Nov 24, 2026
-- Accenture APEX Labs, [When patch day comes too late](https://accenture.github.io/cyber-intelligence/micollab-exploitation/), Nov 2026
-- CISA, [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133323), version 2026.11.25
-- CVE Program: [CVE-2026-133323](https://www.cve.org/CVERecord?id=CVE-2026-133323), [CVE-2026-133303](https://www.cve.org/CVERecord?id=CVE-2026-133303), [CVE-2026-133275](https://www.cve.org/CVERecord?id=CVE-2026-133275), [CVE-2026-133324](https://www.cve.org/CVERecord?id=CVE-2026-133324), [CVE-2026-133311](https://www.cve.org/CVERecord?id=CVE-2026-133311), [CVE-2026-16232](https://www.cve.org/CVERecord?id=CVE-2026-16232)
-- Swiss NCSC, [Cyberattacks involving AI agents: First confirmed cases in Switzerland](https://www.bacs.admin.ch/en/26-ki-agenten-1-en), Nov 24, 2026
-- ACN / CSIRT Italia, [BL01/261123/CSIRT-ITA](https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate), Nov 23, 2026 (Italian; summaries here are our translation)
-- Microsoft Threat Intelligence, [What defenders need to know about ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), Nov 25, 2026
-- GreyNoise, [An Active Intrusion Campaign Against Check Point Security Management Servers](https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign), Nov 23, 2026
-- Check Point, [July 2026 Security Update](https://blog.checkpoint.com/security/security-advisory-action-required-active-exploitation-of-check-point-smartconsole-authentication-bypass-cve-2026-16232/), Jul 22, 2026
+- [Mitel, MISA-2026-0012](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012), Nov 16, 2026, rev 2.0 Nov 24, 2026. Used for: the five AWV flaws, the patch date, and the note that chaining them can amplify their impact.
+- [Accenture APEX Labs, When patch day comes too late](https://accenture.github.io/cyber-intelligence/micollab-exploitation/), Nov 2026. Used for: pre-patch exploitation, the 32-minute timeline, the AI-tooling assessment, and MiCollab indicators.
+- [CISA, Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133323), version 2026.11.25. Used for: the five MiCollab KEV listings and due dates.
+- CVE Program: [CVE-2026-133323](https://www.cve.org/CVERecord?id=CVE-2026-133323), [CVE-2026-133303](https://www.cve.org/CVERecord?id=CVE-2026-133303), [CVE-2026-133275](https://www.cve.org/CVERecord?id=CVE-2026-133275), [CVE-2026-133324](https://www.cve.org/CVERecord?id=CVE-2026-133324), [CVE-2026-133311](https://www.cve.org/CVERecord?id=CVE-2026-133311), [CVE-2026-16232](https://www.cve.org/CVERecord?id=CVE-2026-16232). Used for: official CVE identifiers and weakness classes.
+- [Swiss NCSC, Cyberattacks involving AI agents: First confirmed cases in Switzerland](https://www.bacs.admin.ch/en/26-ki-agenten-1-en), Nov 24, 2026. Used for: first confirmed AI-agent attacks, compromise outcomes, and the growth figure for internet-reachable agents.
+- [ACN / CSIRT Italia, BL01/261123/CSIRT-ITA](https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate), Nov 23, 2026 (Italian; summaries here are our translation). Used for: the four agent frameworks seen in real campaigns.
+- [Microsoft Threat Intelligence, What defenders need to know about ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/), Nov 25, 2026. Used for: ARTEX architecture, the six named actors, and defender guidance.
+- [GreyNoise, An Active Intrusion Campaign Against Check Point Security Management Servers](https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign), Nov 23, 2026. Used for: the GT13 campaign, the 22-organization count, and GreyNoise's assessment that agentic systems were involved.
+- [Check Point, July 2026 Security Update](https://blog.checkpoint.com/security/security-advisory-action-required-active-exploitation-of-check-point-smartconsole-authentication-bypass-cve-2026-16232/), Jul 22, 2026. Used for: CVE-2026-16232, the Jumbo hotfix, and in-the-wild use against a handful of customers.
 
 ### Research and inspiration
 
@@ -282,9 +281,14 @@ Microsoft and CSIRT Italia both frame these tools as dual-use. They are the same
 ## Corrections log
 
 | Date | Change | Reason |
-|---|---|---|
+| --- | --- | --- |
+| Dec 1, 2026 | Page reformatted to the standard notes template; no factual changes. | Formatting only |
 | Nov 27, 2026 | Page created | Initial publication |
 
 ## About this page
 
-Last updated Nov 27, 2026. Facts were checked against primary sources on Nov 26, 2026. If a source changes, we update this page and log it above.
+This companion page is the source of truth for Intelligence Adjacent episode IA-005. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
+
+Times on this page are UTC only. Last updated Dec 1, 2026, when the page was reformatted to the standard notes template with no factual changes. Facts were checked against primary sources on Nov 26, 2026. If a source changes, we update this page and log it above.
+
+Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

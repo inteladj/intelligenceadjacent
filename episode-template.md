@@ -1,5 +1,6 @@
 ---
-# Copy this file to src/content/episodes/<slug>.md
+# Copy this file to src/content/episodes/<slug>.md, or run:
+#   npm run new:episode -- --slug <slug> --episode IA-000 --title "Episode title"
 # The filename should match `slug`. Set draft to false when the episode should go live.
 # Dates are YYYY-MM-DD. Leave youtube empty until the video URL exists.
 # tags: lowercase words, hyphens allowed.
@@ -7,13 +8,16 @@
 # There is no shorter outline. The site check fails a PR that omits a required section.
 # The canonical description is docs/notes-template.md. The live reference is the IA-003 notes page.
 # A table with the exact headers Time (UTC), Event, and Who says so renders as a timeline.
+# Time cells are `Mon D, YYYY` or `Mon D, YYYY, HH:MM` or `Not published`, with no `UTC` suffix.
+# Date-only events start with `Time of day not published.` Each event is one line, at most 120 characters.
+# Detection uses a list and blockquote callouts, never a fenced prose outline or ASCII arrows.
 # The three-column table under TL;DR is the stat strip (values in the header row).
 # Do not put a real person's name, photo, location, employer, or personal handle in the file.
 # UTC only. No em-dashes. No timezone or place hints.
 
 title: "Episode title"
-date: 2026-11-25
-# updated: 2026-11-25
+date: 2026-12-08
+updated: 2026-12-08
 slug: episode-slug
 summary: "One or two sentences. What happened, who it affects, and the first action."
 youtube: ""
@@ -26,7 +30,7 @@ episode: "IA-000"
 pillar: Breaches and incidents
 draft: true
 corrections:
-  - date: 2026-11-25
+  - date: 2026-12-08
     change: Page created
     reason: Initial publication
 ---
@@ -51,11 +55,13 @@ Who is exposed, who is not, and the conditions that have to all be true.
 
 ## What happened
 
-The short version and the timeline. Link the record, not a retelling. Write times in UTC only.
+The short version and the timeline. Link the record, not a retelling. Write times in UTC only. Do not put `UTC` in the time cell.
 
 | Time (UTC) | Event | Who says so |
 | --- | --- | --- |
-| Mon DD, 2026 | What happened | Primary source |
+| Dec 8, 2026 | Time of day not published. Vendor publishes its incident update. | Official update |
+| Dec 8, 2026, 14:05 | Vendor posts a short follow-up on its official channel. | Official post |
+| Not published | Attacker access path, as described by the vendor. | Official update |
 
 ## Technical breakdown
 
@@ -63,7 +69,14 @@ Defensive mechanics only. Extra depth, commands, and indicators belong here or i
 
 ## Detection and indicators
 
-What to look for, who published it, and what is not known.
+What to look for, who published it, and what is not known. Use a list for lure themes or checks, and a blockquote for official paths. Do not use a fenced text block or ASCII arrows here.
+
+**Lure themes to flag** (not confirmed campaigns; expected based on the record):
+
+- "Example lure" you did not start
+- An unexpected text or call asking you to read back a code
+
+> **Official path.** Type the organization's address yourself. Do not click a link from the message.
 
 ## Protect yourself roadmap
 
@@ -95,7 +108,7 @@ Name the resource and link it. Say what it is for.
 
 | Date | Change | Reason |
 | --- | --- | --- |
-| Mon DD, 2026 | Page created | Initial publication |
+| Dec 8, 2026 | Page created | Initial publication |
 
 ## About this page
 

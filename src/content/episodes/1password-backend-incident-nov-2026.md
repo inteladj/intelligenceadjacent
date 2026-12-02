@@ -15,9 +15,12 @@ episode: "IA-003"
 severity: Medium
 status: disclosed
 pillar: Breaches and incidents
-updated: 2026-11-25
+updated: 2026-12-02
 draft: false
 corrections:
+  - date: 2026-12-02
+    change: Logged 1Password's Dec 1, 2026 notice that it has finished notifying all affected customers. The root-cause report is still promised in the coming weeks.
+    reason: Official blog update
   - date: 2026-11-25
     change: Page created
     reason: Initial publication
@@ -42,6 +45,8 @@ corrections:
 1Password says the attacker downloaded records for "a subset of our users." It has not published how many, or how it chose them. If you use 1Password, assume your name and email address could be in that set and act accordingly. That costs you nothing and covers the real risk.
 
 A small number of users were in the middle of an invitation, provisioning or account recovery during the incident. 1Password says those users have been notified directly. If you did not get that notice, 1Password's post does not ask you to do anything about tokens.
+
+On Dec 1, 2026, 1Password said it had completed notifying all customers affected by the incident. It did not publish a time of day for that update. A root-cause report is still promised in the coming weeks, as 1Password said on Nov 26, 2026. No report has been published yet.
 
 If you are an administrator of a 1Password Business or Teams account, you have a bit more to check. See the enterprise steps in the roadmap below.
 
@@ -201,7 +206,7 @@ The shared lesson: developer identity, then CI/CD, then production. The encrypti
 
 ### Cited and authoritative
 
-1. [1Password: Update on a security incident involving 1Password's backend systems (Nov 25, 2026)](https://1password.com/blog/update-on-nov-2026-security-incident). Used for: timeline start, attack path, affected and unaffected data, token and code change, remediation, customer guidance.
+1. [1Password: Update on a security incident involving 1Password's backend systems (Nov 25, 2026; latest-updates block dated Dec 1, 2026 and Nov 26, 2026)](https://1password.com/blog/update-on-nov-2026-security-incident). Used for: timeline start, attack path, affected and unaffected data, token and code change, remediation, customer guidance, the Dec 1 notice that all affected customers have been notified, and the Nov 26 promise of a root-cause report in the coming weeks.
 2. [1Password on X: incident announcement (Nov 25, 2026, 17:28 UTC)](https://x.com/1Password/status/2125642686443258030). Used for: disclosure time and the "no vault content or keys accessed" statement.
 3. [1Password Security Design White Paper](https://agilebits.github.io/security-design/1Password_Security_Design.pdf). Used for: two-secret key derivation and the SRP verifier.
 4. [1Password Support: email and marketing domains](https://support.1password.com/email-domains/). Used for: sender domains.
@@ -237,6 +242,7 @@ The shared lesson: developer identity, then CI/CD, then production. The encrypti
 
 | Date | Change | Reason |
 | --- | --- | --- |
+| Dec 1, 2026 | 1Password says it has completed notifying all customers affected by the incident. A root-cause report is still promised in the coming weeks. Time of day was not published. | Official blog, Dec 1, 2026 and Nov 26, 2026 |
 | Nov 25, 2026 | Page created | Initial publication |
 
 ## About this page

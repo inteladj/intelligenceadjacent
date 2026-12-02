@@ -18,9 +18,12 @@ episode: "IA-004"
 severity: High
 status: actively exploited
 pillar: Exploited vulnerabilities and patches
-updated: 2026-12-01
+updated: 2026-12-02
 draft: false
 corrections:
+  - date: 2026-12-02
+    change: Logged that CISA added CVE-2026-136716 to KEV on Nov 27, 2026, with a federal due date of Nov 30, 2026. Replaced the "not in KEV as of 2026.11.25" wording.
+    reason: Correction; the live page was out of date
   - date: 2026-12-01
     change: Page reformatted to the standard notes template; no factual changes.
     reason: Formatting only
@@ -34,7 +37,7 @@ corrections:
 ## TL;DR
 
 - **What:** On Nov 25, 2026, Drupal published SA-CORE-2026-019 (CVE-2026-136716). It says the Nov 18 installer fix, SA-CORE-2026-017 (CVE-2026-132165), left "certain sites in unusual or incomplete install states" still open to site takeover, "including production sites."
-- **Is it exploited:** Yes, according to Drupal: "This is being exploited in the wild." The first installer flaw was also exploited, and CISA added it to its Known Exploited Vulnerabilities (KEV) catalog on Nov 24, 2026.
+- **Is it exploited:** Yes, according to Drupal: "This is being exploited in the wild." The first installer flaw was also exploited, and CISA added it to its Known Exploited Vulnerabilities (KEV) catalog on Nov 24, 2026. CISA added the second flaw, CVE-2026-136716, on Nov 27, 2026.
 - **Why it's nasty:** Drupal says "it is not apparent in the user interface if a site is in the affected vulnerable state." Your admin screens won't tell you.
 - **Do this now:** Update to Drupal 11.4.14, 11.3.23 or 10.6.23. Then run `update.php` (or `drush updatedb`), because "an update hook must run to fix existing production sites in this state." Block `/core/install.php` at the web server. Check user 1's email, password and recent changes.
 - **If you already blocked the installer:** Drupal says you are not vulnerable to this one. Patch anyway.
@@ -68,6 +71,7 @@ All times are UTC. Where Drupal hasn't published a time of day, we say so.
 | Nov 24, 2026 | CISA adds CVE-2026-132165 to KEV, with a federal due date of Nov 27, 2026 and forensic triage required. | CISA KEV; CISA alert |
 | Nov 25, 2026 | SA-CORE-2026-019 (CVE-2026-136716) ships. Fixed in 11.4.14, 11.3.23 and 10.6.23. Highly critical 21/25. Exploited in the wild. The OSV record was published at 17:04 UTC. | SA-CORE-2026-019; OSV |
 | Nov 26, 2026, 00:44 UTC | CVE records for both issues appear on cve.org. | cve.org |
+| Nov 27, 2026 | CISA adds CVE-2026-136716 to KEV, with a federal due date of Nov 30, 2026 and forensic triage required. | CISA KEV; CISA alert (Nov 27, 2026) |
 | Nov 27, 2026 | KEV due date for CVE-2026-132165 for US federal civilian agencies. | CISA KEV |
 
 Two things stand out. First, Drupal did the responsible thing up front: a public warning two days ahead, a release window in UTC, and a plain statement that attacks could follow fast. They did, about a day later. Second, the fix that most admins rushed out last week turned out not to cover every site. That's the "patch didn't hold" part.
@@ -91,7 +95,7 @@ Two things stand out. First, Drupal did the responsible thing up front: a public
 
 SecurityWeek noted on Nov 25, 2026 that no public information on the attacks appeared to be available. We haven't found any since. We're not going to guess at victims.
 
-**About KEV:** CVE-2026-132165 (the first flaw) is in KEV. CVE-2026-136716 (the second flaw) was **not** in KEV as of catalog version 2026.11.25, released Nov 25, 2026 at 19:48 UTC, when we checked on Nov 26, 2026, and again at 02:44 UTC the same day. Drupal itself says it's exploited, so don't wait for a KEV listing to act.
+**About KEV:** CVE-2026-132165 (the first flaw) is in KEV, added Nov 24, 2026. CVE-2026-136716 (the second flaw) was not in KEV as of catalog version 2026.11.25, when we checked on Nov 26, 2026. CISA added it on Nov 27, 2026, with a federal due date of Nov 30, 2026 and forensic triage required. The catalog version as of this update is 2026.11.30, released Nov 30, 2026, at 19:44 UTC.
 
 ## Technical breakdown
 
@@ -185,7 +189,7 @@ There's nothing to patch on your end. This is a server-side problem. The usual r
 2. Patch to the 019 releases and run `drush updatedb` across the fleet. Track the database update as its own step in your change ticket.
 3. Block `/core/install.php` at the edge or web server on every site. Drupal's guide recommends doing both: block it at the server and remove the file after each Composer run.
 4. Review web logs from Nov 18, 2026 onward for installer requests, and check user 1 on every site.
-5. If you're a US federal civilian agency, CVE-2026-132165 is due Nov 27, 2026 under KEV, with forensic triage required. Treat CVE-2026-136716 the same way, KEV listing or not.
+5. If you're a US federal civilian agency, CVE-2026-132165 was due Nov 27, 2026 under KEV, and CVE-2026-136716 was due Nov 30, 2026. Both require forensic triage.
 6. Write down who's on call over the holiday weekend and who can approve an emergency change. Attackers don't take holidays off.
 
 ### What not to panic about
@@ -217,7 +221,7 @@ Drupal's security team did a lot right here: an advance warning with a UTC relea
 - [Drupal: Securing the installer (install.php)](https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-the-installer-installphp): Apache, Nginx and Composer options, plus the curl test.
 - [Drupal: Your Drupal site got hacked. Now what?](https://www.drupal.org/docs/develop/security/your-drupal-site-got-hacked-now-what): the official incident checklist.
 - [Drupal Security Advisories](https://www.drupal.org/security): subscribe to core advisories by email or RSS.
-- [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog): watch for a CVE-2026-136716 entry.
+- [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog): CVE-2026-136716 was added on Nov 27, 2026.
 - [OSV: DRUPAL-CORE-2026-019](https://osv.dev/vulnerability/DRUPAL-CORE-2026-019): machine-readable ranges for dependency scanners.
 - [Drush](https://www.drush.org/): `status`, `updatedb` and `user:information` used above.
 
@@ -229,8 +233,9 @@ Drupal's security team did a lot right here: an advance warning with a UTC relea
 - [Drupal Security Team, SA-CORE-2026-017 (Nov 18, 2026, updated)](https://www.drupal.org/sa-core-2026-017). Used for: the first advisory, versions, settings.php mitigation, exploitation update and re-rating.
 - [Drupal Security Team, PSA-2026-11-16 (Nov 16, 2026)](https://www.drupal.org/psa-2026-11-16). Used for: the advance warning, release window and original rating.
 - [Drupal security-news mailing list](https://lists.drupal.org/mailman3/hyperkitty/list/security-news@drupal.org/latest). Used for: the as-sent text of SA-CORE-2026-017.
-- [CISA, Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog). Used for: the CVE-2026-132165 entry and our check for CVE-2026-136716.
-- [CISA, "CISA Adds Three Known Exploited Vulnerabilities to Catalog" (Nov 24, 2026)](https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog). Used for: the KEV announcement.
+- [CISA, Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) (catalog version 2026.11.30, checked Dec 2, 2026). Used for: the CVE-2026-132165 and CVE-2026-136716 entries, including the Nov 27, 2026 date added and the Nov 30, 2026 federal due date for CVE-2026-136716.
+- [CISA, "CISA Adds Three Known Exploited Vulnerabilities to Catalog" (Nov 27, 2026)](https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog). Used for: the announcement that CVE-2026-136716 was added to KEV.
+- [CISA, "CISA Adds Three Known Exploited Vulnerabilities to Catalog" (Nov 24, 2026)](https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog). Used for: the earlier KEV announcement for CVE-2026-132165.
 - [CISA, BOD 26-04](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk). Used for: what the KEV due date means.
 - [CVE-2026-136716 on cve.org](https://www.cve.org/CVERecord?id=CVE-2026-136716). Used for: CWE-754 and record publication time.
 - [CVE-2026-132165 on cve.org](https://www.cve.org/CVERecord?id=CVE-2026-132165). Used for: CWE-306.
@@ -263,6 +268,7 @@ Drupal's security team did a lot right here: an advance warning with a UTC relea
 
 | Date | Change | Reason |
 | --- | --- | --- |
+| Dec 2, 2026 | CISA added CVE-2026-136716 to KEV on Nov 27, 2026, with a federal due date of Nov 30, 2026. Replaced the "not in KEV as of 2026.11.25" and "watch for an entry" wording. | CISA KEV catalog; CISA alert, Nov 27, 2026 |
 | Dec 1, 2026 | Page reformatted to the standard notes template; no factual changes. | Formatting only |
 | Nov 26, 2026 | Page created | Initial publication |
 | Nov 26, 2026, 02:44 UTC | Rechecked CISA KEV catalog 2026.11.25 | CVE-2026-136716 still not listed |
@@ -271,6 +277,6 @@ Drupal's security team did a lot right here: an advance warning with a UTC relea
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-004. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. If Drupal updates either advisory, or CISA adds CVE-2026-136716 to KEV, the change will be recorded in the corrections log above.
+Times on this page are UTC only. If Drupal or CISA updates either advisory or the KEV entry, the change will be recorded in the corrections log above.
 
 Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

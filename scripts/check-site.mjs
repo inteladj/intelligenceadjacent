@@ -297,6 +297,55 @@ const REQUIRED_H2 = [
   'Corrections log',
   'About this page',
 ];
+const ALLOWED_IMPACT_H2 = ['What was taken, and what it means', 'Scope and impact'];
+const TIMELINE_EVENT_MAX = 120;
+const TIME_CELL_DATE = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}, \d{4}$/;
+const TIME_CELL_CLOCK = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}, \d{4}, \d{2}:\d{2}$/;
+const CODE_FENCE_LANGS = new Set([
+  'bash',
+  'sh',
+  'shell',
+  'zsh',
+  'console',
+  'javascript',
+  'js',
+  'typescript',
+  'ts',
+  'json',
+  'python',
+  'py',
+  'yaml',
+  'yml',
+  'html',
+  'css',
+  'sql',
+  'go',
+  'rust',
+  'c',
+  'cpp',
+  'java',
+  'ruby',
+  'php',
+  'toml',
+  'xml',
+  'ini',
+  'dockerfile',
+  'diff',
+  'http',
+]);
+// Notes pages published before the tightened timeline and Detection rules.
+// Do not backfill these; new slugs get the extra checks below.
+const LEGACY_NOTES_SLUGS = new Set([
+  '1password-backend-incident-nov-2026',
+  'ai-assisted-intrusions',
+  'ai-cracked-encryption-rumor',
+  'college-board-account-incident-dec-2026',
+  'drupal-installer-sa-core-2026-019',
+  'federal-breach-wave',
+  'optimizely-cve-2026-132224',
+  'react2keys',
+  'wp-rocket-cve-2026-125812',
+]);
 const REQUIRED_ROADMAP_H3 = [
   'Individuals and families',
   'Small business',
@@ -351,6 +400,122 @@ function sectionBetween(body, startHeading, endTest) {
     }
   }
   return lines.slice(start + 1, end).join('\n');
+}
+
+function stripFencesAndComments(body) {
+  return body.replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '');
+}
+
+function headingOrderIssues(body, relative) {
+  const h2 = [...body.matchAll(/^## (.+)$/gm)].map((item) => item[1].trim());
+  const requiredSeen = h2.filter((heading) => REQUIRED_H2.includes(heading));
+  if (requiredSeen.join('\n') !== REQUIRED_H2.join('\n')) {
+    fail(`${relative} required headings are out of order (expected ${REQUIRED_H2.join(' / ')})`);
+  }
+  const extras = h2.filter((heading) => !REQUIRED_H2.includes(heading));
+  const happened = h2.indexOf('What happened');
+  const technical = h2.indexOf('Technical breakdown');
+  for (const heading of extras) {
+    const index = h2.indexOf(heading);
+    if (!ALLOWED_IMPACT_H2.includes(heading)) {
+      fail(`${relative} has an unexpected heading "## ${heading}"`);
+      continue;
+    }
+    if (happened === -1 || technical === -1 || index <= happened || index >= technical) {
+      fail(`${relative} heading "## ${heading}" must sit between What happened and Technical breakdown`);
+    }
+  }
+}
+
+function timelineCellIssues(body, relative) {
+  const tables = markdownTables(body);
+  const timeline = tables.find(
+    (table) =>
+      table.headers.length === TIMELINE_HEADERS.length &&
+      TIMELINE_HEADERS.every((header, index) => table.headers[index] === header),
+  );
+  if (!timeline) return;
+  timeline.rows.forEach((row, index) => {
+    const time = (row[0] ?? '').trim();
+    const event = (row[1] ?? '').trim();
+    const where = `${relative} timeline row ${index + 1}`;
+    if (/\bUTC\b/i.test(time)) {
+      fail(`${where} time cell must not include "UTC" (found "${time}")`);
+    }
+    const dateOnly = TIME_CELL_DATE.test(time);
+    const clock = TIME_CELL_CLOCK.test(time);
+    if (time !== 'Not published' && !dateOnly && !clock) {
+      fail(
+        `${where} time cell must be "Mon D, YYYY", "Mon D, YYYY, HH:MM", or "Not published" (found "${time}")`,
+      );
+    }
+    if (dateOnly && !event.startsWith('Time of day not published.')) {
+      fail(`${where} date-only event must start with "Time of day not published."`);
+    }
+    if (event.length > TIMELINE_EVENT_MAX) {
+      fail(`${where} event is ${event.length} characters; cap is ${TIMELINE_EVENT_MAX}`);
+    }
+  });
+}
+
+function isCodeSample(lang, content) {
+  if (CODE_FENCE_LANGS.has((lang || '').toLowerCase())) return true;
+  const lines = content
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (lines.length === 0) return false;
+  if (/lure themes to flag/i.test(content) || /official (reset )?path/i.test(content)) return false;
+  if (/->|→/.test(content)) return false;
+  const indicator =
+    /(?:\[\.]|https?:\/\/|\b\d{1,3}(?:\.\d{1,3}){3}\b|sha-?256|curl |grep |drush |npm |^[A-Fa-f0-9]{32,}$)/i;
+  const hits = lines.filter((line) => indicator.test(line)).length;
+  return hits >= Math.ceil(lines.length / 2);
+}
+
+function detectionFenceIssues(body, relative) {
+  const detection = sectionBetween(body, '## Detection and indicators', (line) => line.startsWith('## '));
+  const fence = /```(\w*)\r?\n([\s\S]*?)```/g;
+  let match;
+  while ((match = fence.exec(detection))) {
+    const lang = match[1] || '';
+    const content = match[2] || '';
+    if (!isCodeSample(lang, content)) {
+      fail(
+        `${relative} Detection and indicators has a non-code fenced block; use a list and blockquote callouts instead`,
+      );
+    }
+  }
+}
+
+function proseArrowIssues(body, relative) {
+  const prose = stripFencesAndComments(body);
+  if (/->|→/.test(prose)) {
+    fail(`${relative} has an ASCII arrow in prose; write the steps in words`);
+  }
+}
+
+function detectionHtmlIssues(html, relative) {
+  const match = html.match(/<h2[^>]*>Detection and indicators<\/h2>([\s\S]*?)(?=<h2|\Z)/i);
+  if (!match) return;
+  const section = match[1];
+  const pres = [...section.matchAll(/<pre\b([^>]*)>([\s\S]*?)<\/pre>/gi)];
+  for (const item of pres) {
+    const attrs = item[1] || '';
+    const lang = (attrs.match(/data-language="([^"]*)"/i) || ['', ''])[1];
+    const content = item[2].replace(/<[^>]+>/g, '');
+    if (!isCodeSample(lang, content)) {
+      fail(`${relative} Detection and indicators rendered a non-code <pre> block`);
+    }
+  }
+}
+
+function checkTightenedNotes(relative, body, html) {
+  headingOrderIssues(body, relative);
+  timelineCellIssues(body, relative);
+  detectionFenceIssues(body, relative);
+  proseArrowIssues(body, relative);
+  if (html) detectionHtmlIssues(html, relative);
 }
 
 function checkEpisodeMarkdown(file, text) {
@@ -436,20 +601,27 @@ const episodeFiles = fs.existsSync(episodesDir)
 if (episodeFiles.length === 0) fail('no episode markdown files found in src/content/episodes');
 
 for (const file of episodeFiles) {
-  const info = checkEpisodeMarkdown(file, read(file));
+  const source = read(file);
+  const info = checkEpisodeMarkdown(file, source);
   if (!info?.slug) continue;
   const built = path.join(dist, 'episodes', info.slug, 'index.html');
-  if (!fs.existsSync(built)) continue;
-  const html = read(built);
-  const relative = path.relative(root, built);
-  if (!html.includes('class="timeline"')) {
-    fail(`${relative} is missing the timeline component (check the Time (UTC) | Event | Who says so table)`);
+  const html = fs.existsSync(built) ? read(built) : '';
+  if (html) {
+    const relative = path.relative(root, built);
+    if (!html.includes('class="timeline"')) {
+      fail(`${relative} is missing the timeline component (check the Time (UTC) | Event | Who says so table)`);
+    }
+    if (!html.includes('How this was made')) fail(`${relative} is missing the "How this was made" callout`);
+    if (!info.youtubeEmpty && !html.includes('Watch the video')) {
+      fail(`${relative} is missing the video link`);
+    }
   }
-  if (!html.includes('How this was made')) fail(`${relative} is missing the "How this was made" callout`);
-  if (!info.youtubeEmpty && !html.includes('Watch the video')) {
-    fail(`${relative} is missing the video link`);
+  if (!LEGACY_NOTES_SLUGS.has(info.slug)) {
+    const body = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+    checkTightenedNotes(path.relative(root, file), body, html);
   }
 }
+
 
 if (failures.length > 0) {
   for (const message of failures) console.error(`check: ${message}`);

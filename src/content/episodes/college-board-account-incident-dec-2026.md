@@ -50,7 +50,7 @@ You are also in the affected workflow if you still need to create a new College 
 
 ## What happened
 
-College Board, the nonprofit that administers the SAT and AP exams and operates the CSS Profile, published a Security Incident Updates page dated Nov 27, 2026. Reuters described that statement as coming late on Friday, Nov 27, 2026. The page was last updated on Nov 29, 2026, at 19:00 UTC. When we opened it on Nov 30, 2026, and again on Dec 1, 2026, the official wording had not changed.
+College Board, the nonprofit that administers the SAT and AP exams and operates the CSS Profile, published a Security Incident Updates page dated Nov 27, 2026. Students had reported unexpected College Board password-change emails on Thanksgiving, Nov 26, 2026, in the United States, and a parent reached BleepingComputer the next day. Reuters described the official statement as coming late on Friday, Nov 27, 2026. The page was last updated on Nov 29, 2026, at 19:00 UTC. That revision restates or adds a disabled-account help path, proactive password resets, one-time sign-in codes, session sign-outs, a notice to federal law enforcement, and a request that institutions give CSS Profile deadline flexibility. When we opened the official page on Nov 30, 2026, and again on Dec 1, 2026, the wording had not changed. On Dec 1, 2026, the CSS Profile site still showed application buttons reading "Currently unavailable," plus a service-disruption banner about unauthorized activity.
 
 The official page says College Board identified unauthorized activity affecting certain user accounts and products. Its preliminary assessment is that "this activity involved sophisticated AI tools that have recently been leveraged to gain access to the systems of other major institutions worldwide." The investigation, it says, is ongoing.
 
@@ -58,18 +58,20 @@ College Board determined that the activity involved access to the systems studen
 
 The official page does not describe the vulnerability, name an AI tool, give a user count, mention a vendor, or confirm that CSS Profile application contents were stolen. Additional details below are what College Board told reporters, and are labeled that way.
 
+College Board told BleepingComputer there was a vulnerability in the signup page for professional accounts, that the basic account information was names and email addresses, that a "small portion" of users was affected, and that a third-party vendor that stores submitted financial aid information had a separate security breach at the same time, believed to be linked. It did not name the vendor. A College Board spokesperson told CBS News the work was still in the forensic investigation stage and the impacted subset was small; told Reuters a "small subset" of accounts was affected, that investigators were still assessing the impact on CSS Profile users, and offered a preliminary ARTEX finding; and told NPR the incident "has the markings of being facilitated by ARTEX," an open-source AI tool.
+
 <!-- A table with the headers Time (UTC), Event, and Who says so renders as a timeline. Write times in UTC only. -->
 
 | Time (UTC) | Event | Who says so |
 | --- | --- | --- |
-| Nov 26, 2026 | Time of day not published. Students reported unexpected College Board password-change emails, on Thanksgiving in the United States. A parent reached BleepingComputer the next day. | BleepingComputer, citing a parent and other user reports |
-| Nov 27, 2026 | Time of day not published on the official page. College Board first publishes its Security Incident Updates page, dated Nov 27, 2026. Reuters describes the statement as late Friday. | Official update page; Reuters |
-| Nov 28, 2026, 17:45 UTC | BleepingComputer publishes details College Board told the outlet, including a professional-account signup-page flaw, names and email addresses, a "small portion" of users, and an unnamed financial-aid vendor breach believed to be linked. | BleepingComputer (article dateline converted to 17:45 UTC) |
-| Nov 28, 2026, 21:19 UTC | A College Board spokesperson tells CBS News the work is still in the forensic investigation stage and the impacted subset is small. | CBS News |
-| Nov 28, 2026, 22:32 UTC | Reuters publishes comments from a College Board spokesperson: a "small subset" of accounts, names and email addresses, CSS Profile impact still being assessed, and a preliminary ARTEX finding. | Reuters, via the Yahoo News reprint of Nov 28, 2026, 22:32 UTC |
-| Nov 29, 2026, 16:32 UTC | A College Board spokesperson tells NPR the incident "has the markings of being facilitated by ARTEX," an open-source AI tool. | NPR |
-| Nov 29, 2026, 19:00 UTC | Official page last updated. It restates or adds the disabled-account help path, proactive password resets, one-time sign-in codes, session sign-outs, the law-enforcement notice, and a request that institutions give CSS Profile deadline flexibility. | Official update page caption |
-| Dec 1, 2026 | Official page text unchanged from the Nov 29, 19:00 UTC revision. The CSS Profile site still showed application buttons reading "Currently unavailable," plus a service-disruption banner about unauthorized activity. | Direct open, Dec 1, 2026 |
+| Nov 26, 2026 | Time of day not published. Students reported unexpected College Board password-change emails on Thanksgiving. | BleepingComputer, citing a parent and other user reports |
+| Nov 27, 2026 | Time of day not published. College Board first publishes its Security Incident Updates page. | Official update page; Reuters |
+| Nov 28, 2026, 17:45 | BleepingComputer publishes what College Board told it about a signup-page flaw and a linked vendor breach. | BleepingComputer (article dateline converted to 17:45 UTC) |
+| Nov 28, 2026, 21:19 | A College Board spokesperson tells CBS News the work is still in the forensic investigation stage and the impacted subset is small. | CBS News |
+| Nov 28, 2026, 22:32 | A spokesperson tells Reuters a "small subset" of accounts was affected and offers a preliminary ARTEX finding. | Reuters, via the Yahoo News reprint of Nov 28, 2026, 22:32 UTC |
+| Nov 29, 2026, 16:32 | A spokesperson tells NPR it "has the markings of being facilitated by ARTEX," an open-source AI tool. | NPR |
+| Nov 29, 2026, 19:00 | Official page last updated, adding help paths, proactive resets, one-time codes, and a flexibility request. | Official update page caption |
+| Dec 1, 2026 | Time of day not published. Official page text unchanged; CSS Profile still showed "Currently unavailable." | Direct open, Dec 1, 2026 |
 
 College Board has not published when the unauthorized activity began, when it was detected, or how long password resets could be initiated.
 
@@ -101,20 +103,17 @@ College Board told BleepingComputer it planned password resets for affected stud
 
 College Board has not published indicators of compromise, attacker infrastructure, or a technical description of the signup-page flaw. We will not invent any. What you can watch for is follow-on phishing that copies the real notices.
 
-```text
-Lure themes to flag (not confirmed campaigns; expected because real reset mail is going out, and names and emails were reported as exposed):
-  - "Your College Board password was reset" / "Reset your password now"
-  - "Your account has been disabled" + a link to "restore access"
-  - "CSS Profile deadline" / "your financial aid application will be rejected"
-  - "Verify your Social Security number" or "enter your previous password"
-  - An unexpected text or call asking you to read back a one-time code
-Official reset path:
-  Type CollegeBoard.org yourself and use Forgot Password
-  College Board says it will never ask for your previous password or Social Security number in this process
-Disabled-account path, per the official FAQ:
-  Contact Us page -> Submit Request -> topic "Login Assistance"
-  Description: "Disabled Account Assistance"
-```
+**Lure themes to flag** (not confirmed campaigns; expected because real reset mail is going out, and names and emails were reported as exposed):
+
+- "Your College Board password was reset" / "Reset your password now"
+- "Your account has been disabled" plus a link to "restore access"
+- "CSS Profile deadline" / "your financial aid application will be rejected"
+- "Verify your Social Security number" or "enter your previous password"
+- An unexpected text or call asking you to read back a one-time code
+
+> **Official reset path.** Type CollegeBoard.org yourself and use Forgot Password. College Board says it will never ask for your previous password or Social Security number in this process.
+
+> **Disabled-account path, per the official FAQ.** Go to the Contact Us page, choose Submit Request, and set the topic to "Login Assistance." In the description, type "Disabled Account Assistance."
 
 CISA notes that AI can make a phishing email look clean, so spelling is no longer a reliable tell. Urgency is the better tell: a message that says you must act in the next hour, or that aid will be denied if you do not. College Board's longstanding scam guidance is that it does not make unsolicited calls asking for credit card, bank, password, or Social Security information. Caller ID can be spoofed. If you did not start the conversation, do not give them anything.
 

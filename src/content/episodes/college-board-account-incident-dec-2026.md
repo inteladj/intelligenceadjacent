@@ -17,9 +17,12 @@ severity: Medium
 status: disclosed
 episode: "IA-009"
 pillar: Breaches and incidents
-updated: 2026-12-01
+updated: 2026-12-02
 draft: false
 corrections:
+  - date: 2026-12-02
+    change: Logged the Dec 1, 2026, 23:30 UTC official page update, including the SAT Dec 5 confirmation and the "verification code" wording.
+    reason: College Board revised its security page
   - date: 2026-12-01
     change: Page created
     reason: Initial publication
@@ -30,7 +33,7 @@ corrections:
 ## TL;DR
 
 - **What:** College Board has identified unauthorized activity in the systems students and professionals use to create new College Board accounts and to submit CSS Profile applications for financial aid. It says that access allowed the actors to see basic account information for a subset of users and to start password resets in some cases.
-- **Status:** The official update was first published on Nov 27, 2026, and was last updated on Nov 29, 2026, at 19:00 UTC. As of Dec 1, 2026, that was still the latest official wording. CSS Profile and new-account creation remained unavailable.
+- **Status:** The official update was first published on Nov 27, 2026, and was revised on Nov 29, 2026, at 19:00 UTC. College Board updated the page again on Dec 1, 2026, at 23:30 UTC, and retitled it "College Board Security Incident: Latest Updates." CSS Profile and new-account creation remained unavailable.
 - **What is not confirmed:** how many users are in the "subset," whether CSS Profile application contents were copied, the name of a third-party vendor College Board described to the press, or a confirmed technical finding that a specific AI tool was used.
 - **Do this now:** If you get a password-reset email, do not click the link. Open a browser, type CollegeBoard.org, and use Forgot Password there. College Board says it will never ask for your previous password or Social Security number in that process.
 - **Then:** If your account was disabled, follow the official Contact Us path below. If a CSS Profile is still due, email each college's financial aid office in writing. File the FAFSA on StudentAid.gov if it is also due; that form is separate and is not part of this outage.
@@ -38,7 +41,7 @@ corrections:
 
 | Unpublished | Still down | Dec 5, 2026 |
 | --- | --- | --- |
-| Number of affected users still not published | CSS Profile and new-account creation still unavailable as of Dec 1, 2026 | Next SAT test date; College Board told the press it planned resets for some students and proctors ahead of that exam |
+| Number of affected users still not published | CSS Profile and new-account creation still unavailable as of the Dec 1, 2026, 23:30 UTC update | Dec 5, 2026 SAT is on, College Board said in that update; sign in at CollegeBoard.org beforehand, and you may need Forgot Password |
 
 ## Am I affected?
 
@@ -46,11 +49,11 @@ College Board says that if your account was affected, you will hear from it dire
 
 If you have a College Board account, assume you may receive a real password-reset email, and assume you may also receive a fake one that looks like it. That is the practical risk even if your account was never touched. Existing account holders can still sign in, College Board says, with reduced functionality, a proactive password reset, and a new one-time code sent by email or text at every sign-in.
 
-You are also in the affected workflow if you still need to create a new College Board account, submit a CSS Profile, or help someone else do either of those things. Those services are temporarily unavailable. SAT proctors and other professionals who use College Board accounts to administer the Dec 5, 2026 test should expect possible official resets and should use the same "type the site yourself" rule.
+You are also in the affected workflow if you still need to create a new College Board account, submit a CSS Profile, or help someone else do either of those things. Those services are temporarily unavailable. SAT proctors and other professionals who use College Board accounts to administer the Dec 5, 2026 test should expect possible official resets and should use the same "type the site yourself" rule. In the Dec 1, 2026 update, College Board said the Dec 5 SAT Weekend administration is on, and that test takers and testing staff should sign in at CollegeBoard.org beforehand and may need to use Forgot Password.
 
 ## What happened
 
-College Board, the nonprofit that administers the SAT and AP exams and operates the CSS Profile, published a Security Incident Updates page dated Nov 27, 2026. Students had reported unexpected College Board password-change emails on Thanksgiving, Nov 26, 2026, in the United States, and a parent reached BleepingComputer the next day. Reuters described the official statement as coming late on Friday, Nov 27, 2026. The page was last updated on Nov 29, 2026, at 19:00 UTC. That revision restates or adds a disabled-account help path, proactive password resets, one-time sign-in codes, session sign-outs, a notice to federal law enforcement, and a request that institutions give CSS Profile deadline flexibility. When we opened the official page on Nov 30, 2026, and again on Dec 1, 2026, the wording had not changed. On Dec 1, 2026, the CSS Profile site still showed application buttons reading "Currently unavailable," plus a service-disruption banner about unauthorized activity.
+College Board, the nonprofit that administers the SAT and AP exams and operates the CSS Profile, published a Security Incident Updates page dated Nov 27, 2026. Students had reported unexpected College Board password-change emails on Thanksgiving, Nov 26, 2026, in the United States, and a parent reached BleepingComputer the next day. Reuters described the official statement as coming late on Friday, Nov 27, 2026. The page was revised on Nov 29, 2026, at 19:00 UTC, adding a disabled-account help path, proactive password resets, one-time sign-in codes, session sign-outs, a notice to federal law enforcement, and a request that institutions give CSS Profile deadline flexibility. College Board updated the page again on Dec 1, 2026, at 23:30 UTC, and retitled it "College Board Security Incident: Latest Updates." That revision says College Board is initiating a password reset and reaching out directly to these users by email, and it tells anyone who cannot access an account to check for that email and follow the instructions. A new FAQ says the Dec 5, 2026 SAT Weekend administration is on; test takers and testing staff should visit CollegeBoard.org beforehand and confirm they can sign in, and they may need to use Forgot Password. The added sign-in step is now called a "verification code." CSS Profile and new-account creation remained unavailable. On Dec 1, 2026, the CSS Profile site still showed application buttons reading "Currently unavailable," plus a service-disruption banner about unauthorized activity.
 
 The official page says College Board identified unauthorized activity affecting certain user accounts and products. Its preliminary assessment is that "this activity involved sophisticated AI tools that have recently been leveraged to gain access to the systems of other major institutions worldwide." The investigation, it says, is ongoing.
 
@@ -70,8 +73,8 @@ College Board told BleepingComputer there was a vulnerability in the signup page
 | Nov 28, 2026, 21:19 | A College Board spokesperson tells CBS News the work is still in the forensic investigation stage and the impacted subset is small. | CBS News |
 | Nov 28, 2026, 22:32 | A spokesperson tells Reuters a "small subset" of accounts was affected and offers a preliminary ARTEX finding. | Reuters, via the Yahoo News reprint of Nov 28, 2026, 22:32 UTC |
 | Nov 29, 2026, 16:32 | A spokesperson tells NPR it "has the markings of being facilitated by ARTEX," an open-source AI tool. | NPR |
-| Nov 29, 2026, 19:00 | Official page last updated, adding help paths, proactive resets, one-time codes, and a flexibility request. | Official update page caption |
-| Dec 1, 2026 | Time of day not published. Official page text unchanged; CSS Profile still showed "Currently unavailable." | Direct open, Dec 1, 2026 |
+| Nov 29, 2026, 19:00 | Official page revised, adding help paths, proactive resets, one-time codes, and a flexibility request. | Official update page caption |
+| Dec 1, 2026, 23:30 | Official page updated and retitled "College Board Security Incident: Latest Updates." Password-reset emails to affected users; Dec 5 SAT is on; "verification code" wording; CSS Profile still unavailable. | Official update page, Dec 1, 2026, 23:30 UTC |
 
 College Board has not published when the unauthorized activity began, when it was detected, or how long password resets could be initiated.
 
@@ -87,7 +90,7 @@ Here is the high-level picture, with a strict line between the official page and
 | What "basic account information" includes | Names and email addresses submitted during registration, according to press interviews | College Board to BleepingComputer; a spokesperson to Reuters and NPR | Whether any other account fields were included |
 | Adjacent incident | A third-party vendor that stores submitted financial aid information had a separate security breach at the same time, believed to be linked | College Board told BleepingComputer. The official page does not mention a vendor. | The vendor's name; what was accessed there |
 | Test content | No evidence of improper access to the repository of test scores and content, to date. Exam questions were not accessed, College Board told BleepingComputer. | Official page (scores and content); BleepingComputer (exam questions) | A completed forensic report |
-| Response | Disabled accounts where activity was detected, signed out sessions, reset passwords proactively, added a one-time email or text code at every sign-in, shut off new-account creation and CSS Profile, notified law enforcement | Official update page (Nov 29, 2026, 19:00 UTC revision) | A restoration date |
+| Response | Disabled accounts where activity was detected, signed out sessions, reset passwords proactively, added a one-time verification code by email or text at every sign-in, shut off new-account creation and CSS Profile, notified law enforcement, and, as of Dec 1, 2026, is emailing affected users about a password reset | Official update page (Dec 1, 2026, 23:30 UTC revision) | A restoration date |
 
 CSS Profile is College Board's application for non-federal institutional aid. The FAFSA, on StudentAid.gov, is a separate federal form. CSS Profile applications can include family income and tax details. That is what the form is for, not a confirmation that those details were stolen. A College Board spokesperson told Reuters that investigators were still assessing the impact on CSS Profile users.
 
@@ -176,7 +179,7 @@ CSS Profile deadlines are set by colleges, not by College Board, and some were c
 
 ### Cited and authoritative
 
-1. [College Board: Security Incident Updates](https://newsroom.collegeboard.org/securityupdate) (dated Nov 27, 2026; last updated Nov 29, 2026, 19:00 UTC; re-opened Nov 30 and Dec 1, 2026). Used for: official scope, preliminary AI-tools wording, basic account information for a subset of users, password resets in some cases, law-enforcement notice, "no evidence" of improper access to test scores and content, new-account and CSS Profile shutdown, disabled-account help path, proactive password resets, session sign-outs, one-time sign-in codes, and reset-email guidance.
+1. [College Board: Security Incident Updates](https://newsroom.collegeboard.org/securityupdate) (dated Nov 27, 2026; revised Nov 29, 2026, 19:00 UTC; updated Dec 1, 2026, 23:30 UTC and retitled "College Board Security Incident: Latest Updates"). Used for: official scope, preliminary AI-tools wording, basic account information for a subset of users, password resets in some cases, law-enforcement notice, "no evidence" of improper access to test scores and content, new-account and CSS Profile shutdown, disabled-account help path, proactive password resets, session sign-outs, one-time sign-in codes, reset-email guidance, the Dec 1 password-reset emails, the Dec 5 SAT FAQ, and the "verification code" wording.
 2. [BleepingComputer: College Board confirms data breach after unauthorized password changes](https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/) (Nov 28, 2026, 17:45 UTC, converted from the article's 12:45 PM dateline). Used for: what College Board told the outlet about a professional-account signup-page vulnerability, names and email addresses, a "small portion" of the user base, an unnamed financial-aid vendor breach believed to be linked, exam questions not accessed, no contact from threat actors, Thanksgiving (Nov 26, 2026) user reports, planned resets ahead of Dec 5, 2026, and deadlines "as early as December 1."
 3. [Reuters, via Yahoo News: Cyberattack on SAT administrator College Board exposed user data, organization says](https://www.yahoo.com/news/us/articles/cyberattack-sat-administrator-college-board-223259361.html) (published Nov 28, 2026, 22:32 UTC). Used for: a College Board spokesperson on a "small subset," names and email addresses, investigators still assessing CSS Profile impact, and the preliminary ARTEX finding. The same Reuters text was cross-checked in [The Straits Times reprint](https://www.straitstimes.com/world/united-states/cyberattack-on-sat-administrator-college-board-exposed-user-data-organisation-says).
 4. [NPR: College Board says hackers likely used AI to access student accounts](https://www.npr.org/2026/11/29/nx-s1-6057155/college-board-hackers-ai-access-student-accounts) (Nov 29, 2026, 16:32 UTC). Used for: the attributed spokesperson quote that the incident "has the markings of being facilitated by ARTEX." Not used for NPR's additional wording about other breaches.
@@ -210,6 +213,7 @@ No factual corrections yet.
 
 | Date | Change | Reason |
 | --- | --- | --- |
+| Dec 1, 2026, 23:30 UTC | Official page updated and retitled "College Board Security Incident: Latest Updates." College Board is initiating a password reset and emailing affected users; a FAQ confirms the Dec 5, 2026 SAT is on (sign in at CollegeBoard.org beforehand; you may need Forgot Password); "authentication code" is now "verification code"; CSS Profile is still unavailable. | Official update page, Dec 1, 2026, 23:30 UTC |
 | Dec 1, 2026 | Page created | Initial publication |
 
 ## About this page

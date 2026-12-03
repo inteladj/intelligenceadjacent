@@ -33,6 +33,9 @@ corrections:
   - date: 2026-12-02
     change: "Logged the Dec 2, 2026 US agency and eight-company post-quantum statements, the Cloudflare CEO's remark that the briefing is separate from the Nov 30 papers, and Cloudflare's move of its full post-quantum target from 2029 to 2027. As of Dec 3, 2026, no public working attack has been shown, and NIST has made no statement."
     reason: Official statements dated Dec 2, 2026, and Dec 3 UTC follow-ups
+  - date: 2026-12-03
+    change: "Noted that OpenSSL 3.5 uses hybrid post-quantum TLS key exchange by default, and that the OpenSSL FIPS Provider 3.5.9 holds NIST CMVP certificate #5586, issued Nov 13, 2026, covering ML-KEM, ML-DSA, and SLH-DSA. OpenSSL 3.0 reached end of life on Sep 7, 2026."
+    reason: Official CMVP certificate and OpenSSL Corporation announcement, verified Dec 3, 2026
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against primary records. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -151,6 +154,8 @@ This tier is for teams that already own post-quantum migration, TLS, or key-mana
 2. Where you can support it, choose the highest security level of the current lattice standards, prefer hybrid classical-plus-post-quantum designs, and keep cryptographic agility so you can change algorithms later.
 3. CIRG also recommends diversifying future standards, including continued work on unstructured lattices. That is a standards-planning point, not a "rip and replace today" order.
 4. If a vendor or a news summary tells you to rotate everything immediately because "AI cracked encryption," ask for the paper and for an independent reading. The official record on Nov 30, 2026 was: no practical, real-world consequences for today's security systems, and a galactic cost against current ML-KEM and ML-DSA parameter sets.
+5. OpenSSL 3.5, an LTS release from April 2025, uses hybrid post-quantum key exchange (X25519MLKEM768) by default for TLS. Upgrading moves connections to post-quantum key exchange wherever the peer supports it, while certificates and signatures stay classical for now.
+6. Teams bound by FIPS 140-3 also now have a validated option: the OpenSSL FIPS Provider 3.5.9, NIST CMVP certificate #5586, issued Nov 13, 2026, which includes ML-KEM, ML-DSA, and SLH-DSA. OpenSSL 3.0 reached end of life on Sep 7, 2026.
 
 ### What not to panic about
 
@@ -177,6 +182,8 @@ NIST had not published a statement on these papers as of the research pass for t
 - [Cloudflare: Post-quantum cryptography is still safe](https://blog.cloudflare.com/pq-is-still-safe/): a Dec 1, 2026 operator-facing reading that the research does not impact deployed cryptosystems.
 - [Coinbase: AI and cryptography](https://www.coinbase.com/blog/ai-and-cryptography-what-we-know-and-how-we-protect-client-assets): a Nov 28, 2026 pre-drop official comment on the rumor week, including that RSA is not what blockchains use for signatures.
 - [CISA: Recognize and Report Phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing): useful if scam messages start riding this news. This is general phishing guidance, not a CISA statement on the papers.
+- [NIST CMVP certificate #5586, OpenSSL FIPS Provider](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5586): the FIPS 140-3 validation record, issued Nov 13, 2026. The approved algorithm list includes ML-KEM, ML-DSA, and SLH-DSA.
+- [OpenSSL Corporation, "OpenSSL FIPS Provider 3.5.9: FIPS 140-3 validated, post-quantum included"](https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html) (Nov 20, 2026): the vendor announcement, including that OpenSSL 3.5 uses hybrid post-quantum TLS key exchange by default and that OpenSSL 3.0 reached end of life on Sep 7, 2026.
 
 ## Sources
 
@@ -222,6 +229,8 @@ NIST had not published a statement on these papers as of the research pass for t
 20. [Matthew Prince, X posts](https://x.com/eastdakota/status/2128329678633287903) (Dec 3, 2026, 03:25:12 UTC, id 2128329678633287903) and [reply](https://x.com/eastdakota/status/2128344665791598969) (04:24:45 UTC, id 2128344665791598969). Used for: the CEO's wording that Cloudflare was briefed, that "it's a big deal," and that details cannot yet be shared; and the later replies that the briefing is "siloed from what was announced yesterday" and "Two completely separate things."
 21. [JP Aumasson, Mari Galicer, Sharon Goldberg, and John Graham-Cumming, Cloudflare, "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027"](https://blog.cloudflare.com/project-quantum-leap/) (Dec 3, 2026). Used for: Cloudflare moving its full post-quantum target from 2029 to 2027.
 22. [Richard Horne, UK NCSC, "NCSC advises urgent action on migration to post-quantum cryptography"](https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography) (Dec 2, 2026). Used for: the statement that the NSA advisory "discusses a threat to certain forms of cryptographic systems currently in use," the reminder of NCSC timelines with a focus on highest-priority actions by Jan 1, 2031, and the line that for most users and systems a measured approach to PQC migration should be taken.
+23. [NIST CMVP, certificate #5586, OpenSSL FIPS Provider](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5586). Used for: the module name; FIPS 140-3; Active status; the Nov 13, 2026 initial validation date; and the approved algorithm list, including ML-KEM (key generation and encapsulation/decapsulation), ML-DSA (key generation, signing, and verification), and SLH-DSA (key generation, signing, and verification).
+24. [OpenSSL Corporation, "OpenSSL FIPS Provider 3.5.9: FIPS 140-3 validated, post-quantum included"](https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html) (Nov 20, 2026). Used for: the validated module version, OpenSSL FIPS Provider 3.5.9; confirmation of certificate #5586 and the Nov 13, 2026 issue date; OpenSSL 3.5 as an LTS release from April 2025 that uses hybrid post-quantum key exchange (X25519MLKEM768) by default for TLS; the point that certificates and signatures stay classical for now; and OpenSSL 3.0 reaching end of life on Sep 7, 2026.
 
 ## Corrections log
 
@@ -233,6 +242,7 @@ No corrections to the underlying facts. The YouTube videos were replaced the sam
 | Dec 1, 2026 | Long-form and both Shorts replaced; this page now links e3ITDsA4xfc, R8LKVfSXoI8, and G8dkVm1Apow | The first public uploads pronounced AI too slowly and left long gaps in the opener |
 | Dec 1, 2026 | Replaced the long-form and both Shorts again. This page now links https://youtu.be/WFsqwPXwUqQ (WFsqwPXwUqQ), https://youtu.be/FcRo0P6dI54 (FcRo0P6dI54), and https://youtu.be/5hCLX1iNJ-M (5hCLX1iNJ-M). | Re-voiced with fewer repeated names and steadier name pronunciation; replaced e3ITDsA4xfc, R8LKVfSXoI8, and G8dkVm1Apow. |
 | Dec 2, 2026 | US agencies and eight companies issued post-quantum migration statements. The NSA advised National Security Systems owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography and released advisory PP-26-4956. A joint statement from the Office of the National Cyber Director, the NSA, and CISA said American SI companies "have disclosed discoveries that impact the security of some cryptography currently in use" and that "recent SI advances do not present an immediate and widespread threat to that cryptography." The NSA release separately says this "presents a significant threat." Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a two-sentence statement supporting a move to NIST post-quantum cryptography standards "as soon as possible" (official pages dated Dec 2, 2026; Anthropic's X post at 03:18:54 UTC on Dec 3). Cloudflare CEO Matthew Prince said the briefing was "siloed from what was announced yesterday" and "Two completely separate things." Cloudflare moved its full post-quantum target from 2029 to 2027. The UK NCSC issued a Dec 2 statement pointing to its existing migration timelines. As of Dec 3, 2026, no public working attack has been shown, and NIST has made no statement. | Official statements dated Dec 2, 2026, and Dec 3 UTC follow-ups |
+| Dec 3, 2026 | Noted that OpenSSL 3.5 uses hybrid post-quantum TLS key exchange by default, and that the OpenSSL FIPS Provider 3.5.9 holds NIST CMVP certificate #5586, issued Nov 13, 2026, covering ML-KEM, ML-DSA, and SLH-DSA. OpenSSL 3.0 reached end of life on Sep 7, 2026. | Official CMVP certificate and OpenSSL Corporation announcement, verified Dec 3, 2026 |
 
 ## About this page
 

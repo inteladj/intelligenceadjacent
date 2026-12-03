@@ -18,9 +18,12 @@ episode: "IA-004"
 severity: High
 status: actively exploited
 pillar: Exploited vulnerabilities and patches
-updated: 2026-12-02
+updated: 2026-12-03
 draft: false
 corrections:
+  - date: 2026-12-03
+    change: "Added Drupal's Dec 1, 2026 guide on checking whether a site was compromised through the installer. If core/install.php was reachable at any point since Nov 18, 2026, block the installer and work through that checklist. This is an addition, not a correction."
+    reason: New official guide, verified Dec 3, 2026
   - date: 2026-12-02
     change: Logged that CISA added CVE-2026-136716 to KEV on Nov 27, 2026, with a federal due date of Nov 30, 2026. Replaced the "not in KEV as of 2026.11.25" wording.
     reason: Correction; the live page was out of date
@@ -40,6 +43,7 @@ corrections:
 - **Is it exploited:** Yes, according to Drupal: "This is being exploited in the wild." The first installer flaw was also exploited, and CISA added it to its Known Exploited Vulnerabilities (KEV) catalog on Nov 24, 2026. CISA added the second flaw, CVE-2026-136716, on Nov 27, 2026.
 - **Why it's nasty:** Drupal says "it is not apparent in the user interface if a site is in the affected vulnerable state." Your admin screens won't tell you.
 - **Do this now:** Update to Drupal 11.4.14, 11.3.23 or 10.6.23. Then run `update.php` (or `drush updatedb`), because "an update hook must run to fix existing production sites in this state." Block `/core/install.php` at the web server. Check user 1's email, password and recent changes.
+- **If the installer was reachable:** On Dec 1, 2026, Drupal published a guide, [Checking whether your Drupal site was compromised through the installer](https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-drupal-site-was-compromised-through-the-installer). If `/core/install.php` was reachable from the internet at any time since Nov 18, 2026, block the installer first, then work through that checklist. Drupal says updating alone does not clean up a compromised site.
 - **If you already blocked the installer:** Drupal says you are not vulnerable to this one. Patch anyway.
 
 | 21/25 | About 1 day | 7 days |
@@ -182,13 +186,14 @@ There's nothing to patch on your end. This is a server-side problem. The usual r
 2. If you're on a managed host, read its notice. Pantheon says its platform blocks the known path, and U-M says Acquia-hosted sites are protected too. Both still say to update.
 3. Make sure user 1's email is an address your business controls, not a former contractor's.
 4. Get the curl check result in writing. "We patched last week" isn't an answer anymore.
+5. If `/core/install.php` was reachable from the internet at any time since Nov 18, 2026, block it now and follow Drupal's Dec 1, 2026 guide on [checking whether the site was compromised through the installer](https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-drupal-site-was-compromised-through-the-installer).
 
 ### Enterprise
 
 1. Inventory every Drupal install, including staging, forgotten microsites, multisite children and anything a vendor stood up for a campaign.
 2. Patch to the 019 releases and run `drush updatedb` across the fleet. Track the database update as its own step in your change ticket.
 3. Block `/core/install.php` at the edge or web server on every site. Drupal's guide recommends doing both: block it at the server and remove the file after each Composer run.
-4. Review web logs from Nov 18, 2026 onward for installer requests, and check user 1 on every site.
+4. Review web logs from Nov 18, 2026 onward for installer requests, and check user 1 on every site. If `/core/install.php` was reachable from the internet at any time since Nov 18, 2026, block the installer first, then work through Drupal's Dec 1, 2026 guide, [Checking whether your Drupal site was compromised through the installer](https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-drupal-site-was-compromised-through-the-installer). Drupal says updating alone does not clean up a compromised site.
 5. If you're a US federal civilian agency, CVE-2026-132165 was due Nov 27, 2026 under KEV, and CVE-2026-136716 was due Nov 30, 2026. Both require forensic triage.
 6. Write down who's on call over the holiday weekend and who can approve an emergency change. Attackers don't take holidays off.
 
@@ -219,6 +224,7 @@ Drupal's security team did a lot right here: an advance warning with a UTC relea
 ## Free tools, trainings, and runbooks
 
 - [Drupal: Securing the installer (install.php)](https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-the-installer-installphp): Apache, Nginx and Composer options, plus the curl test.
+- [Drupal: Checking whether your Drupal site was compromised through the installer](https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-drupal-site-was-compromised-through-the-installer): official Dec 1, 2026 checklist. If the installer was reachable at any time since Nov 18, 2026, block it first, then run the checks.
 - [Drupal: Your Drupal site got hacked. Now what?](https://www.drupal.org/docs/develop/security/your-drupal-site-got-hacked-now-what): the official incident checklist.
 - [Drupal Security Advisories](https://www.drupal.org/security): subscribe to core advisories by email or RSS.
 - [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog): CVE-2026-136716 was added on Nov 27, 2026.
@@ -240,6 +246,7 @@ Drupal's security team did a lot right here: an advance warning with a UTC relea
 - [CVE-2026-136716 on cve.org](https://www.cve.org/CVERecord?id=CVE-2026-136716). Used for: CWE-754 and record publication time.
 - [CVE-2026-132165 on cve.org](https://www.cve.org/CVERecord?id=CVE-2026-132165). Used for: CWE-306.
 - [Drupal: Securing the installer (install.php)](https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-the-installer-installphp). Used for: blocking, removal and the curl test.
+- [Drupal: Checking whether your Drupal site was compromised through the installer](https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-drupal-site-was-compromised-through-the-installer) (updated Dec 1, 2026). Used for: the official checklist for sites whose `/core/install.php` was reachable from the internet at any time since Nov 18, 2026; the instruction to block the installer first; and the statement that updating alone does not clean up a compromised site.
 - [Drupal: Your Drupal site got hacked. Now what?](https://www.drupal.org/docs/develop/security/your-drupal-site-got-hacked-now-what). Used for: compromise response.
 - [Drupal Steward](https://www.drupal.org/drupal-security-team/steward). Used for: what Steward covers.
 - [Pantheon release note (Nov 25, 2026)](https://docs.pantheon.io/release-notes/2026/11/drupal-core-security-release-sa-core-2026-019). Used for: platform block, required database update, Drupal 7 not affected.
@@ -268,6 +275,7 @@ Drupal's security team did a lot right here: an advance warning with a UTC relea
 
 | Date | Change | Reason |
 | --- | --- | --- |
+| Dec 3, 2026 | Added Drupal's Dec 1, 2026 guide on checking whether a site was compromised through the installer. If `core/install.php` was reachable at any point since Nov 18, 2026, block the installer and work through that checklist. This is an addition, not a correction. | New official guide, verified Dec 3, 2026 |
 | Dec 2, 2026 | CISA added CVE-2026-136716 to KEV on Nov 27, 2026, with a federal due date of Nov 30, 2026. Replaced the "not in KEV as of 2026.11.25" and "watch for an entry" wording. | CISA KEV catalog; CISA alert, Nov 27, 2026 |
 | Dec 1, 2026 | Page reformatted to the standard notes template; no factual changes. | Formatting only |
 | Nov 26, 2026 | Page created | Initial publication |
@@ -277,6 +285,6 @@ Drupal's security team did a lot right here: an advance warning with a UTC relea
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-004. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. If Drupal or CISA updates either advisory or the KEV entry, the change will be recorded in the corrections log above.
+Times on this page are UTC only. Last updated Dec 3, 2026, to add Drupal's Dec 1, 2026 installer compromise-check guide. If Drupal or CISA updates either advisory, the KEV entry, or that guide, the change will be recorded in the corrections log above.
 
 Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

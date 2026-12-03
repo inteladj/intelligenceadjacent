@@ -3,7 +3,7 @@ title: "The EU says Meta let deepfake investment ads run. Here's how the scam wo
 date: 2026-12-04
 slug: meta-scam-ads-eu-dsa-finding
 summary: "On Dec 3, 2026, the European Commission preliminarily found that Meta breached the Digital Services Act by failing to properly assess and curb scam ads on Facebook and Instagram, including ads that use AI-generated or manipulated likenesses of public figures to sell fake investments. Meta rejects the findings. No final decision or fine yet. The first action: treat any celebrity investment ad as a scam, and report it."
-youtube: ""
+youtube: "https://youtu.be/ZrAIUHUPr_4"
 tags:
   - scams
   - meta

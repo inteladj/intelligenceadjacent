@@ -16,6 +16,23 @@
   "copyright": "Intelligence Adjacent",
   "episodes": [
     {
+      "ia": "IA-011",
+      "episodeNumber": 11,
+      "guid": "intelligenceadjacent.com/podcast/ia-011",
+      "title": "The EU says Meta let deepfake investment ads run. Here's how the scam works.",
+      "description": "On Dec 3, 2026, the European Commission said, in preliminary findings, that Meta breached the Digital Services Act by failing to properly assess and curb scam ads on Facebook and Instagram. Its example: ads with AI-generated or manipulated likenesses of public figures who supposedly got rich from an investment, leading to fake pages that ask for payment details. The Commission says millions of these ads generated billions of impressions in the EU. Meta firmly rejects the findings and says it took down more than 159 million scam ads in the last year. This is not a fine and not a final decision; if confirmed, the ceiling is 6% of worldwide annual turnover.\n\nThis episode covers what the Commission found, what Meta says back, how the deepfake investment funnel works, and what to do: one rule for scrolling, the first hour if you already paid, and brand protection for businesses.\n\nCompanion notes, sources and the checklist: https://intelligenceadjacent.com/episodes/meta-scam-ads-eu-dsa-finding/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-04T14:00:16Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/meta-scam-ads-eu-dsa-finding/",
+      "slug": "meta-scam-ads-eu-dsa-finding",
+      "youtubeUrl": "https://youtu.be/ZrAIUHUPr_4",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-011/ia-011-meta-scam-ads-eu-dsa-finding.mp3",
+        "bytes": 8774668,
+        "durationSeconds": 547,
+        "file": "ia-011-meta-scam-ads-eu-dsa-finding.mp3"
+      }
+    },
+    {
       "ia": "IA-010",
       "episodeNumber": 10,
       "guid": "intelligenceadjacent.com/podcast/ia-010",

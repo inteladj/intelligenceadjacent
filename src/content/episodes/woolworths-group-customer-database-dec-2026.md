@@ -3,7 +3,7 @@ title: "Woolworths Group customer database accessed: about 14 million records in
 date: 2026-12-04
 slug: woolworths-group-customer-database-dec-2026
 summary: "Woolworths Group says cybercriminals accessed a customer database of about 14 million Australian records. The company is still assessing how many people were affected. Watch for scam texts, emails, and calls. Payment cards, bank details, passwords, and ID documents were not in that database."
-youtube: ""
+youtube: "https://youtu.be/9HDHOFKsFrA"
 tags:
   - woolworths-group
   - everyday-rewards
@@ -16,11 +16,14 @@ status: investigating
 episode: "IA-014"
 pillar: Breaches and incidents
 updated: 2026-12-04
-draft: true
+draft: false
 corrections:
   - date: 2026-12-04
     change: Page created as a draft for a breaking Short. The YouTube link is empty until the video is approved and uploaded.
     reason: Initial draft, awaiting script approval
+  - date: 2026-12-04
+    change: Added the public YouTube URL and set draft to false.
+    reason: Breaking Short published
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against primary records. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -197,6 +200,7 @@ The useful lesson for operators is older than this incident: data you keep "just
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 4, 2026 | Page created as a draft for breaking Short episode IA-014. The YouTube link is empty. | Initial draft, awaiting script approval and a video URL |
+| Dec 4, 2026 | Added the public YouTube URL and set draft to false. | Breaking Short published |
 
 ## About this page
 

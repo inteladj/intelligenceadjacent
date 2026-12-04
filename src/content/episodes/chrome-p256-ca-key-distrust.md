@@ -3,7 +3,7 @@ title: "Chrome set a date. Nobody set out the math."
 date: 2026-12-04
 slug: chrome-p256-ca-key-distrust
 summary: "On Dec 3, 2026, Chrome said it intends to stop trusting certificate authority keys that use ECDSA P-256 as of Mar 15, 2027, and Mozilla said it understands there has been a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem. Neither names the algorithm or the technique, and no break of P-256 has been publicly shown. Site owners should check their certificate chain now."
-youtube: "https://youtu.be/vtebWnd8rsk"
+youtube: "https://youtu.be/gO7WdcnEhss"
 tags:
   - chrome
   - p-256
@@ -24,6 +24,9 @@ corrections:
   - date: 2026-12-04
     change: Page created
     reason: Initial publication
+  - date: 2026-12-04
+    change: Replaced the YouTube link with https://youtu.be/gO7WdcnEhss after a caption-timing error in the first render.
+    reason: Captions in the first video froze around 0:26 to 0:56, then rushed to catch up. The audio, recommendations, and sources are unchanged.
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against primary records. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -248,11 +251,12 @@ No corrections yet. This page was created on Dec 4, 2026.
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 4, 2026 | Page created | Initial publication |
+| Dec 4, 2026 | Replaced the YouTube link after a caption-timing error in the first render; the replacement is https://youtu.be/gO7WdcnEhss | Captions froze, then rushed, around 0:26 to 0:56 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-013. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-The video is at [https://youtu.be/vtebWnd8rsk](https://youtu.be/vtebWnd8rsk). This is a follow-up to [IA-010](/episodes/ai-cracked-encryption-rumor/).
+The video is at [https://youtu.be/gO7WdcnEhss](https://youtu.be/gO7WdcnEhss). This is a follow-up to [IA-010](/episodes/ai-cracked-encryption-rumor/).
 
 Times on this page are UTC only. Public dates use month-day-year. If Chrome, Mozilla, NIST, or a certificate authority updates its plan, or if the algorithm or technique is disclosed, the change will be recorded in the corrections log above. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

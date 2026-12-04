@@ -16,6 +16,23 @@
   "copyright": "Intelligence Adjacent",
   "episodes": [
     {
+      "ia": "IA-013",
+      "episodeNumber": 13,
+      "guid": "intelligenceadjacent.com/podcast/ia-013",
+      "title": "Chrome will distrust P-256 CA keys on Mar 15, 2027. Nobody set out the math.",
+      "description": "On Dec 3, 2026, the Chrome Security Team said that as of Mar 15, 2027 Chrome intends to stop trusting certificate authority keys that use ECDSA P-256. Mozilla said it understands there has been a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem. Neither names the algorithm or the technique, and nobody has publicly shown that P-256 or any other specific algorithm is broken. This is a follow-up to IA-010.\n\nThis episode covers what Chrome announced, why the CA key (not your own key) is the one that matters, how many certificates are in scope, what certificate authorities and Mozilla are doing, what the government statements say, and what to do: read your whole certificate chain, ask your CA for a replacement chain in writing, automate renewals, and turn on hybrid post-quantum key exchange.\n\nCompanion notes, sources and the chain-check commands: https://intelligenceadjacent.com/episodes/chrome-p256-ca-key-distrust/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-04T14:18:32Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/chrome-p256-ca-key-distrust/",
+      "slug": "chrome-p256-ca-key-distrust",
+      "youtubeUrl": "https://youtu.be/vtebWnd8rsk",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-013/ia-013-chrome-p256-ca-key-distrust.mp3",
+        "bytes": 10461969,
+        "durationSeconds": 652,
+        "file": "ia-013-chrome-p256-ca-key-distrust.mp3"
+      }
+    },
+    {
       "ia": "IA-010",
       "episodeNumber": 10,
       "guid": "intelligenceadjacent.com/podcast/ia-010",

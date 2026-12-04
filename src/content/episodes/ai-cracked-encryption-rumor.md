@@ -18,7 +18,7 @@ severity: Informational
 status: assessed
 episode: "IA-010"
 pillar: AI and security
-updated: 2026-12-03
+updated: 2026-12-04
 draft: false
 corrections:
   - date: 2026-12-01
@@ -39,6 +39,9 @@ corrections:
   - date: 2026-12-03
     change: "Logged Dec 3, 2026 remarks by UK NCSC CTO Ollie Whitehouse, as reported by The Record and The Register: a separate, undisclosed discovery affecting algorithms currently in use; not in the same ballpark as Anthropic's research; the discovery is new and valid; no immediate threat; it stays the domain of national security; the public should not worry about their bank account security; PQC deadlines are not optional; about 70% of UK internet traffic is already post-quantum protected; the highest-priority-systems deadline is unchanged. He said the NCSC learned of it from its US partner via classified channels, declined to name the algorithms or say whether quantum is involved, and said questions about who made the discovery were for NSA. No written NCSC statement was published for Dec 3, 2026."
     reason: Remarks reported by The Record and The Register, verified Dec 3, 2026. No written NCSC statement for that day.
+  - date: 2026-12-04
+    change: "Logged Dec 3, 2026 follow-ups: Chrome intends to stop trusting CA keys using ECDSA P-256 as of Mar 15, 2027; Mozilla says it understands there has been a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem, without naming it; NIST issued its first statement; Google Trust Services and Let's Encrypt changed issuance defaults and guidance. Softened the elliptic-curve line in What not to panic about. No algorithm or technique has been publicly disclosed."
+    reason: Official Chrome, Mozilla, NIST, Google Trust Services, and Let's Encrypt posts, verified Dec 4, 2026
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against primary records. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -50,6 +53,7 @@ corrections:
 - **Do this now:** Do not panic, and do not move cryptocurrency or change everyday passwords because of a headline. Watch for "quantum-safe wallet" and "move your coins now" pitches riding this news. If you run cryptography for an organization, keep the post-quantum transition going, choose the highest security level you can support, and prefer hybrids and agile designs.
 - **The contrast:** a lot of people heard that an AI had cracked the encryption that protects the internet, or had broken RSA or Bitcoin. What was published is a theoretical quantum speedup against certain structured lattice problems, with a galactic cost, and with no practical break of today's systems. No RSA-2048 break was shown. Bitcoin and Ethereum do not use these lattices.
 - **Update (Dec 3, 2026):** The UK NCSC's CTO, Ollie Whitehouse, told journalists of a separate, undisclosed discovery affecting algorithms "currently in use." He said it was "not in the same ballpark" as Anthropic's research, that "there is no immediate threat," and that the public "should not worry about their bank account security." There is no written NCSC statement for Dec 3, 2026; these are remarks reported by The Record and The Register.
+- **Update (Dec 4, 2026):** On Dec 3, 2026, Chrome said it intends to stop trusting certificate authority keys that use ECDSA P-256 as of Mar 15, 2027, citing "increased urgency." Mozilla said the discoveries have not been disclosed to it, but that it understands there has been "a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem." Neither names the algorithm or the technique, and nobody has publicly shown that P-256 is broken. This is separate from the Nov 30 lattice papers covered here.
 
 | Galactic | No practical break | Nov 30, 2026 |
 | --- | --- | --- |
@@ -100,6 +104,11 @@ The documents landed on Nov 30, 2026. CIRG published "Initial Assessment of Anth
 | 2026-12-03 03:25:12 | Cloudflare CEO Matthew Prince writes that Cloudflare was briefed, that "it's a big deal," and that details cannot yet be shared, and that it is urgent to move encrypted systems to post-quantum standards. In a later reply the same day (04:24:45 UTC) he says what Cloudflare was briefed on is "siloed from what was announced yesterday" and "Two completely separate things." | X posts id 2128329678633287903 and 2128344665791598969 |
 | 2026-12-03 | Cloudflare publishes "Project Quantum Leap," moving its target to be fully post-quantum from 2029 to 2027. | Cloudflare blog, Dec 3, 2026 |
 | Dec 3, 2026 | NCSC CTO Ollie Whitehouse tells journalists of a separate, undisclosed discovery affecting algorithms in use, with no immediate threat. | The Record; The Register |
+| Dec 3, 2026 | NIST says it remains confident in its PQC standards and urges organizations to "aggressively accelerate" migration. | NIST statement, Dec 3, 2026 |
+| Dec 3, 2026 | Chrome says it intends to stop trusting CA keys using ECDSA P-256 as of Mar 15, 2027, citing increased urgency. | Chrome Security Team, Google |
+| Dec 3, 2026 | Mozilla says it understands a classical advance hit at least one widely deployed public-key system; none named. | Mozilla blog |
+| Dec 3, 2026 | Let's Encrypt recommends ACME clients default to ECDSA P-384, or RSA 3072, for new certificates. | Let's Encrypt |
+| Dec 3, 2026, 23:49 | Google Trust Services discourages chains to GTSR4 and GlobalSign ECC Root CA - R4 and makes RSA (GTS R1) its default. | Google Trust Services status dashboard |
 
 The Guardian's first version went out at 18:30 UTC, before Anthropic's 23:01 UTC post. The later update includes Anthropic's official wording, but the "cracked" headline stayed in place. We cite that headline as an example of overclaiming coverage, not as a source for the math.
 
@@ -166,8 +175,10 @@ This tier is for teams that already own post-quantum migration, TLS, or key-mana
 
 ### What not to panic about
 
-You do not need to assume the encryption that protects the internet, or the signatures that move Bitcoin and Ethereum, were broken. No RSA-2048 break was shown. Bitcoin and Ethereum use elliptic-curve signatures, not these structured lattices. Anthropic said the findings do not have practical, real-world consequences for today's security systems. CIRG called the cost against current parameter sets galactic.
+You do not need to assume the encryption that protects the internet, or the signatures that move Bitcoin and Ethereum, were broken. No RSA-2048 break was shown. Bitcoin and Ethereum use elliptic-curve signatures, not these structured lattices (that point is about the Nov 30 lattice papers only; see the Dec 4 update below). Anthropic said the findings do not have practical, real-world consequences for today's security systems. CIRG called the cost against current parameter sets galactic.
 On Dec 3, 2026, in remarks reported by The Record and The Register, NCSC CTO Ollie Whitehouse said of a separate, undisclosed discovery affecting algorithms currently in use that "there is no immediate threat," and that the public "should not worry about their bank account security."
+
+Update (Dec 4, 2026): Elliptic curves are no longer something this page can describe as untouched by this week's news. On Dec 3, 2026, Mozilla said it understands there has been "a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem," and Chrome said it intends to stop trusting CA keys using ECDSA P-256 as of Mar 15, 2027. Neither names the affected system or a technique, and the Dec 2 joint statement from the ONCD, the NSA, and CISA says the advances "do not present an immediate and widespread threat." Some practitioners read the NSA advisory as pointing at 256-bit elliptic curves; that is an inference, not a disclosure. Bitcoin and Ethereum sign with secp256k1, a different curve from P-256, and no official source has named it as affected or unaffected. You still do not need to move coins or change everyday passwords because of a headline.
 
 You do not need to treat a workshop panel title as a paper, or a viral post as a substitute for the assessment. You do not need to invent a motive for Anthropic. The overclaim came from the rumor cycle: a closed workshop, a separate RSA rumor, a viral post, and some headlines.
 
@@ -213,6 +224,12 @@ NIST had not published a statement on these papers as of the research pass for t
 14. [GitHub commit fc671dd0f4bb6ebe8156477cb852e426be9b2fe3](https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3), zkpstandard/latticefrontier (Nov 29, 2026, 15:33:15 UTC). Used for: primary confirmation of the Nov 29 schedule rename from "Understanding the Anthropic results" to "Discussion."
 15. [The Guardian, "Anthropic says it has cracked form of advanced data protection encryption"](https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers) (first published Nov 30, 2026, 13:30 EST / 18:30 UTC; updated 19:00 EST / 00:00 UTC Dec 1). Used for: the published headline wording as an example of overclaiming coverage, and for later in-story quotations of Anthropic's no-practical-consequences line. Not used as a source for the mathematical claims.
 
+16. [Chrome Security Team, Google, "Keeping HTTPS Connections Safe in Chrome"](https://blog.google/security/keeping-https-connections-safe-in-chrome/) (Dec 3, 2026). Used for: the intent to stop trusting CA keys using ECDSA P-256 (secp256r1) as of Mar 15, 2027, the full-page warning, the CNSA 1.0 replacement guidance, and the stated reason, "increased urgency."
+17. [Dennis Jackson and John Schanck, Mozilla, "Accelerating our post-quantum transition"](https://blog.mozilla.org/en/mozilla/post-quantum-transition/) (Dec 3, 2026). Used for: the discoveries "not been disclosed to Mozilla"; "a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem"; Firefox preferring P-384 ahead of X25519 and P-256 when hybrid post-quantum key exchange is unavailable; evaluating moving the Web PKI away from P-256.
+18. [NIST, "NIST Statement on Implications of Recent Research on Cryptographic Security"](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security) (Dec 3, 2026). Used for: NIST's confidence in its post-quantum standards, "aggressively accelerate," and a coming revised deprecation timeline.
+19. [Google Trust Services status dashboard, incident notice](https://status.pki.goog/incidents/VSQyEJ7pzBoGYGBAkbUG) (began Dec 3, 2026, 23:49 UTC). Used for: discouraging chains to GTSR4 and GlobalSign ECC Root CA - R4, and the RSA (GTS R1) default.
+20. [Josh Aas, Let's Encrypt, "Cryptographic Algorithm Plans and Recommendations"](https://letsencrypt.org/2026/12/03/crypto-algorithms) (Dec 3, 2026). Used for: 384-bit ECDSA roots and intermediates, and the P-384 or RSA 3072 default recommendation for ACME clients.
+
 ### Research and inspiration
 
 1. [Scott Aaronson, Nov 25, 2026 post](https://scottaaronson.blog/?p=10379). Used for: the pre-drop "bombshells" wording and his refusal to spread unverified specifics.
@@ -242,6 +259,10 @@ NIST had not published a statement on these papers as of the research pass for t
 23. [NIST CMVP, certificate #5586, OpenSSL FIPS Provider](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5586). Used for: the module name; FIPS 140-3; Active status; the Nov 13, 2026 initial validation date; and the approved algorithm list, including ML-KEM (key generation and encapsulation/decapsulation), ML-DSA (key generation, signing, and verification), and SLH-DSA (key generation, signing, and verification).
 24. [OpenSSL Corporation, "OpenSSL FIPS Provider 3.5.9: FIPS 140-3 validated, post-quantum included"](https://openssl-corporation.org/blog/fips-provider-3-5-9-validated-post-quantum-included.html) (Nov 20, 2026). Used for: the validated module version, OpenSSL FIPS Provider 3.5.9; confirmation of certificate #5586 and the Nov 13, 2026 issue date; OpenSSL 3.5 as an LTS release from April 2025 that uses hybrid post-quantum key exchange (X25519MLKEM768) by default for TLS; the point that certificates and signatures stay classical for now; and OpenSSL 3.0 reaching end of life on Sep 7, 2026.
 
+25. [Filippo Valsorda, "What to Make of the NSA Advisory"](https://words.filippo.io/nsa-advisory/) (Dec 2, 2026). Used for: one practitioner's reading of the NSA advisory as pointing at 256-bit elliptic curves, which he presents as an inference, not knowledge of the finding.
+26. [Swati Khandelwal, The Hacker News, "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns"](https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html) (Dec 4, 2026). Used for: context on the Chrome announcement and the ctlogs.dev certificate count.
+27. [ctlogs.dev, "9 in 10 new TLS certificates use P-256 or RSA-2048"](https://ctlogs.dev/blog/post-quantum-tls-certificates) (Dec 3, 2026). Used for: 173.2 million of 629.3 million November certificates (27.5%) signed by 64 issuing CAs with P-256 keys, a lower bound.
+
 ## Corrections log
 
 No corrections to the underlying facts. The YouTube videos were replaced the same morning to fix pacing and the pronunciation of AI. They were replaced again the same day for fewer repeated names and steadier name pronunciation.
@@ -254,6 +275,7 @@ No corrections to the underlying facts. The YouTube videos were replaced the sam
 | Dec 2, 2026 | US agencies and eight companies issued post-quantum migration statements. The NSA advised National Security Systems owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography and released advisory PP-26-4956. A joint statement from the Office of the National Cyber Director, the NSA, and CISA said American SI companies "have disclosed discoveries that impact the security of some cryptography currently in use" and that "recent SI advances do not present an immediate and widespread threat to that cryptography." The NSA release separately says this "presents a significant threat." Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a two-sentence statement supporting a move to NIST post-quantum cryptography standards "as soon as possible" (official pages dated Dec 2, 2026; Anthropic's X post at 03:18:54 UTC on Dec 3). Cloudflare CEO Matthew Prince said the briefing was "siloed from what was announced yesterday" and "Two completely separate things." Cloudflare moved its full post-quantum target from 2029 to 2027. The UK NCSC issued a Dec 2 statement pointing to its existing migration timelines. As of Dec 3, 2026, no public working attack has been shown, and NIST has made no statement. | Official statements dated Dec 2, 2026, and Dec 3 UTC follow-ups |
 | Dec 3, 2026 | Noted that OpenSSL 3.5 uses hybrid post-quantum TLS key exchange by default, and that the OpenSSL FIPS Provider 3.5.9 holds NIST CMVP certificate #5586, issued Nov 13, 2026, covering ML-KEM, ML-DSA, and SLH-DSA. OpenSSL 3.0 reached end of life on Sep 7, 2026. | Official CMVP certificate and OpenSSL Corporation announcement, verified Dec 3, 2026 |
 | Dec 3, 2026 | Logged remarks by UK NCSC CTO Ollie Whitehouse, as reported by The Record and The Register: a separate, undisclosed discovery affecting algorithms currently in use; not in the same ballpark as Anthropic's research; the discovery is new and valid; no immediate threat; it stays the domain of national security; the public should not worry about their bank account security; PQC deadlines are not optional; about 70% of UK internet traffic is already post-quantum protected; the highest-priority-systems deadline is unchanged. He said the NCSC learned of it from its US partner via classified channels, declined to name the algorithms or say whether quantum is involved, and said questions about who made the discovery were for NSA. No written NCSC statement was published for Dec 3, 2026. | Remarks reported by The Record and The Register, verified Dec 3, 2026 |
+| Dec 4, 2026 | Logged Dec 3, 2026 follow-ups from Chrome (intends to stop trusting ECDSA P-256 CA keys as of Mar 15, 2027), Mozilla (understands a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem, unnamed), NIST (first statement), Google Trust Services, and Let's Encrypt. Softened the elliptic-curve line in What not to panic about. No algorithm or technique has been publicly disclosed. | Official posts verified Dec 4, 2026 |
 
 ## About this page
 
@@ -261,6 +283,6 @@ This companion page is the source of truth for Intelligence Adjacent episode IA-
 
 The long-form video is [https://youtu.be/WFsqwPXwUqQ](https://youtu.be/WFsqwPXwUqQ) (video ID WFsqwPXwUqQ). Companion Shorts: [The rumor said AI cracked encryption. The paper's first word was Galactic.](https://youtu.be/FcRo0P6dI54) (video ID FcRo0P6dI54) and [Your bitcoin was not just broken by an AI](https://youtu.be/5hCLX1iNJ-M) (video ID 5hCLX1iNJ-M).
 
-Times on this page are UTC only. Public dates use month-day-year. Last updated Dec 3, 2026, to add NCSC CTO Ollie Whitehouse's remarks as reported by The Record and The Register. If CIRG, Anthropic, NIST, or the NCSC later updates the record, the change will be recorded in the corrections log above.
+Times on this page are UTC only. Public dates use month-day-year. Last updated Dec 4, 2026, to add the Dec 3, 2026 Chrome, Mozilla, NIST, Google Trust Services, and Let's Encrypt follow-ups. If CIRG, Anthropic, NIST, or the NCSC later updates the record, the change will be recorded in the corrections log above.
 
 Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

@@ -1,0 +1,209 @@
+---
+title: "Woolworths Group customer database accessed: about 14 million records in the system"
+date: 2026-12-04
+slug: woolworths-group-customer-database-dec-2026
+summary: "Woolworths Group says cybercriminals accessed a customer database of about 14 million Australian records. The company is still assessing how many people were affected. Watch for scam texts, emails, and calls. Payment cards, bank details, passwords, and ID documents were not in that database."
+youtube: "https://youtu.be/9HDHOFKsFrA"
+tags:
+  - woolworths-group
+  - everyday-rewards
+  - data-breach
+  - phishing
+  - loyalty-program
+cve: []
+severity: High
+status: investigating
+episode: "IA-014"
+pillar: Breaches and incidents
+updated: 2026-12-04
+draft: false
+corrections:
+  - date: 2026-12-04
+    change: Page created as a draft for a breaking Short. The YouTube link is empty until the video is approved and uploaded.
+    reason: Initial draft, awaiting script approval
+  - date: 2026-12-04
+    change: Added the public YouTube URL and set draft to false.
+    reason: Breaking Short published
+---
+
+> **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against primary records. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
+
+## TL;DR
+
+- **What:** Woolworths Group says cybercriminals gained unauthorized access to the company's customer database. That database holds approximately 14 million Australian member and customer records. The data accessed included first name and surname, date of birth, address, email, phone number, and Everyday Rewards card number.
+- **Status:** The company is still assessing how many people were actually affected. It has contained the database and taken it offline, restricted access to the Everyday Rewards app and website, and notified the Australian Cyber Security Centre and the Office of the Australian Information Commissioner. As of the Dec 4, 2026 press conference, no ransom demand had been received, and the company said it will not pay ransoms.
+- **Do this now:** Treat unexpected texts, emails, or calls that claim to be from Woolworths Group or Everyday Rewards as hostile. Do not click links, scan unexpected QR codes, or share a password, a one-time code, or banking details. You can still shop in stores and online, and you can still scan your card and earn points. Wait for official updates from the company, not from a message that arrives first.
+- **The contrast:** the headline number is not a confirmed victim count, and payment cards were not in this database. Approximately 14 million is the size of the system. The company has not yet said how many of those records were accessed. The near-term risk for customers is targeted phishing, not a dumped credit-card file.
+
+| ~14 million | Being assessed | Not included |
+| --- | --- | --- |
+| Records in the customer database | People confirmed affected | Payment cards, banks, passwords, IDs |
+
+## Am I affected?
+
+You may be in scope if all of these are true:
+
+- You are an Australian member or customer whose record sat in Woolworths Group's customer database, including Everyday Rewards members and, according to AAP, online shoppers.
+- Your record is one of those the company later confirms was accessed. That assessment is still under way.
+
+Woolworths Group says New Zealand customers are not affected. AAP also reports that business customers were unaffected. That business-customer detail is not in the company's written statement, so treat it as AAP's reporting until the company says it in writing.
+
+The company says it is notifying all customers of the incident, and that it will give further updates directly to impacted customers as the investigation continues. Until that follow-up arrives, Australian Everyday Rewards members and other Australian customers should assume they might be in the database and watch for impersonation.
+
+Woolworths Group also owns other retail banners, including Big W. The company has not published a brand-by-brand breakdown of the 14 million records. Do not assume you are clear only because you shop at one banner and not another.
+
+You are outside the written scope if you are a New Zealand customer, or if you never had a record in this Australian customer database.
+
+## What happened
+
+On Dec 4, 2026, Woolworths Group told the Australian Securities Exchange and published a newsroom statement: it had identified unauthorized access by cybercriminals to its customer database. The relevant database contains approximately 14 million Australian member and customer records, and the number of impacted members and customers is still being assessed.
+
+The company's chief executive later told reporters that technology teams had identified "unusual activity" the previous night, and that unauthorized access was confirmed the following morning. The same remarks, reported by ABC News, the Sydney Morning Herald, the Guardian, and AAP, said no ransom demand had been received, and that the company has a policy of not paying ransoms.
+
+The written statement says the database has been contained and will remain offline until investigations conclude, and that access to the Everyday Rewards app and website has been restricted to protect customer data and rewards points balances. Stores and online shopping remain open, and customers can still scan their card and earn points. The company says it is investigating with global cybersecurity experts, and that it has notified the Australian Cyber Security Centre and the Office of the Australian Information Commissioner.
+
+How the attackers got in, how long they had access, who they were, and how many of the 14 million records were actually taken or copied are not yet public.
+
+| Time (UTC) | Event | Who says so |
+| --- | --- | --- |
+| Dec 3, 2026 | Time of day not published. Woolworths Group technology teams identified unusual activity. | Company chief executive, via ABC News |
+| Dec 4, 2026 | Time of day not published. The company confirmed unauthorized access to the customer database. | Company chief executive, via ABC News |
+| Dec 4, 2026, 03:06 | Woolworths Group discloses the incident to the Australian Securities Exchange. | ASX filing; time via Bold Investors and The Market Floor |
+| Dec 4, 2026 | Time of day not published. The chief executive says no ransom demand has been received. | Company chief executive, via ABC News |
+
+## What was taken, and what it means
+
+Woolworths Group lists the fields that were accessed, and the categories it says were not in this database.
+
+| Field or category | What the record says | Why it matters |
+| --- | --- | --- |
+| First name and surname | Accessed | Identifies the person in a lure |
+| Date of birth | Accessed | Often used as a verifier or a knowledge check |
+| Address | Accessed | Makes a message look specific to you |
+| Email | Accessed | A direct path for phishing |
+| Phone number | Accessed | A path for scam texts and voice calls |
+| Everyday Rewards card number | Accessed | A unique account handle; the company also restricted the app and site to protect points balances |
+| Credit card information | Not affected, per the company | Not a dumped card file |
+| Bank details | Not affected, per the company | Not a dumped bank-account file |
+| Passwords | Not affected, per the company | Attackers cannot log in with a password taken from this database |
+| Government-issued identity documents (driver's licenses, passports) | Not affected, per the company FAQ | Not a dumped ID-document file |
+| Transaction histories | Not in the database, per the chief executive as quoted by ABC News, the Guardian, and AAP | Purchase history is not part of this take |
+| New Zealand customer records | Not affected, per the company | Out of scope |
+| Business customer records | Unaffected, per AAP only | Not confirmed in the written statement |
+
+The written statement uses "accessed." In the press conference, the chief executive also spoke of "what was stolen," and the Sydney Morning Herald quoted a warning that addresses and phone numbers were stolen. This page inventories what the company has listed. It does not treat those spoken remarks as a separate, quantified exfiltration report.
+
+The combination is a phishing kit: a real name, a real date of birth, a real address, and a working email or phone number, plus a loyalty card number. That is enough to write a message that looks as if Everyday Rewards already knows you. It is not enough, on its own, to charge a payment card taken from this incident, because the company says those details were not in the database.
+
+Under Australia's Notifiable Data Breaches scheme, an organisation that has suffered an eligible breach must notify people at risk of serious harm, and the Office of the Australian Information Commissioner, as soon as practicable. The company says it has already notified that office and the Australian Cyber Security Centre, and that customer notices are coming. What those individual notices will say, and who will receive them, is not yet published.
+
+## Technical breakdown
+
+Woolworths Group has not published a technical mechanism. There is no public CVE, product name, misconfiguration write-up, malware family, or entry-vector description. The chief executive told reporters the company needs a thorough investigation of how this happened. Until that record exists, any claim about "how they got in" is speculation, and this page will not add one.
+
+What can be said from the public record is narrower:
+
+- The affected system is described as Woolworths Group's customer database, not as the point-of-sale network or the online store itself. Shopping, in stores and online, is still operating.
+- The company treated rewards points balances as something to protect. That is why the Everyday Rewards app and website were restricted, and why the database was taken offline. That precaution does not, by itself, prove that points were stolen.
+- Passwords were not in the database, so a direct login with a stolen Woolworths password from this incident is not the story the company is telling. The follow-on risk is social engineering: a password reset, a one-time code, or a banking detail obtained later from the customer.
+- No attacker has been named. No ransom demand had been received as of the Dec 4, 2026 press conference.
+
+We are not publishing exploit details, and none have been published that we would need to withhold.
+
+## Detection and indicators
+
+No indicators of compromise have been published: no IP addresses, no malware hashes, no tool names, and no logged technique. Customers and analysts cannot hunt this incident with a hash list. Watch for the social-engineering follow-on instead.
+
+- **Unexpected contact.** Texts, emails, calls, or social-media messages that mention Everyday Rewards, a points balance, a locked account, a refund, or this incident, and that ask you to click, call back, or share a password or code.
+- **Urgency and official-looking branding.** The Australian Cyber Security Centre's phishing guidance flags pressure to act quickly, requests for passwords or authentication codes, unexpected links or QR codes, and messages that look as if they came from a trusted brand.
+- **A login page that you did not open yourself.** The official Everyday Rewards app and website are already restricted. A working "log in to restore your account" page in a message is a warning sign, not a recovery path.
+
+> **Official path.** Use Woolworths Group's own newsroom statement and later notices that the company says it will send to customers. Do not use contact details or links from an unexpected message. Report scam texts, emails, or calls to [Scamwatch](https://www.scamwatch.gov.au/). If you think you already shared a password or a payment detail, contact your bank or card issuer using a number you already trust.
+
+## Protect yourself roadmap
+
+### Individuals and families
+
+1. Assume that a name, date of birth, address, email, phone number, and Everyday Rewards card number may now be in someone else's hands if you are an Australian customer, until the company tells you otherwise.
+2. Ignore unexpected messages about points, a locked rewards account, compensation, or "verify your identity." Woolworths Group says it will never ask you to share a password or to click a link and hand over your data, and that it will never send a message asking for your password or banking details.
+3. Keep shopping as normal if you want to. Stores and the online shop are open, and you can still scan your card and earn points. The restricted app and website are a containment step, not a prompt to "fix" the account through a text.
+4. Watch for password-reset or one-time-code prompts on email and phone. This database did not hold your Woolworths password, but a convincing lure can still trick you into giving up a password or a code for this account or another one.
+5. If you already clicked or shared something, change the relevant password from a page you opened yourself, turn on multi-factor authentication where you can, tell your bank, and report the message to Scamwatch. [IDCARE](https://www.idcare.org/) can help if you are dealing with identity misuse.
+
+### Small business
+
+1. If you or your staff shop at Woolworths Group banners, or use Everyday Rewards, brief people that impersonation texts and emails are likely. Support requests that arrive by SMS or a surprise email are not a reason to log in.
+2. If you accept Everyday Rewards in store, do not invent a workaround that asks customers to dictate card numbers, dates of birth, or addresses into an unofficial form or chat.
+3. Treat any "Woolworths security team" or "rewards fraud desk" call that asks for customer data, a vendor login, or a payment as a pretexting attempt until you confirm it through a channel you already have.
+
+### Enterprise
+
+1. If you run a loyalty program or a large customer database, this is a reminder of what that inventory is worth to a phishing crew even when payment cards and passwords are stored somewhere else.
+2. If a large share of your customers also shop at Woolworths Group, warn customer support and fraud teams to expect more convincing lures that already contain a real name, date of birth, address, and phone number.
+3. If you are an Australian organisation assessing your own notice duties, the Office of the Australian Information Commissioner's [Notifiable Data Breaches scheme overview](https://www.oaic.gov.au/privacy/notifiable-data-breaches/about-the-notifiable-data-breaches-scheme) is the official starting point. This page is not legal advice.
+
+### What not to panic about
+
+- Payment cards, bank details, passwords, and government-issued identity documents were not in this database, according to Woolworths Group. Transaction histories, the chief executive said, were not either.
+- New Zealand customers are not affected, according to the company.
+- The approximately 14 million figure is the size of the database, not a confirmed count of people whose records were taken. The company is still assessing that number.
+- Stores and online shopping are open. A restricted rewards app is not the same thing as a shutdown of the supermarket.
+- No attacker has been named, and no ransom demand had been received as of the Dec 4, 2026 press conference. Other incidents disclosed around the same time are not, on the public record, part of this one.
+
+## Broader context and lessons learned
+
+A customer database that holds names, dates of birth, addresses, emails, phone numbers, and loyalty card numbers is already a product a fraud crew can use, even when card numbers and passwords are stored apart from it. The company's own guidance points at that follow-on risk first: targeted phishing, not a payment-card dump.
+
+The 14 million figure, if the final impacted count stays in that range, would put this incident in the same size band as the largest recent Australian data exposures. ABC News and AAP cite Latitude Financial in 2023 (about 14 million people across Australia and New Zealand, in AAP's telling), MediSecure in 2024 (12.9 million), and earlier telecommunications and health incidents. Those comparisons are about scale only. They are not a claim that the same actors, or the same method, were involved, and the Woolworths Group count is not final.
+
+Two other points are easy to over-read and should not be. First, BleepingComputer notes a 2022 incident at MyDeal, then a Woolworths Group subsidiary. That is a separate, earlier event. Second, other organisations also made incident disclosures around the same period. This page does not treat those events as related. There is no public evidence that ties them to this database access.
+
+The useful lesson for operators is older than this incident: data you keep "just in case" for a loyalty program (a date of birth, a full address, a mobile number) is exactly the data that makes a later lure land. The useful lesson for customers is narrower and immediate: the official app may be down, and the unofficial text that offers to fix it is the attack.
+
+## Free tools, trainings, and runbooks
+
+- [Woolworths Group incident statement](https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html). The company's own wording on what was accessed, what was not, and what customers should do. Use this, not a forwarded text, as the official description until a later notice replaces it.
+- [Australian Cyber Security Centre, "Learn about phishing scams"](https://www.cyber.gov.au/guidance/learn-about-phishing-scams). Official warning signs for phishing, scam texts, and voice scams, and the basic advice: do not click unexpected links, and do not share passwords or codes.
+- [Scamwatch](https://www.scamwatch.gov.au/). The public reporting path for scam texts, emails, and calls in Australia.
+- [OAIC, "About the Notifiable Data Breaches scheme"](https://www.oaic.gov.au/privacy/notifiable-data-breaches/about-the-notifiable-data-breaches-scheme) and [ "What is a notifiable data breach?"](https://www.oaic.gov.au/privacy/your-privacy-rights/data-breaches/what-is-a-notifiable-data-breach). What an official individual notice is supposed to contain, and when the scheme applies.
+- [IDCARE](https://www.idcare.org/). Free identity and cyber support for people who think their personal information is being misused.
+
+## Sources
+
+### Cited and authoritative
+
+1. [Woolworths Group, "Woolworths Group Investigating cyber security incident" (Dec 4, 2026)](https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html). Used for: the company's description of unauthorized access; the approximately 14 million Australian records in the database, with the impacted count still being assessed; the accessed fields; the statement that credit card information, bank details, passwords, and government-issued identity documents were not affected, and that New Zealand customers were not affected; containment and the Everyday Rewards app and website restriction; stores and online shopping remaining open; regulator notification; and the guidance that the company will never ask for a password or for someone to click links and share data.
+2. [Woolworths Group Limited, ASX announcement (Dec 4, 2026)](https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03171067-2A1715051). Used for: the market-filed text of the same disclosure.
+3. [ABC News, "Woolworths database breached by cyber criminals" (Dec 4, 2026)](https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078). Used for: the chief executive's apology, the no-ransom statement and no-pay policy, the potential scale comparison with earlier Australian incidents, ownership of other banners including Big W, and the note that a mid-November gift-card issue has no established link to this event.
+4. [ABC News live coverage (Dec 4, 2026)](https://www.abc.net.au/news/2026-12-04/asx-markets-business-live-news/107460098). Used for: the unusual-activity-then-morning-confirmation account, and the "what was stolen and what was not" wording.
+5. [AAP, "Woolworths warns customers to brace for scams" (Dec 4, 2026)](https://aapnews.aap.com.au/news/woolworths-hit-by-cyber-attack-hours-after-court-ruling). Used for: the primary-risk statement about phishing emails, texts, or calls; loyalty members and online shoppers as the population in the database; transaction histories not included; and AAP's report that business customers were unaffected.
+6. [The Sydney Morning Herald, "Woolworths customers' data seized in cyber hack" (Dec 4, 2026)](https://www.smh.com.au/business/companies/woolworths-customers-data-seized-in-cyber-hack-20261204-p61jy2.html). Used for: the company assessing how many records were accessed; government-issued documents not accessed; the overnight unusual-activity account; no ransom demand; and the warning that Woolworths will never send a message asking for a password or banking details.
+7. [iTnews, "Woolworths' group customer database breached" (Dec 4, 2026)](https://www.itnews.com.au/news/woolworths-group-customer-database-breached-630876). Used for: independent confirmation of the written statement, including that the impacted count is still being assessed.
+8. [The Guardian (Dec 4, 2026)](https://www.theguardian.com/business/2026/dec/04/personal-details-of-up-to-14m-australians-compromised-in-cyber-criminal-hack-on-woolworths). Used for: the "up to 14 million" upper-bound wording, transaction histories and identity documents not in the database, the no-ransom statement, and advice to watch for scam emails, texts, or calls. Not used to connect this incident to other organisations named in the same article.
+
+### Research and inspiration
+
+- [BleepingComputer (Dec 4, 2026)](https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/). Early write-up of the written statement, and background on a 2022 MyDeal incident. Written before the press conference.
+- [ABC listen, "The massive Woolworths customer data breach explained" (Dec 4, 2026)](https://www.abc.net.au/listen/programs/abc-news-top-stories/the-massive-woolworths-customer-data-breach-explained/107464072)
+- [The Australian Financial Review (Dec 4, 2026)](https://www.afr.com/companies/retail/woolworths-warns-of-everyday-rewards-hack-no-ransom-demand-yet-20261204-p61jxi)
+- [Bold Investors, WOW ASX announcement record](https://boldinvestors.com.au/asx/wow/announcements/21715051/woolworths-group-investigating-cyber-security-incident). Lodgement time used with The Market Floor.
+- [The Market Floor, Woolworths Group Everyday Rewards restriction report](https://themarketfloor.news/consumer/woolworths-group-restricts-everyday-rewards-after-access-14m-wow/). Used with Bold Investors for the ASX lodgement time recorded on this page as Dec 4, 2026, 03:06, and for a reminder that 14 million is the database size.
+- [Reuters (Dec 4, 2026)](https://www.reuters.com/world/asia-pacific/woolworths-says-cyber-incident-exposed-database-14-million-member-records-2026-12-04/). Search-index excerpt only; the live page returned HTTP 401 from this environment. No fact on this page relies on Reuters alone.
+- [OAIC, About the Notifiable Data Breaches scheme](https://www.oaic.gov.au/privacy/notifiable-data-breaches/about-the-notifiable-data-breaches-scheme)
+- [OAIC, What is a notifiable data breach?](https://www.oaic.gov.au/privacy/your-privacy-rights/data-breaches/what-is-a-notifiable-data-breach)
+- [Australian Cyber Security Centre, Learn about phishing scams](https://www.cyber.gov.au/guidance/learn-about-phishing-scams)
+- [IDCARE](https://www.idcare.org/)
+- [Scamwatch](https://www.scamwatch.gov.au/)
+
+## Corrections log
+
+| Date | Change | Reason |
+| --- | --- | --- |
+| Dec 4, 2026 | Page created as a draft for breaking Short episode IA-014. The YouTube link is empty. | Initial draft, awaiting script approval and a video URL |
+| Dec 4, 2026 | Added the public YouTube URL and set draft to false. | Breaking Short published |
+
+## About this page
+
+This companion page is the source of truth for Intelligence Adjacent episode IA-014. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
+
+Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

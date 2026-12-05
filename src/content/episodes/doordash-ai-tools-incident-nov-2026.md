@@ -1,6 +1,6 @@
 ---
 title: "DoorDash says attackers used automated AI tools: what it confirmed, and what it won't say"
-date: 2026-12-07
+date: 2026-12-05
 slug: doordash-ai-tools-incident-nov-2026
 summary: "DoorDash says unauthorized actors used automated AI tools to reach user contact data, including names, emails, phone numbers, and delivery addresses. It has not disclosed how many people were affected, how the attackers got in, or which tools they used. Expect phishing that knows your address, and open the app yourself."
 youtube: "https://youtu.be/38LCdAZSDkw"
@@ -16,10 +16,10 @@ severity: Medium
 status: contained
 episode: "IA-016"
 pillar: Breaches and incidents
-updated: 2026-12-07
+updated: 2026-12-05
 draft: false
 corrections:
-  - date: 2026-12-07
+  - date: 2026-12-05
     change: Page created
     reason: Initial publication
 ---
@@ -239,7 +239,7 @@ There is also a disclosure lesson. DoorDash's notice is clear on data types and 
 
 | Date | Change | Reason |
 | --- | --- | --- |
-| Dec 7, 2026 | Page created | Initial publication |
+| Dec 5, 2026 | Page created | Initial publication |
 
 ## About this page
 

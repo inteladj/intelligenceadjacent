@@ -2,7 +2,7 @@
 title: "G.SKILL download links led to malware: what is confirmed, and what is not"
 date: 2026-12-05
 slug: gskill-website-download-links-dec-2026
-summary: "BleepingComputer confirmed that download links on G.SKILL's official site led to a lookalike domain serving a Windows backdoor. G.SKILL has not published a statement. If you installed G.SKILL lighting software recently, search for a folder named TechMaxliteTechSoft."
+summary: "BleepingComputer confirmed that download links on G.SKILL's official site led to a lookalike domain serving a Windows backdoor. G.SKILL has not published a statement. If you installed G.SKILL lighting or keyboard software recently, search for a folder named TechMaxliteTechSoft."
 youtube: ""
 tags:
   - g-skill
@@ -30,7 +30,7 @@ corrections:
 
 - **What:** BleepingComputer reports that software download links on G.SKILL's official website were changed to point to a lookalike domain, gskill[.]cfd. It says it independently confirmed that the domain serves malware. The sample it analyzed poses as G.SKILL's Trident Z Lighting Control. It installs a real, signed app called Twake Desktop with a tampered file that runs a JavaScript backdoor.
 - **Status:** G.SKILL had not responded to BleepingComputer when it published on Dec 4, 2026, and we found no G.SKILL statement or security notice on its home page or download pages on Dec 5, 2026. Nobody has published when the links changed, how they were changed, or how many people ran the installers. No attacker has been named.
-- **Do this now:** If you installed G.SKILL lighting software from its website in recent days, search your drive for a folder named `TechMaxliteTechSoft`. If you find it, disconnect that PC, change your passwords from a different, clean device, and plan a clean Windows install. If you never ran a G.SKILL installer from the site, this incident does not touch you.
+- **Do this now:** If you installed G.SKILL lighting or keyboard software from its website in recent days, search your drive for a folder named `TechMaxliteTechSoft`. If you find it, disconnect that PC, change your passwords from a different, clean device, and plan a clean Windows install. If you never ran a G.SKILL installer from the site, this incident does not touch you.
 - **The contrast:** people assume a signed app is a safe app, and that a download from the vendor's own page is safe. Here the signature belongs to the borrowed Twake program, not to the tampered file it loads, and the vendor's page is where the bad links were.
 
 | Dec 1, 2026 | About 3 min | Unknown |
@@ -45,7 +45,7 @@ You may be affected if all of these are true:
 - You downloaded G.SKILL software by clicking a download button on G.SKILL's own site, not from a saved copy or a disc.
 - You ran the installer. A ZIP file you downloaded but never opened or ran is not the reported infection path.
 
-The sample BleepingComputer analyzed poses as Trident Z Lighting Control, the utility for Trident Z, Trident Z5, and Ripjaws M5 RGB memory. CyberInsider reports that it checked the page on Dec 4, 2026 and found all four Windows links for that utility (versions 1.00.31, 1.00.35, 1.00.37, and 1.00.38), plus the version 2.01 link for the Ripjaws KM570 RGB keyboard software, pointing at the same domain. Treat any other G.SKILL download from the site in the same period with the same caution.
+The sample BleepingComputer analyzed poses as Trident Z Lighting Control, the utility for Trident Z, Trident Z5, and Ripjaws M5 RGB memory. CyberInsider reports that it checked the page on Dec 4, 2026 and found all four Windows links for that utility (versions 1.00.31, 1.00.35, 1.00.37, and 1.00.38), plus the version 2.01 link for the Ripjaws KM570 RGB keyboard software, pointing at the same domain. BleepingComputer's own analysis covers the lighting installer. The keyboard scope rests on CyberInsider and Cyber Security News, so we treat it as reported, not as BleepingComputer's finding. Treat any other G.SKILL download from the site in the same period with the same caution.
 
 The domain gskill[.]cfd was registered on Dec 1, 2026, so a file that really came from G.SKILL's own server before that date could not have come from it. Whether the links pointed somewhere else earlier has not been reported. No source gives a safe download date.
 
@@ -79,7 +79,7 @@ This is a scoped incident, not a confirmed data take. The table separates what i
 | --- | --- | --- |
 | Download links changed to gskill[.]cfd | Confirmed independently | BleepingComputer; CyberInsider |
 | Trident Z Lighting Control, four listed versions | Links pointed at the domain on Dec 4 | CyberInsider; Cyber Security News, citing International Cyber Digest |
-| Ripjaws KM570 RGB keyboard software 2.01 | Link pointed at the domain on Dec 4 | CyberInsider |
+| Ripjaws KM570 RGB keyboard software 2.01 | Link pointed at the domain on Dec 4; sandbox testing also flagged an installer for it | CyberInsider; Cyber Security News |
 | Mouse and headset drivers | Reported by PCMag only, not independently confirmed here | PCMag, via a syndicated excerpt |
 | When the links changed | Unknown | BleepingComputer |
 | How many people ran the installers | Unknown | BleepingComputer |
@@ -152,14 +152,14 @@ sha256  9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281  gui/ma
 ### Individuals and families
 
 1. Do not download G.SKILL software from the site until G.SKILL says the links are clean. Check that a download link stays on gskill.com before you click.
-2. If you installed G.SKILL lighting software from its site in recent days, search for the `TechMaxliteTechSoft` folder and check your startup apps.
+2. If you installed G.SKILL lighting or keyboard software from its site in recent days, search for the `TechMaxliteTechSoft` folder and check your startup apps.
 3. If you find either one, treat the PC as compromised, as BleepingComputer advises. Disconnect it from the network. From a different, clean device, change your passwords, starting with email, banking, and anything that holds money, and revoke unfamiliar sessions.
 4. Plan a clean Windows install. BleepingComputer says that is the ideal fix, because it is unknown what commands or malware the attackers ran.
 5. If you have not found anything, run a full security scan anyway. A clean scan does not clear a PC that ran the installer.
 
 ### Small business
 
-1. Ask staff and check your machines for G.SKILL RGB software. It is common on gaming and workstation builds.
+1. Ask staff and check your machines for G.SKILL RGB lighting or keyboard software. It is common on gaming and workstation builds.
 2. Block `gskill[.]cfd`, `privatel11ayer[.]com`, and `91.219.238[.]66` at your DNS or firewall.
 3. Isolate any machine with the folder or the hashes, change the passwords used on it from a clean device, and rebuild it.
 4. Tell staff to get vendor software only from the vendor's own domain, and to ask IT before running an installer that is much larger than the page says.

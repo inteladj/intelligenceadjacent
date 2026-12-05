@@ -1,0 +1,236 @@
+---
+title: "G.SKILL download links led to malware: what is confirmed, and what is not"
+date: 2026-12-05
+slug: gskill-website-download-links-dec-2026
+summary: "BleepingComputer confirmed that download links on G.SKILL's official site led to a lookalike domain serving a Windows backdoor. G.SKILL has not published a statement. If you installed G.SKILL lighting software recently, search for a folder named TechMaxliteTechSoft."
+youtube: ""
+tags:
+  - g-skill
+  - trident-z
+  - supply-chain
+  - backdoor
+  - twake-desktop
+  - malicious-installer
+cve: []
+severity: High
+status: investigating
+episode: "IA-015"
+pillar: Breaches and incidents
+updated: 2026-12-05
+draft: true
+corrections:
+  - date: 2026-12-05
+    change: Page created as a draft for a breaking Short. The YouTube link is empty until the video is approved and uploaded.
+    reason: Initial draft, awaiting script approval
+---
+
+> **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the primary reporting and the vendor's own pages. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
+
+## TL;DR
+
+- **What:** BleepingComputer reports that software download links on G.SKILL's official website were changed to point to a lookalike domain, gskill[.]cfd. It says it independently confirmed that the domain serves malware. The sample it analyzed poses as G.SKILL's Trident Z Lighting Control. It installs a real, signed app called Twake Desktop with a tampered file that runs a JavaScript backdoor.
+- **Status:** G.SKILL had not responded to BleepingComputer when it published on Dec 4, 2026, and we found no G.SKILL statement or security notice on its home page or download pages on Dec 5, 2026. Nobody has published when the links changed, how they were changed, or how many people ran the installers. No attacker has been named.
+- **Do this now:** If you installed G.SKILL lighting software from its website in recent days, search your drive for a folder named `TechMaxliteTechSoft`. If you find it, disconnect that PC, change your passwords from a different, clean device, and plan a clean Windows install. If you never ran a G.SKILL installer from the site, this incident does not touch you.
+- **The contrast:** people assume a signed app is a safe app, and that a download from the vendor's own page is safe. Here the signature belongs to the borrowed Twake program, not to the tampered file it loads, and the vendor's page is where the bad links were.
+
+| Dec 1, 2026 | About 3 min | Unknown |
+| --- | --- | --- |
+| Lookalike domain registered | Backdoor check-in interval | Start date, victim count, entry vector |
+
+## Am I affected?
+
+You may be affected if all of these are true:
+
+- You use Windows. The reported installers are Windows MSI files.
+- You downloaded G.SKILL software by clicking a download button on G.SKILL's own site, not from a saved copy or a disc.
+- You ran the installer. A ZIP file you downloaded but never opened or ran is not the reported infection path.
+
+The sample BleepingComputer analyzed poses as Trident Z Lighting Control, the utility for Trident Z, Trident Z5, and Ripjaws M5 RGB memory. CyberInsider reports that it checked the page on Dec 4, 2026 and found all four Windows links for that utility (versions 1.00.31, 1.00.35, 1.00.37, and 1.00.38), plus the version 2.01 link for the Ripjaws KM570 RGB keyboard software, pointing at the same domain. Treat any other G.SKILL download from the site in the same period with the same caution.
+
+The domain gskill[.]cfd was registered on Dec 1, 2026, so a file that really came from G.SKILL's own server before that date could not have come from it. Whether the links pointed somewhere else earlier has not been reported. No source gives a safe download date.
+
+You are probably not affected if you never downloaded G.SKILL software from the site, or if you use macOS or Linux, since the reported installers are Windows files. No source reports that the memory modules or keyboards themselves are affected. The reported risk is the Windows installer.
+
+## What happened
+
+On Friday, Dec 4, 2026, a reader told BleepingComputer that software download links on gskill.com pointed to an external domain, gskill[.]cfd. The reader noticed because the uBlock Origin browser extension blocked the domain. The same finding appears in a Reddit thread. The finder reports that the domain was registered through NiceNIC on Dec 1, 2026, that it received a Let's Encrypt certificate the same day, and that it is hosted on a server in Hungary at 91.219.238[.]66. An archived copy of the download page from Nov 23, 2026 shows the files were then hosted on G.SKILL's own domain.
+
+BleepingComputer says it independently confirmed that the links had been modified and that the external domain was distributing malware. It says the links point to ZIP archives that hold an unsigned MSI installer. CyberInsider independently reports that it verified the links the same day, and says one Reddit user noticed a download of about 105 MB where G.SKILL's page listed 7.5 MB.
+
+BleepingComputer contacted G.SKILL and had not received a response when it published. Neowin says it reached out to G.SKILL, and CyberInsider says it found no public statement. On Dec 5, 2026 we checked G.SKILL's home page and download pages and found no incident notice. The Trident Z Lighting Control page we fetched then listed only a 2019 user guide, with none of the four software versions that other outlets saw on Dec 4. A page change is not a statement. It does not show how the links were changed, when, or whether any other downloads were affected.
+
+How the links were changed, when the change began, how many people ran the installers, and what the attackers did afterward are not public.
+
+| Time (UTC) | Event | Who says so |
+| --- | --- | --- |
+| Nov 23, 2026 | Time of day not published. An archived page copy shows the files hosted on G.SKILL's own domain. | BleepingComputer (archived copy) |
+| Dec 1, 2026 | Time of day not published. The lookalike domain gskill[.]cfd is registered through NiceNIC. | Reader report via BleepingComputer; Neowin |
+| Dec 4, 2026 | Time of day not published. A reader reports the download links point to gskill[.]cfd. | BleepingComputer |
+| Dec 4, 2026 | Time of day not published. BleepingComputer confirms the modified links and malware at the domain. | BleepingComputer |
+| Dec 4, 2026, 20:07 | A public DNS blocklist request quotes the Reddit report and asks to block gskill[.]cfd. | hagezi/dns-blocklists issue 12738 |
+| Dec 4, 2026 | Time of day not published. CyberInsider reports four Trident Z links and one keyboard link point there. | CyberInsider |
+| Dec 4, 2026 | Time of day not published. G.SKILL had not responded to BleepingComputer at publication. | BleepingComputer |
+
+## Scope and impact
+
+This is a scoped incident, not a confirmed data take. The table separates what is confirmed from what is reported once, and from what is unknown.
+
+| Item | State | Who says so |
+| --- | --- | --- |
+| Download links changed to gskill[.]cfd | Confirmed independently | BleepingComputer; CyberInsider |
+| Trident Z Lighting Control, four listed versions | Links pointed at the domain on Dec 4 | CyberInsider; Cyber Security News, citing International Cyber Digest |
+| Ripjaws KM570 RGB keyboard software 2.01 | Link pointed at the domain on Dec 4 | CyberInsider |
+| Mouse and headset drivers | Reported by PCMag only, not independently confirmed here | PCMag, via a syndicated excerpt |
+| When the links changed | Unknown | BleepingComputer |
+| How many people ran the installers | Unknown | BleepingComputer |
+| How the site was compromised | Unknown | BleepingComputer; no vendor statement |
+| What else the attackers sent to infected PCs | Unknown | BleepingComputer |
+| Who is behind it | Not attributed | No source attributes it |
+
+Two user reports are unconfirmed. One Reddit user reported unfamiliar startup entries, including one named PiCoor.exe, and another reported unauthorized Google account activity after encountering the installer, according to CyberInsider. CyberInsider says the cause of the account activity, and whether the malware stole credentials or session data, remain unconfirmed. We do not link that activity to this malware.
+
+Sandbox reports cited by CyberInsider and Cyber Security News identify a loader family called HijackLoader in samples tied to these downloads. BleepingComputer describes a JavaScript backdoor delivered through Twake Desktop. The two descriptions have not been reconciled, and they may describe different stages. This page uses BleepingComputer's description and does not name a malware family.
+
+## Technical breakdown
+
+The reported chain, per BleepingComputer, has five steps:
+
+1. A download button on G.SKILL's page points to gskill[.]cfd instead of G.SKILL's own server.
+2. The download is a ZIP that holds an unsigned MSI. It installs files into a folder named `TechMaxliteTechSoft` and launches the installed software automatically.
+3. The installed software includes Twake Desktop, a legitimate cloud file-sync app. Its executable carries a valid signature from Cozy Cloud, and the attackers did not modify it.
+4. Instead, they modified the app's `app.asar` archive in its `resources` subfolder. It holds a trojanized `gui/main.js` that `Twake.exe` loads on launch, so the malicious script runs inside a signed program.
+5. The script sets the program to start at Windows logon, generates a unique ID for the device, and connects to `privatel11ayer[.]com`. It sends the computer name, the Windows username, the victim ID, and what appear to be campaign identifiers. It then checks for new commands about every three minutes.
+
+The campaign identifier `gskill03` is stored in a text file bundled with the installer. BleepingComputer says it likely lets the operators track infections that came from G.SKILL's site. The backdoor can run JavaScript sent by the operators and download and launch additional malware. What it was used to deliver is not known.
+
+The key point is where the signature sits. The signature covers the Twake executable. It does not cover the tampered archive that the executable loads, or the unsigned MSI that installs both. A check that only asks "is the executable signed?" passes.
+
+| Indicator | Type | Source note |
+| --- | --- | --- |
+| gskill[.]cfd | Domain serving the installers, registered Dec 1, 2026 | BleepingComputer |
+| 91.219.238[.]66 | IP address hosting it, in Hungary | BleepingComputer |
+| privatel11ayer[.]com | Command-and-control domain | BleepingComputer |
+| TechMaxliteTechSoft | Install folder name | BleepingComputer |
+| gskill03 | Campaign ID in a bundled text file | BleepingComputer |
+| bf878c05d10404c1f778c4e72771f7dd3d5488e008ad1c1ad80fd6e21f556d29 | SHA-256 of the modified `app.asar` | VirusTotal link in the BleepingComputer article |
+| 9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281 | SHA-256 of the trojanized `gui/main.js` | VirusTotal link in the BleepingComputer article |
+
+A note on the hashes: they come from the two VirusTotal links in BleepingComputer's article. Our tools could not read those link targets directly. The values match what DigiAlps and ThreatTicker each copied from those links. Check them against the article before you block or alert on them.
+
+We are not publishing exploit details, and none are needed to defend against this.
+
+## Detection and indicators
+
+Start with the install folder, the startup entries, and network logs. Absence of these is not proof of a clean PC, because the attackers could have added other tools.
+
+- **Folder.** Search every drive for a folder named `TechMaxliteTechSoft`.
+- **Startup.** Open Task Manager, go to the Startup apps tab, and look for Twake or Twake Desktop that you did not install on purpose. One Reddit user also reported an entry named PiCoor.exe, which is unconfirmed.
+- **Network.** Search DNS, proxy, and firewall logs for `gskill[.]cfd`, `privatel11ayer[.]com`, and `91.219.238[.]66`. A lookup of the command-and-control domain suggests the malware ran and tried to check in.
+- **Download history.** Search browser history and your Downloads folder for a ZIP from `gskill[.]cfd`, and for an MSI of about 105 MB where G.SKILL lists a few megabytes.
+- **Hashes.** Search endpoint tools for the two SHA-256 values in the table above.
+
+> **A real G.SKILL utility on the PC proves nothing.** CyberInsider cites a Reddit user who reports that the modified package also installed the real lighting utility, so the software can look normal.
+
+A command to search for the folder, written by us and not published by BleepingComputer (it can take a while on a large drive):
+
+```console
+Get-ChildItem -Path C:\ -Directory -Recurse -Filter TechMaxliteTechSoft -ErrorAction SilentlyContinue
+```
+
+Published indicators, defanged:
+
+```text
+domain  gskill[.]cfd
+ip      91.219.238[.]66
+domain  privatel11ayer[.]com
+sha256  bf878c05d10404c1f778c4e72771f7dd3d5488e008ad1c1ad80fd6e21f556d29  app.asar
+sha256  9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281  gui/main.js
+```
+
+## Protect yourself roadmap
+
+### Individuals and families
+
+1. Do not download G.SKILL software from the site until G.SKILL says the links are clean. Check that a download link stays on gskill.com before you click.
+2. If you installed G.SKILL lighting software from its site in recent days, search for the `TechMaxliteTechSoft` folder and check your startup apps.
+3. If you find either one, treat the PC as compromised, as BleepingComputer advises. Disconnect it from the network. From a different, clean device, change your passwords, starting with email, banking, and anything that holds money, and revoke unfamiliar sessions.
+4. Plan a clean Windows install. BleepingComputer says that is the ideal fix, because it is unknown what commands or malware the attackers ran.
+5. If you have not found anything, run a full security scan anyway. A clean scan does not clear a PC that ran the installer.
+
+### Small business
+
+1. Ask staff and check your machines for G.SKILL RGB software. It is common on gaming and workstation builds.
+2. Block `gskill[.]cfd`, `privatel11ayer[.]com`, and `91.219.238[.]66` at your DNS or firewall.
+3. Isolate any machine with the folder or the hashes, change the passwords used on it from a clean device, and rebuild it.
+4. Tell staff to get vendor software only from the vendor's own domain, and to ask IT before running an installer that is much larger than the page says.
+
+### Enterprise
+
+1. Hunt for the folder, the two hashes, and connections to the three network indicators across the fleet. Search DNS history back to Dec 1, 2026, and treat any hit as a possible infection.
+2. Preserve the MSI, the ZIP, and the modified `app.asar` for analysis before you reimage an affected host.
+3. Review how users get vendor utilities. Consider an allowlist for installers and a rule that flags an unsigned MSI that drops a signed executable from another vendor.
+4. If a host ran the installer, rotate the credentials and session tokens used on it, and review sign-ins from that account.
+
+### What not to panic about
+
+- If you never ran a G.SKILL installer from the site, this incident does not touch you.
+- No source reports that G.SKILL memory or keyboards are infected. The reported risk is the Windows installer.
+- Twake Desktop is a real app. This incident reuses its signed executable. It does not show that Twake itself is unsafe. If you use Twake on purpose, the reported malicious copy lives in a folder named `TechMaxliteTechSoft`.
+- The ZIP alone is not the infection. Delete a downloaded archive you have not run, and do not open it.
+
+## Broader context and lessons learned
+
+This is a supply-chain style attack on a download page rather than on a product. The attackers did not need to break G.SKILL's software. They needed to change where a button points. The same trick works on any vendor page that links to files hosted elsewhere.
+
+The signed-executable detail is the lesson for defenders. A valid signature tells you who built one file, not what that file loads. Here the loaded archive was tampered with, and the installer around it was unsigned.
+
+Three habits catch this kind of link swap. Read the domain in the download address. Compare the file size with what the page lists. Treat an installer that is far larger than expected as a reason to stop. A reader caught this one only because a browser extension blocked the domain.
+
+Cyber Security News notes a separate case in which Q-Dir and DesktopOK installers reached users through official download channels. We have not verified that report, and we do not tie it to this incident.
+
+## Free tools, trainings, and runbooks
+
+- [Microsoft Sysinternals Autoruns](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns) lists everything that starts at logon, including entries Task Manager does not show.
+- [Create Windows 11 installation media](https://www.microsoft.com/en-us/software-download/windows11) for a clean install.
+- [VirusTotal](https://www.virustotal.com/) to look up a file hash.
+- [Windows Security help from Microsoft](https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-2ae0363d-0ada-c064-8b56-6a39afb6a963) for scans, including an offline scan.
+- [CISA #StopRansomware Guide](https://www.cisa.gov/resources-tools/resources/stopransomware-guide) for an organization's incident-response checklist, which also fits a backdoor on a workstation.
+
+## Sources
+
+### Cited and authoritative
+
+1. [BleepingComputer, "G.SKILL website hacked to distribute malware in software downloads" (Dec 4, 2026)](https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/). Used for: the independent confirmation, the lookalike domain, the unsigned MSI, the Twake Desktop mechanism, the command-and-control domain, the `gskill03` campaign ID, the three-minute check-in, the unknown scope, the lack of a G.SKILL response, and the response advice. Also the source of the two VirusTotal hashes.
+2. [CyberInsider, "G.Skill's official download pages link to malware-laced Windows installers" (Dec 4, 2026)](https://cyberinsider.com/g-skills-download-pages-malware-windows-installers/). Used for: the four Trident Z versions and the Ripjaws KM570 link, the 105 MB versus 7.5 MB size gap, the Reddit user reports, the unconfirmed account-activity report, and the sandbox reports of HijackLoader.
+3. [Neowin, "G.Skill software download site hacked, distributes backdoor malware" (Dec 4, 2026)](https://www.neowin.net/news/gskill-software-download-site-hacked-distributes-backdoor-malware/). Used for: a second outlet's account of the reader report, the Dec 1 registration and certificate, and that G.SKILL had not responded.
+4. [Cyber Security News, "G.SKILL's Official Website Hacked to Deliver Windows Malware Via Software Downloads" (Dec 5, 2026)](https://cybersecuritynews.com/g-skills-official-website-hacked/). Used for: International Cyber Digest's check of all four Trident Z links, the HijackLoader caveat that the findings do not show every installer carried the same payload, and the statement that Dec 4 checks show where links pointed that day, not when they changed.
+5. [G.SKILL, Trident Z / Trident Z5 / Ripjaws M5 RGB Family lighting control download page](https://www.gskill.com/download/1502180912/1551690847/Trident-Z--Trident-Z5--Ripjaws-M5-RGB-Family). Used for: the vendor page's own state when we fetched it on Dec 5, 2026, and the absence of an incident notice on G.SKILL's pages.
+6. [Reddit, r/pcmasterrace, "Heads up: Downloads from GSkill.com appear to be compromised" (Dec 4, 2026)](https://www.reddit.com/r/pcmasterrace/comments/1ycxe6x/heads_up_downloads_from_gskillcom_appear_to_be/). Used for: the original user report, the Dec 1 registration and same-day certificate, the Hungary hosting, and the uBlock Origin detail.
+7. [hagezi/dns-blocklists, issue 12738, "gskill.cfd"](https://github.com/hagezi/dns-blocklists/issues/12738). Used for: a public record, with a UTC timestamp of Dec 4, 2026, 20:07, that the report was circulating, and the quoted Reddit text.
+
+### Research and inspiration
+
+- [DigiAlps, "G.SKILL Website Hacked: What to Check and Do Now"](https://digialps.com/gskill-website-hacked-malware-lighting-software/). Independent copy of the two VirusTotal hashes, and a Dec 5 check that found no G.SKILL statement.
+- [ThreatTicker, "G.SKILL download site hijacked to push a JavaScript backdoor"](https://threatticker.com/news/g-skill-download-site-hijacked-to-push-a-javascript-backdoor-to-anyone-fetching). Second independent copy of the hashes.
+- [InfraStack, G.SKILL website hacked entry](https://infrastack.ai/live/CMP-202612-xqz4f2). Aggregator that lists Triage sandbox hashes for the MSI files. Not used for any claim here.
+- [HOL, "Hackers rewrote the download links on G.SKILL's own website"](https://hol.org/blog/gskill-website-downloads-malware). Notes a second server name from a community report. Unconfirmed, so not listed as an indicator.
+- [Threadlinqs, TL-2026-7542](https://intel.threadlinqs.com/threat/TL-2026-7542). Detection rule ideas and a summary of the BleepingComputer account.
+- [IT Business Digest, "Trident Z Lighting Control software: is the download safe?"](https://itbusinessdigest.com/gskill-trident-z-lighting-control-malware/). Version and release-date list of the four listed downloads.
+- [CyberSixt, "G.SKILL website hack swaps RGB software downloads for malware"](https://cybersixt.com/originals/gskill-website-hack-malware). Summary of the CyberInsider verification.
+- [NEXSIGHT CYBER WIRE, G.SKILL download tampering (Japanese)](https://cyber.nexsight.co/articles/2026/12/05/gskill-official-downloads-hijacked-windows-backdoor-2026-12-05/). A Dec 5 check of the links, and the urlscan observation of the roughly 110 MB ZIP.
+- [Help Desk Geek, "Attackers alter G.SKILL download links to distribute a Windows backdoor"](https://helpdeskgeek.com/gskill-download-links-windows-backdoor/). Plain-language checks and the PCMag mouse and headset report.
+- [CIO Monitor, "G.SKILL Website Hacked to Distribute Twake Backdoor"](https://ciomonitor.com/articles/g-skill-site-hacked-download-links-pushed-signed-twake-backdoor). Plain-language summary of the Twake mechanism.
+- [Beloud, PCMag excerpt, "G.Skill's Site Appears to Have Been Hijacked to Serve Malware"](https://www.beloud.com/news/150862248). Excerpt of PCMag's report on mouse and headset drivers. The PCMag article itself was not read.
+- [IPCRIME, "G.SKILL software download links delivered malicious Windows installers"](https://www.ipcrime.com/2026/12/04/gskill-download-page-malicious-windows-installers-december-4/). Summary of the BleepingComputer verification.
+
+## Corrections log
+
+| Date | Change | Reason |
+| --- | --- | --- |
+| Dec 5, 2026 | Page created as a draft for breaking Short episode IA-015. The YouTube link is empty. | Initial draft, awaiting script approval and a video URL |
+
+## About this page
+
+This companion page is the source of truth for Intelligence Adjacent episode IA-015. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
+
+Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

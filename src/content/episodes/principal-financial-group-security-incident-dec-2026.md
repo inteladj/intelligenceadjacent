@@ -3,7 +3,7 @@ title: "Principal Financial Group says suspicious activity forced its systems of
 date: 2026-12-06
 slug: principal-financial-group-security-incident-dec-2026
 summary: "Principal Financial Group says it found suspicious activity late on Dec 2, took all its systems offline, and has not found any impact to customer data or accounts. It has not said what type of incident it was, how it happened or whether data was taken. If you have an account, expect scam messages about restored access."
-youtube: "https://youtu.be/3yIC-CSkFpk"
+youtube: "https://youtu.be/8R-EKa0dBfs"
 tags:
   - principal-financial-group
   - security-incident
@@ -22,6 +22,9 @@ corrections:
   - date: 2026-12-06
     change: Page created for breaking Short IA-020.
     reason: Initial publication
+  - date: 2026-12-06
+    change: Replaced the YouTube link with https://youtu.be/8R-EKa0dBfs after a narration error in the first upload. The first video is still at https://youtu.be/3yIC-CSkFpk until the replacement is public and the original is unpublished.
+    reason: Around 0:09 the voice said "December Sec" instead of "December second." The facts, title, description, and sources are unchanged.
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the company's statement and the outlets that reported it. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -219,6 +222,7 @@ The lesson for everyone is the same: confirm unusual requests through a channel 
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 6, 2026 | Page created for breaking Short episode IA-020. | Initial publication |
+| Dec 6, 2026 | Replaced the YouTube link after a narration error in the first upload; the replacement is https://youtu.be/8R-EKa0dBfs | Around 0:09 the voice said "December Sec" instead of "December second" |
 
 ## About this page
 

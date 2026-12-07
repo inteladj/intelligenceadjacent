@@ -2,7 +2,7 @@
 title: "LG Energy Solution confirms a cyberattack and shuts down systems: what is confirmed, and what is not"
 date: 2026-12-06
 slug: lg-energy-solution-cyberattack-dec-2026
-summary: "LG Energy Solution says it confirmed an external cyberattack and shut down its systems in Korea and overseas as a precaution. On Dec 7, 2026, reports of a company disclosure said production is halted at all plants worldwide, with a staged restart after safety inspections and no date yet. Ransomware is only suspected by industry sources, and no attacker or data theft is confirmed. If you work with the company, verify any request before you act."
+summary: "LG Energy Solution says it confirmed an external cyberattack and shut down its systems in Korea and overseas as a precaution. Later on Dec 7, 2026, it said 10 of its 15 plants had restarted as of 13:00 UTC; five remain offline, with no date yet for a full restart. An official, per FN News, said malware in the system had not been activated, and the investigation so far found no theft of technical or manufacturing data and no loss of plant control. Ransomware is still unconfirmed. If you work with the company, verify any request before you act."
 youtube: "https://youtu.be/evlaNkDcnC8"
 tags:
   - lg-energy-solution
@@ -25,27 +25,30 @@ corrections:
   - date: 2026-12-07
     change: Added a Dec 7, 2026 addendum on reports of a global production halt at all plants, including Ochang Plants 1 and 2 in Korea and overseas, with a staged restart after safety inspections and no schedule yet. Updated the Status line, the scope table, the timeline, and the sources.
     reason: New reporting of a company disclosure, verified Dec 7, 2026
+  - date: 2026-12-07
+    change: "Added a later Dec 7, 2026 addendum: the company says 10 of 15 plants have restarted as of 13:00 UTC, five remain offline, and it will announce a full-resumption timeline once it is finalized. Updated the Status line, the scope table, the timeline, and the sources."
+    reason: New company update, reported by Yonhap and FN News, verified Dec 7, 2026
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the company's quoted statement and the outlets that reported it. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
 
 ## TL;DR
 
-- **What:** LG Energy Solution, a South Korean battery maker, told Korean media that it confirmed an external cyberattack and shut down its systems in Korea and overseas as a precaution to prevent further damage. It says it reported the incident to the Korea Internet & Security Agency (KISA) and other authorities, and that it is investigating the cause and the extent of the damage. On Dec 7, 2026, reports of a company disclosure said production was halted at all plants worldwide.
-- **Status:** Under investigation. On Dec 7, 2026, Yonhap and Edaily reported that the company disclosed a global production halt, covering all production facilities including Ochang Plants 1 and 2 in Korea and overseas, to block further damage. It plans a staged restart after safety inspections, with no schedule yet, per those reports. Industry sources told earlier outlets the attack is suspected to be ransomware. The company has not said that. No attacker is named and no group has claimed it in the reports we found. The company has not said whether data was taken, or which IT systems were hit.
+- **What:** LG Energy Solution, a South Korean battery maker, told Korean media that it confirmed an external cyberattack and shut down its systems in Korea and overseas as a precaution to prevent further damage. It says it reported the incident to the Korea Internet & Security Agency (KISA) and other authorities, and that it is investigating the cause and the extent of the damage. On Dec 7, 2026, reports of a company disclosure said production was halted at all plants worldwide. Later that day, the company said 10 of its 15 plants had restarted as of 13:00 UTC; five remain offline.
+- **Status:** Under investigation. As of 13:00 UTC on Dec 7, 2026, Yonhap and FN News report that the company said 10 of its 15 plants had completed system recovery and security checks and resumed production. Seven US plants restarted at 06:00 UTC, and three more, in China and Poland, restarted at 13:00 UTC. Still down, per FN News: Ochang, Ultium Cells Ohio, Nanjing No. 2, Windsor, and Karawang. The company will announce a timeline for full resumption once it is finalized. An official, per FN News, said the malware that infiltrated the system had not been activated, and the investigation so far found no theft of technical or manufacturing data and no loss of plant control. Industry sources still suspect ransomware. The company has not confirmed that. No attacker is named and no group has claimed it in the reports we found. Which IT systems were hit is still not disclosed.
 - **Do this now:** If you work for, with, or sell to the company, treat messages that use this news as unverified until you confirm them. Use contact details you already have, not details in the message. These steps are our recommendations, not the company's.
-- **The contrast:** a global production halt can sound like proof of ransomware or a stolen-data event. The record now shows a confirmed attack, a precautionary systems shutdown, and reports of a company disclosure that production is halted at all plants, with a staged restart and no date yet. Ransomware and data theft are still unconfirmed.
+- **The contrast:** a global production halt can sound like proof of ransomware or a stolen-data event. The record now shows a confirmed attack, a precautionary systems shutdown, a later restart at 10 of 15 plants, and an official saying, per FN News, that malware in the system had not been activated and that the investigation so far found no theft of technical or manufacturing data and no loss of plant control. Ransomware is still unconfirmed. Five plants remain offline, with no date yet for a full restart.
 
-| 9 | 0 | 1 |
+| 10 of 15 | 5 | 0 |
 | --- | --- | --- |
-| Days between the reported Nov 27 breach and the Dec 6 systems shutdown | Attackers named, or claims of responsibility, in the reports we found | Company reports of a global production halt |
+| Plants the company says have restarted as of 13:00 UTC Dec 7 | Plants still offline, per the company | Company confirmations of ransomware |
 
 ## Am I affected?
 
 You may be affected if any of these are true:
 
 - You are a current employee or contractor of the company. Reports say a separate Nov 27 breach exposed some employees' names, department names, company email addresses and extension numbers, and that staff were told on Dec 3 to change their passwords.
-- You supply parts, services or software to the company, or you buy from it, and you use its ordering, invoicing or logistics systems. Reports of a Dec 7 company disclosure say production is halted at all plants worldwide, with no restart date yet, so delays are possible. The company has not published a customer delay notice with dates.
+- You supply parts, services or software to the company, or you buy from it, and you use its ordering, invoicing or logistics systems. The company says 10 of 15 plants have restarted as of 13:00 UTC on Dec 7; five remain offline, with no date yet for a full restart, so delays are still possible. The company has not published a customer delay notice with dates.
 - You receive email or calls from people who say they are from the company, especially about payments, bank detail changes, portals or "restored access".
 
 You are probably not affected if you only own a product that contains one of its batteries. No report says any product, vehicle or battery is affected by this incident. We do not claim either way about product safety, because none of the sources address it.
@@ -58,7 +61,13 @@ The company's statement, as quoted by The Korea Herald: "We have confirmed an ex
 
 The outlets also report a separate incident. On Nov 27, an outside party reportedly reached an internal account management system called VARS and exposed some employees' work details. Outlets translate the name of that system differently (customer account management, vendor account management, virtual account registration), so we use the short name VARS. NoCut News says the attacker got in by forging or altering API call information. The company is reportedly checking whether the two incidents are linked, and NoCut News says no link has been confirmed.
 
-On Dec 7, 2026, Yonhap reported, in a breaking story filed at 01:04 UTC, a headline quoting the company on a global production halt to block further damage. Edaily, also dated Dec 7, reports that the company disclosed a suspension of operations at all of its production facilities, including Ochang Plants 1 and 2 in Korea and overseas. It says the company has secured a cyber incident response solution and completed implementation across all systems, and that it plans to resume production sequentially after safety inspections at each facility. No specific restart schedule has been finalized, per that report. We have not opened a company filing itself, so this account follows those reports of the disclosure. Ransomware, the attacker, and whether any data was taken remain unconfirmed.
+On Dec 7, 2026, Yonhap reported, in a breaking story filed at 01:04 UTC, a headline quoting the company on a global production halt to block further damage. Edaily, also dated Dec 7, reports that the company disclosed a suspension of operations at all of its production facilities, including Ochang Plants 1 and 2 in Korea and overseas. It says the company has secured a cyber incident response solution and completed implementation across all systems, and that it plans to resume production sequentially after safety inspections at each facility. No specific restart schedule has been finalized, per that report. We have not opened a company filing itself, so this account follows those reports of the disclosure.
+
+Later on Dec 7, the company said that as of 13:00 UTC, 10 of its 15 plants had completed system recovery and security checks and resumed production. FN News reports that seven US plants restarted at 06:00 UTC: Holland and Lansing in Michigan, Link and Queen Creek in Arizona, Ultium Cells Tennessee, L-H Battery Ohio, and HLBMA Georgia. At 13:00 UTC, three more restarted: Nanjing No. 1 and Binjiang in China, and Wroclaw in Poland. Still down, per that report: Ochang, Ultium Cells Ohio, Nanjing No. 2, Windsor, and Karawang. Yonhap's fifth lead, published at 13:59 UTC, reports the same 10-of-15 restart and says the company will announce a timeline for full resumption once it is finalized.
+
+An official, per FN News, said the malware that infiltrated the system had not been activated. The investigation so far found no theft of technical or manufacturing data and no loss of plant control, that report says. The company has still not confirmed ransomware, and no attacker is named in the reports we found.
+
+Separately, LG CNS detected signs of a suspected breach on Dec 6 in cloud PC environments for some LG affiliates, according to Yonhap and FN News. FN News says no connection to the LG Energy Solution attack has been established.
 
 | Time (UTC) | Event | Who says so |
 | --- | --- | --- |
@@ -72,33 +81,41 @@ On Dec 7, 2026, Yonhap reported, in a breaking story filed at 01:04 UTC, a headl
 | Dec 6, 2026, 17:44 | Our check: lgensol.com still returns 504; the newsroom site has no statement. | Our check |
 | Dec 7, 2026, 01:04 | Yonhap reports, quoting the company, a global production halt to block further damage. | Yonhap |
 | Dec 7, 2026 | Time of day not published. Edaily reports a halt at all plants, a staged restart after safety checks, and no date. | Edaily |
+| Dec 7, 2026, 06:00 | Seven US plants restart after system recovery and security checks. | FN News |
+| Dec 7, 2026, 13:00 | As of this time, 10 of 15 plants have restarted; three more come online in China and Poland. | Yonhap; FN News |
+| Dec 7, 2026, 13:59 | Yonhap's fifth lead reports the company has resumed production at 10 of 15 plants. | Yonhap |
+| Dec 7, 2026, 14:02 | FN News reports the plant-by-plant list and an official's malware comment. | FN News |
 
 ## Scope and impact
 
-This is a company-confirmed attack with a precautionary systems shutdown. On Dec 7, 2026, reports of a company disclosure said production was halted at all plants worldwide. Ransomware, the attacker, and whether data was taken remain unconfirmed, and the table keeps those apart.
+This is a company-confirmed attack with a precautionary systems shutdown. Early on Dec 7, 2026, reports of a company disclosure said production was halted at all plants worldwide. Later that day, the company said 10 of 15 plants had restarted as of 13:00 UTC, and five remain offline. Ransomware is still unconfirmed, and the table keeps the newer findings apart from what is still open.
 
 | Item | State | Who says so |
 | --- | --- | --- |
 | An external cyberattack | Confirmed by the company | Company statement, via Korea Herald, MoneyToday, NoCut News |
 | Systems shut down in Korea and overseas, as a precaution | Confirmed by the company | Same |
 | Report to KISA and other authorities | Reported | Korea Herald; MoneyToday; NoCut News; Edaily |
-| Ransomware | Suspected by industry sources, not confirmed | Korea Herald; MoneyToday; NoCut News |
+| Ransomware | Suspected by industry sources, not confirmed by the company | Korea Herald; MoneyToday; NoCut News; Yonhap |
 | Who is behind it | Not named. No claim found. | No source |
-| Whether data was taken | Not disclosed | Company has not said |
+| Theft of technical or manufacturing data | Investigation so far found none | FN News, quoting a company official |
+| Loss of plant control | Investigation so far found none | FN News, quoting a company official |
+| Malware in the system | An official says it infiltrated the system but had not been activated | FN News, quoting a company official |
 | Which IT systems were hit | Not disclosed | Company has not said |
-| Which plants are affected | All production facilities, including Ochang Plants 1 and 2 in Korea and overseas | Reports of the company's Dec 7 disclosure, via Yonhap and Edaily |
-| Production impact | Global production halted to block further damage. Staged restart after safety inspections at each facility. | Reports of the company's Dec 7 disclosure, via Yonhap and Edaily |
-| Restoration time | No specific schedule finalized | Edaily, reporting the company's disclosure |
-| Incident-response solution | The company says it has secured a solution and completed implementation across all systems | Edaily, reporting the company's disclosure |
+| Plants restarted as of 13:00 UTC Dec 7 | 10 of 15: seven US plants, plus Nanjing No. 1, Binjiang, and Wroclaw | Yonhap; FN News |
+| Plants still offline | Ochang, Ultium Cells Ohio, Nanjing No. 2, Windsor, and Karawang | FN News |
+| Production impact | Global halt earlier on Dec 7, then a staged restart; five plants still down | Yonhap; FN News; earlier halt via Yonhap and Edaily |
+| Restoration time | The company will announce a timeline for full resumption once it is finalized | Yonhap; FN News |
+| Incident-response solution | The company says it has secured a solution and completed implementation across all systems | Edaily, reporting the company's earlier Dec 7 disclosure |
+| LG CNS cloud PC incident | Signs of a suspected breach on Dec 6 in cloud PC environments for some LG affiliates. No connection to the LG Energy Solution attack has been established. | FN News (no connection); Yonhap and FN News (the detection) |
 | Link to the Nov 27 breach | Being checked, not confirmed | Korea Herald; MoneyToday; NoCut News |
 | Nov 27 breach: employee names, departments, work emails, extensions | Reported | NoCut News; MoneyToday |
 | Nov 27 breach: national ID numbers, financial information, customer data | Reported as not exposed | NoCut News; Korea Herald |
 
-What this means for someone dealing with the company: a shutdown of ordering, email or logistics systems can delay orders and replies. Reports of the Dec 7 disclosure also say production is halted at all plants, with no restart date yet, so supply delays are possible. The company has not published a customer delay notice with dates. The news also gives scammers a believable story.
+What this means for someone dealing with the company: a shutdown of ordering, email or logistics systems can delay orders and replies. The company now says 10 of 15 plants have restarted, and five remain offline with no date yet for a full restart, so supply delays are still possible. The company has not published a customer delay notice with dates. The news also gives scammers a believable story.
 
 ## Technical breakdown
 
-There is no published technical detail about the Dec 6 attack: no entry point, no malware family, no indicators and no vulnerability. We do not guess any of them, and we do not tie this incident to any group or earlier campaign.
+The company has not published an entry point, a malware family, indicators, or a vulnerability for the Dec 6 attack. An official, per FN News, said malware had infiltrated the system but had not been activated. We do not guess the family or the entry point, and we do not tie this incident to any group or earlier campaign.
 
 What the public record does support:
 
@@ -110,9 +127,9 @@ What the public record does support:
 | Question | What the sources say |
 | --- | --- |
 | How did the attacker get in? | Not disclosed |
-| Was data encrypted or stolen? | Not disclosed |
-| Is there a ransom demand? | Not disclosed |
-| Which sites are affected? | All production facilities, including Ochang Plants 1 and 2 in Korea and overseas, per reports of the Dec 7 disclosure. Which IT systems were hit is still not disclosed. |
+| Was data encrypted or stolen? | An official, per FN News, said malware had not been activated, and the investigation so far found no theft of technical or manufacturing data. |
+| Is there a ransom demand? | Not disclosed. The company has not confirmed ransomware. |
+| Which sites are affected? | 10 of 15 plants have restarted as of 13:00 UTC Dec 7; five remain offline, per Yonhap and FN News. Which IT systems were hit is still not disclosed. |
 
 ## Detection and indicators
 
@@ -141,7 +158,7 @@ CISA's phishing guidance says the same thing: if a message could be real, look u
 
 1. If you supply or buy from the company, confirm any payment or bank-detail change by calling a number you already had on file, not one in the email.
 2. Tell your accounts-payable and sales staff about this news now, so a "restored portal" email gets a second look.
-3. Keep a note of which of your orders depend on the company's systems, and ask your contact how the shutdown affects them. Production is reported as halted at all plants, with no restart date yet. We have not seen a customer delay notice with dates.
+3. Keep a note of which of your orders depend on the company's systems, and ask your contact how the shutdown affects them. The company says 10 of 15 plants have restarted, and five remain offline, with no date yet for a full restart. We have not seen a customer delay notice with dates.
 
 ### Enterprise
 
@@ -152,7 +169,7 @@ CISA's phishing guidance says the same thing: if a message could be real, look u
 ### What not to panic about
 
 - **Ransomware.** It is suspected by industry sources and not confirmed by the company. Treat it as a possibility, not a fact.
-- **Stolen data.** The company has not said any was taken in the Dec 6 attack. The Nov 27 breach is reported as limited to employee work details.
+- **Stolen data.** An official, per FN News, said the investigation so far found no theft of technical or manufacturing data and no loss of plant control. That is not a statement about every kind of data, and the company is still investigating. The Nov 27 breach is reported as limited to employee work details.
 - **Your battery or vehicle.** No report says a product is affected.
 - **A single outage.** A website error alone does not prove anything about the attack.
 
@@ -162,7 +179,7 @@ Two incidents in nine days, if they turn out to be linked, would show how a smal
 
 Shutting down is often the first containment step in a suspected ransomware attack, which is why the shutdown itself is not proof of the type of attack. It does show the trade-off. Cutting power stops spread, and it also halts email, ordering and logistics, which is when impersonation scams do well.
 
-The lesson for everyone is the same: confirm unusual requests through a channel you already trust. This page now includes a Dec 7, 2026 addendum on the global production halt. We will add another if the company confirms the attack type, data theft, or the cause.
+The lesson for everyone is the same: confirm unusual requests through a channel you already trust. This page now includes Dec 7, 2026 addenda on the global production halt and on the later restart at 10 of 15 plants. We will add another if the company confirms the attack type or the cause, or if a full-restart date is announced.
 
 ## Free tools, trainings, and runbooks
 
@@ -192,6 +209,8 @@ The lesson for everyone is the same: confirm unusual requests through a channel 
 10. [CISA, Recognize and report phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing). Used for: confirming a suspicious message through a separate channel, not through its own links or numbers.
 11. [Yonhap, breaking report (Dec 7, 2026, 01:04 UTC)](https://www.yna.co.kr/view/AKR20261207053700003). Used for: the 01:04 UTC breaking report and the headline quoting the company on a global production halt to block further damage.
 12. [Edaily, "LG Corp. Halts Operations at Domestic and Overseas Production Facilities Due to Cyberattack" (Dec 7, 2026)](https://en.edaily.co.kr/news/eda202612075170/). Used for: the report that the company disclosed a suspension at all production facilities, including Ochang Plants 1 and 2 in Korea and overseas; that it has secured a cyber incident response solution and completed implementation across all systems; that it plans a staged restart after safety inspections at each facility; and that no specific schedule has been finalized. The English headline says "LG Corp."; the body correctly names LG Energy Solution. We have not opened a company filing itself.
+13. [Yonhap, "(5th LD) LG Energy Solution resumes production at 10 global plants after cyberattack" (Dec 7, 2026, 13:59 UTC)](https://en.yna.co.kr/view/AEN20261207004055320). Used for: the company's statement that, as of 13:00 UTC, 10 of 15 plants had completed inspections and resumed production; that it will announce a timeline for full resumption once finalized; that the company has not confirmed ransomware reports; and the report that LG CNS detected signs of a suspected breach on Dec 6 in cloud PC environments for some LG affiliates.
+14. [FN News, "LG Energy Solution, Halted by Cyberattack, Resumes Production at 10 of 15 Plants...5 Including Ochang to Restart in Stages" (Dec 7, 2026, 14:02 UTC)](https://en.fnnews.com/news/202612072300234501). Used for: the plant-by-plant restart times (seven US plants at 06:00 UTC, then Nanjing No. 1, Binjiang, and Wroclaw at 13:00 UTC); the five plants still offline; the official's comment that malware in the system had not been activated; the finding so far of no theft of technical or manufacturing data and no loss of plant control; and the statement that no connection has been established between the LG CNS cloud PC incident and the LG Energy Solution attack.
 
 ### Research and inspiration
 
@@ -216,9 +235,10 @@ The lesson for everyone is the same: confirm unusual requests through a channel 
 | --- | --- | --- |
 | Dec 6, 2026 | Page created for breaking Short episode IA-019. | Initial publication |
 | Dec 7, 2026 | Added an addendum on reports of a global production halt at all plants, including Ochang Plants 1 and 2 in Korea and overseas, with a staged restart after safety inspections and no schedule yet. Updated the Status line, the scope table, the timeline, and the sources. | New reporting of a company disclosure, verified Dec 7, 2026 |
+| Dec 7, 2026 | Added a later addendum: the company says 10 of 15 plants have restarted as of 13:00 UTC, five remain offline, and it will announce a full-resumption timeline once it is finalized. Updated the Status line, the scope table, the timeline, and the sources. | New company update, reported by Yonhap and FN News, verified Dec 7, 2026 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-019. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Last updated Dec 7, 2026, to record reports of a global production halt. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Last updated Dec 7, 2026, to record the restart of 10 of 15 plants and the five still offline. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

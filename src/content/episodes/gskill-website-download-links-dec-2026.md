@@ -2,7 +2,7 @@
 title: "G.SKILL download links led to malware: what is confirmed, and what is not"
 date: 2026-12-05
 slug: gskill-website-download-links-dec-2026
-summary: "BleepingComputer confirmed that download links on G.SKILL's official site led to a lookalike domain serving a Windows backdoor. G.SKILL has not published a statement. If you installed G.SKILL lighting or keyboard software recently, search for a folder named TechMaxliteTechSoft."
+summary: "BleepingComputer confirmed that download links on G.SKILL's official site led to a lookalike domain serving a Windows backdoor. On Dec 7, 2026, G.SKILL published a security notice confirming unauthorized modifications to those links, and said it removed the affected links on Dec 5, 2026 (UTC+8 date). If you downloaded software from its site on or after Nov 30, 2026, do not run it. If you already did, the company strongly recommends a clean Windows install."
 youtube: "https://youtu.be/IPa9_B9lPB0"
 tags:
   - g-skill
@@ -16,7 +16,7 @@ severity: High
 status: investigating
 episode: "IA-015"
 pillar: Breaches and incidents
-updated: 2026-12-05
+updated: 2026-12-07
 draft: false
 corrections:
   - date: 2026-12-05
@@ -25,6 +25,9 @@ corrections:
   - date: 2026-12-05
     change: Added the public YouTube URL and set draft to false.
     reason: Breaking Short published
+  - date: 2026-12-07
+    change: Added a Dec 7, 2026 addendum on G.SKILL's official security notice, which confirms unauthorized modifications to software download links, says the affected links were removed on Dec 5, 2026 (UTC+8 date), and advises users who downloaded from the official site on or after Nov 30, 2026, not to run those files and to do a clean Windows install if they already did. Updated the Status line, the timeline, the checklist, and the sources. The earlier wording that G.SKILL had not published a statement was true when this page was first published and is left as the Dec 5 record.
+    reason: Official G.SKILL security notice, verified Dec 7, 2026
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the primary reporting and the vendor's own pages. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -32,8 +35,8 @@ corrections:
 ## TL;DR
 
 - **What:** BleepingComputer reports that software download links on G.SKILL's official website were changed to point to a lookalike domain, gskill[.]cfd. It says it independently confirmed that the domain serves malware. The sample it analyzed poses as G.SKILL's Trident Z Lighting Control. It installs a real, signed app called Twake Desktop with a tampered file that runs a JavaScript backdoor.
-- **Status:** G.SKILL had not responded to BleepingComputer when it published on Dec 4, 2026, and we found no G.SKILL statement or security notice on its home page or download pages on Dec 5, 2026. Nobody has published when the links changed, how they were changed, or how many people ran the installers. No attacker has been named.
-- **Do this now:** If you installed G.SKILL lighting or keyboard software from its website in recent days, search your drive for a folder named `TechMaxliteTechSoft`. If you find it, disconnect that PC, change your passwords from a different, clean device, and plan a clean Windows install. If you never ran a G.SKILL installer from the site, this incident does not touch you.
+- **Status:** On Dec 7, 2026, G.SKILL published a security notice confirming unauthorized modifications to software download links on its official website, which redirected users to malicious downloads. It says it removed the affected links on Dec 5, 2026 (UTC+8 date; no time of day is given). Its IT team is investigating. The notice does not say how many users were affected, how the links were changed, or when the change began. No attacker has been named.
+- **Do this now:** If you downloaded G.SKILL software from its official site on or after Nov 30, 2026, do not run any installer or executable from that period. If you already ran one, G.SKILL strongly recommends a clean Windows install, because the full extent of what ran is unknown. Change passwords for potentially affected accounts from a separate, trusted device while the affected computer is powered off. Search your drive for a folder named `TechMaxliteTechSoft`. If you never downloaded G.SKILL software from the site in that window, this incident does not touch you.
 - **The contrast:** people assume a signed app is a safe app, and that a download from the vendor's own page is safe. Here the signature belongs to the borrowed Twake program, not to the tampered file it loads, and the vendor's page is where the bad links were.
 
 | Dec 1, 2026 | About 3 min | Unknown |
@@ -50,7 +53,7 @@ You may be affected if all of these are true:
 
 The sample BleepingComputer analyzed poses as Trident Z Lighting Control, the utility for Trident Z, Trident Z5, and Ripjaws M5 RGB memory. CyberInsider reports that it checked the page on Dec 4, 2026 and found all four Windows links for that utility (versions 1.00.31, 1.00.35, 1.00.37, and 1.00.38), plus the version 2.01 link for the Ripjaws KM570 RGB keyboard software, pointing at the same domain. BleepingComputer's own analysis covers the lighting installer. The keyboard scope rests on CyberInsider and Cyber Security News, so we treat it as reported, not as BleepingComputer's finding. Treat any other G.SKILL download from the site in the same period with the same caution.
 
-The domain gskill[.]cfd was registered on Dec 1, 2026, so a file that really came from G.SKILL's own server before that date could not have come from it. Whether the links pointed somewhere else earlier has not been reported. No source gives a safe download date.
+The domain gskill[.]cfd was registered on Dec 1, 2026, so a file that really came from G.SKILL's own server before that date could not have come from it. Whether the links pointed somewhere else earlier has not been reported. G.SKILL's Dec 7, 2026 notice now advises users not to run software downloaded from its official site on or after Nov 30, 2026. That is an official advice window, not a confirmed date for when the links were changed.
 
 You are probably not affected if you never downloaded G.SKILL software from the site, or if you use macOS or Linux, since the reported installers are Windows files. No source reports that the memory modules or keyboards themselves are affected. The reported risk is the Windows installer.
 
@@ -62,17 +65,24 @@ BleepingComputer says it independently confirmed that the links had been modifie
 
 BleepingComputer contacted G.SKILL and had not received a response when it published. Neowin says it reached out to G.SKILL, and CyberInsider says it found no public statement. On Dec 5, 2026 we checked G.SKILL's home page and download pages and found no incident notice. The Trident Z Lighting Control page we fetched then listed only a 2019 user guide, with none of the four software versions that other outlets saw on Dec 4. A page change is not a statement. It does not show how the links were changed, when, or whether any other downloads were affected.
 
-How the links were changed, when the change began, how many people ran the installers, and what the attackers did afterward are not public.
+How the links were changed, when the change began, how many people ran the installers, and what the attackers did afterward are not public. That was still true after the company's Dec 7, 2026 notice, which confirms the link changes and the removal of the affected links, but does not answer those questions.
+
+On Dec 7, 2026, G.SKILL published a security notice. It says it identified unauthorized modifications to software download links on its official website, which redirected users to malicious downloads. It says it removed the affected links on Dec 5, 2026 (UTC+8 date). The notice does not give a time of day, so this page does not convert that date to UTC. The company says its IT team is investigating and will provide further updates.
+
+The same notice advises users who downloaded software from the official G.SKILL website on or after Nov 30, 2026, not to run any installers or executable files from that period, and to change passwords for potentially affected accounts using a separate, trusted device while the affected computer is powered off. For users who already downloaded and ran files from that period, the company strongly recommends a clean installation of Windows, "as the full extent of any additional commands executed or malware deployed on affected devices remains unknown." That Nov 30, 2026 start date is the company's advice window. It is not a confirmed date for when the links were changed.
 
 | Time (UTC) | Event | Who says so |
 | --- | --- | --- |
 | Nov 23, 2026 | Time of day not published. An archived page copy shows the files hosted on G.SKILL's own domain. | BleepingComputer (archived copy) |
+| Nov 30, 2026 | Time of day not published. The company later advises not to run official-site downloads from this date onward. | G.SKILL security notice (Dec 7, 2026) |
 | Dec 1, 2026 | Time of day not published. The lookalike domain gskill[.]cfd is registered through NiceNIC. | Reader report via BleepingComputer; Neowin |
 | Dec 4, 2026 | Time of day not published. A reader reports the download links point to gskill[.]cfd. | BleepingComputer |
 | Dec 4, 2026 | Time of day not published. BleepingComputer confirms the modified links and malware at the domain. | BleepingComputer |
 | Dec 4, 2026, 20:07 | A public DNS blocklist request quotes the Reddit report and asks to block gskill[.]cfd. | hagezi/dns-blocklists issue 12738 |
 | Dec 4, 2026 | Time of day not published. CyberInsider reports four Trident Z links and one keyboard link point there. | CyberInsider |
 | Dec 4, 2026 | Time of day not published. G.SKILL had not responded to BleepingComputer at publication. | BleepingComputer |
+| Dec 5, 2026 | Time of day not published. UTC+8 date, not converted. The company says it removed the affected download links. | G.SKILL security notice |
+| Dec 7, 2026 | Time of day not published. G.SKILL publishes a security notice confirming the unauthorized download-link changes. | G.SKILL security notice |
 
 ## Scope and impact
 
@@ -84,9 +94,9 @@ This is a scoped incident, not a confirmed data take. The table separates what i
 | Trident Z Lighting Control, four listed versions | Links pointed at the domain on Dec 4 | CyberInsider; Cyber Security News, citing International Cyber Digest |
 | Ripjaws KM570 RGB keyboard software 2.01 | Link pointed at the domain on Dec 4; sandbox testing also flagged an installer for it | CyberInsider; Cyber Security News |
 | Mouse and headset drivers | Reported by PCMag only, not independently confirmed here | PCMag, via a syndicated excerpt |
-| When the links changed | Unknown | BleepingComputer |
-| How many people ran the installers | Unknown | BleepingComputer |
-| How the site was compromised | Unknown | BleepingComputer; no vendor statement |
+| When the links changed | Unknown. The company gives a removal date of Dec 5, 2026 (UTC+8) and an advice window starting Nov 30, 2026, not a start date for the change. | BleepingComputer; G.SKILL security notice |
+| How many people ran the installers | Unknown. The company's notice does not give a number. | BleepingComputer; G.SKILL security notice |
+| How the site was compromised | Unknown. The Dec 7 G.SKILL notice does not describe how the links were changed. | BleepingComputer; G.SKILL security notice |
 | What else the attackers sent to infected PCs | Unknown | BleepingComputer |
 | Who is behind it | Not attributed | No source attributes it |
 
@@ -154,11 +164,11 @@ sha256  9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281  gui/ma
 
 ### Individuals and families
 
-1. Do not download G.SKILL software from the site until G.SKILL says the links are clean. Check that a download link stays on gskill.com before you click.
-2. If you installed G.SKILL lighting or keyboard software from its site in recent days, search for the `TechMaxliteTechSoft` folder and check your startup apps.
-3. If you find either one, treat the PC as compromised, as BleepingComputer advises. Disconnect it from the network. From a different, clean device, change your passwords, starting with email, banking, and anything that holds money, and revoke unfamiliar sessions.
-4. Plan a clean Windows install. BleepingComputer says that is the ideal fix, because it is unknown what commands or malware the attackers ran.
-5. If you have not found anything, run a full security scan anyway. A clean scan does not clear a PC that ran the installer.
+1. If you downloaded software from the official G.SKILL website on or after Nov 30, 2026, do not run any installer or executable from that period. The company says it removed the affected links on Dec 5, 2026 (UTC+8 date). It has not said the site is fully clear, and its IT team is still investigating, so check that a download link stays on gskill.com before you click.
+2. If you already ran a download from that period, or if you installed G.SKILL lighting or keyboard software from its site in that window, search for the `TechMaxliteTechSoft` folder and check your startup apps.
+3. If you find the folder or a suspicious startup entry, or if you already ran a file from that period, treat the PC as compromised. Disconnect it from the network. Change passwords for potentially affected accounts using a separate, trusted device while the affected computer is powered off, starting with email, banking, and anything that holds money, and revoke unfamiliar sessions.
+4. If you downloaded and ran files from that period, G.SKILL strongly recommends a clean Windows install, because the full extent of what ran is unknown. BleepingComputer had already called a clean install the ideal fix for a compromised PC.
+5. If you have not found anything, run a full security scan anyway. A clean scan does not clear a PC that ran an installer from that period.
 
 ### Small business
 
@@ -176,7 +186,7 @@ sha256  9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281  gui/ma
 
 ### What not to panic about
 
-- If you never ran a G.SKILL installer from the site, this incident does not touch you.
+- If you never downloaded G.SKILL software from the official site on or after Nov 30, 2026, this incident does not touch you.
 - No source reports that G.SKILL memory or keyboards are infected. The reported risk is the Windows installer.
 - Twake Desktop is a real app. This incident reuses its signed executable. It does not show that Twake itself is unsafe. If you use Twake on purpose, the reported malicious copy lives in a folder named `TechMaxliteTechSoft`.
 - The ZIP alone is not the infection. Delete a downloaded archive you have not run, and do not open it.
@@ -190,6 +200,8 @@ The signed-executable detail is the lesson for defenders. A valid signature tell
 Three habits catch this kind of link swap. Read the domain in the download address. Compare the file size with what the page lists. Treat an installer that is far larger than expected as a reason to stop. A reader caught this one only because a browser extension blocked the domain.
 
 Cyber Security News notes a separate case in which Q-Dir and DesktopOK installers reached users through official download channels. We have not verified that report, and we do not tie it to this incident.
+
+This page now includes a Dec 7, 2026 addendum on G.SKILL's official security notice. We will add another update if the company gives a victim count, says how the links were changed, or names an attacker.
 
 ## Free tools, trainings, and runbooks
 
@@ -210,6 +222,7 @@ Cyber Security News notes a separate case in which Q-Dir and DesktopOK installer
 5. [G.SKILL, Trident Z / Trident Z5 / Ripjaws M5 RGB Family lighting control download page](https://www.gskill.com/download/1502180912/1551690847/Trident-Z--Trident-Z5--Ripjaws-M5-RGB-Family). Used for: the vendor page's own state when we fetched it on Dec 5, 2026, and the absence of an incident notice on G.SKILL's pages.
 6. [Reddit, r/pcmasterrace, "Heads up: Downloads from GSkill.com appear to be compromised" (Dec 4, 2026)](https://www.reddit.com/r/pcmasterrace/comments/1ycxe6x/heads_up_downloads_from_gskillcom_appear_to_be/). Used for: the original user report, the Dec 1 registration and same-day certificate, the Hungary hosting, and the uBlock Origin detail.
 7. [hagezi/dns-blocklists, issue 12738, "gskill.cfd"](https://github.com/hagezi/dns-blocklists/issues/12738). Used for: a public record, with a UTC timestamp of Dec 4, 2026, 20:07, that the report was circulating, and the quoted Reddit text.
+8. [G.SKILL, "G.SKILL Issues Security Notice Regarding Website Software Downloads" (Dec 7, 2026)](https://www.gskill.com/community/1502239313/1796637082/G.SKILL-Issues-Security-Notice-Regarding-Website-Software-Downloads). Used for: the company's confirmation of unauthorized modifications to software download links on its official website, which redirected users to malicious downloads; the statement that it removed the affected links on Dec 5, 2026 (UTC+8 date); that its IT team is investigating; the advice that users who downloaded software from the official site on or after Nov 30, 2026, should not run installers or executables from that period; that passwords for potentially affected accounts should be changed from a separate, trusted device while the affected computer is powered off; and the strong recommendation of a clean Windows install if those files were already run, because the full extent of what ran is unknown. The notice does not state how many users were affected.
 
 ### Research and inspiration
 
@@ -231,9 +244,10 @@ Cyber Security News notes a separate case in which Q-Dir and DesktopOK installer
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 5, 2026 | Page created as a draft for breaking Short episode IA-015. The YouTube link is empty. | Initial draft, awaiting script approval and a video URL |
+| Dec 7, 2026 | Added an addendum on G.SKILL's Dec 7, 2026 security notice, which confirms unauthorized modifications to software download links, says the affected links were removed on Dec 5, 2026 (UTC+8 date), and advises users who downloaded from the official site on or after Nov 30, 2026, not to run those files and to do a clean Windows install if they already did. Updated the Status line, the timeline, the checklist, and the sources. The earlier wording that G.SKILL had not published a statement was true when this page was first published and is left as the Dec 5 record. | Official G.SKILL security notice, verified Dec 7, 2026 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-015. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Last updated Dec 7, 2026, to record G.SKILL's official security notice, including the Dec 5, 2026 (UTC+8 date) link removal and the Nov 30, 2026 advice window. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

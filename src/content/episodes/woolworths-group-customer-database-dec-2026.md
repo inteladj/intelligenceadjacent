@@ -2,7 +2,7 @@
 title: "Woolworths Group customer database accessed: about 14 million records in the system"
 date: 2026-12-04
 slug: woolworths-group-customer-database-dec-2026
-summary: "Woolworths Group says cybercriminals accessed a customer database of about 14 million Australian records. The company is still assessing how many people were affected. Watch for scam texts, emails, and calls. Payment cards, bank details, passwords, and ID documents were not in that database."
+summary: "Woolworths Group says cybercriminals accessed a customer database of about 14 million Australian records. The company is still assessing how many people were affected. On Dec 7, 2026, the company said a sample of data claimed to relate to its customers has been published online and has not been verified, and that the breach is under investigation with New South Wales Police. A dark-web seller's 10.3 million-record claim is unverified. Watch for scam texts, emails, and calls. Payment cards, bank details, passwords, and ID documents were not in that database."
 youtube: "https://youtu.be/9HDHOFKsFrA"
 tags:
   - woolworths-group
@@ -15,7 +15,7 @@ severity: High
 status: investigating
 episode: "IA-014"
 pillar: Breaches and incidents
-updated: 2026-12-04
+updated: 2026-12-07
 draft: false
 corrections:
   - date: 2026-12-04
@@ -24,16 +24,19 @@ corrections:
   - date: 2026-12-04
     change: Added the public YouTube URL and set draft to false.
     reason: Breaking Short published
+  - date: 2026-12-07
+    change: Added a Dec 7, 2026 addendum on the company's statement that a sample of data claimed to relate to its customers has been published online and has not been verified, and that the breach is under active criminal investigation with the New South Wales Police Force-Cybercrime Squad. Recorded an unverified dark-web seller's claim of 10.3 million records, a 93 GB file, and a price of US$100,000 to US$200,000. Updated the Status line, the timeline, and the sources. The Dec 7 wording is now also on the company's newsroom page, which we had not found when the first reports appeared.
+    reason: New company statement and reporting, verified Dec 7, 2026
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against primary records. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
 
 ## TL;DR
 
-- **What:** Woolworths Group says cybercriminals gained unauthorized access to the company's customer database. That database holds approximately 14 million Australian member and customer records. The data accessed included first name and surname, date of birth, address, email, phone number, and Everyday Rewards card number.
-- **Status:** The company is still assessing how many people were actually affected. It has contained the database and taken it offline, restricted access to the Everyday Rewards app and website, and notified the Australian Cyber Security Centre and the Office of the Australian Information Commissioner. As of the Dec 4, 2026 press conference, no ransom demand had been received, and the company said it will not pay ransoms.
-- **Do this now:** Treat unexpected texts, emails, or calls that claim to be from Woolworths Group or Everyday Rewards as hostile. Do not click links, scan unexpected QR codes, or share a password, a one-time code, or banking details. You can still shop in stores and online, and you can still scan your card and earn points. Wait for official updates from the company, not from a message that arrives first.
-- **The contrast:** the headline number is not a confirmed victim count, and payment cards were not in this database. Approximately 14 million is the size of the system. The company has not yet said how many of those records were accessed. The near-term risk for customers is targeted phishing, not a dumped credit-card file.
+- **What:** Woolworths Group says cybercriminals gained unauthorized access to the company's customer database. That database holds approximately 14 million Australian member and customer records. The data accessed included first name and surname, date of birth, address, email, phone number, and Everyday Rewards card number. On Dec 7, 2026, the company said a sample of data claimed to relate to its customers has been published online, and that the data has not been verified.
+- **Status:** The company is still assessing how many people were actually affected. It has contained the database and taken it offline, restricted access to the Everyday Rewards app and website, and notified the Australian Cyber Security Centre and the Office of the Australian Information Commissioner. As of the Dec 4, 2026 press conference, no ransom demand had been received, and the company said it will not pay ransoms. On Dec 7, 2026, the company's newsroom page, the Sydney Morning Herald, and AAP quoted this statement: "We have now identified that a sample of data claimed to relate to our customers has been published online. The data has not been verified." The company also says the breach is under "active criminal investigation with the New South Wales Police Force-Cybercrime Squad," and that it is working closely with the Australian Cyber Security Centre. A dark-web seller's claim of 10.3 million records, a 93 GB compressed file, and a price of US$100,000 to US$200,000 is unverified.
+- **Do this now:** Treat unexpected texts, emails, or calls that claim to be from Woolworths Group or Everyday Rewards as hostile. Expect more targeted scams. Do not click links, scan unexpected QR codes, or share a password, a one-time code, or banking details. Contact the company only through its own website or a number you already have, not through an unexpected message. You can still shop in stores and online, and you can still scan your card and earn points. Wait for official updates from the company, not from a message that arrives first.
+- **The contrast:** the headline number is not a confirmed victim count, and payment cards were not in this database. Approximately 14 million is the size of the system. The company has not yet said how many of those records were accessed. A published sample, and a dark-web listing, are not the same as a verified leak of 10.3 million records. The company has not verified the published data, and the seller's 10.3 million-record, 93 GB, and US$100,000 to US$200,000 figures remain a claim. The near-term risk for customers is targeted phishing, not a dumped credit-card file.
 
 | ~14 million | Being assessed | Not included |
 | --- | --- | --- |
@@ -46,7 +49,7 @@ You may be in scope if all of these are true:
 - You are an Australian member or customer whose record sat in Woolworths Group's customer database, including Everyday Rewards members and, according to AAP, online shoppers.
 - Your record is one of those the company later confirms was accessed. That assessment is still under way.
 
-Woolworths Group says New Zealand customers are not affected. AAP also reports that business customers were unaffected. That business-customer detail is not in the company's written statement, so treat it as AAP's reporting until the company says it in writing.
+Woolworths Group says New Zealand customers are not affected. The company's Dec 7, 2026 newsroom update also says business customers are not affected. That business-customer detail was previously reported by AAP and was not in the Dec 4 written statement; it is now in the company's own update. A published sample, which the company has not verified, does not by itself confirm that your record was in that sample.
 
 The company says it is notifying all customers of the incident, and that it will give further updates directly to impacted customers as the investigation continues. Until that follow-up arrives, Australian Everyday Rewards members and other Australian customers should assume they might be in the database and watch for impersonation.
 
@@ -64,12 +67,20 @@ The written statement says the database has been contained and will remain offli
 
 How the attackers got in, how long they had access, who they were, and how many of the 14 million records were actually taken or copied are not yet public.
 
+On Dec 7, 2026, the Sydney Morning Herald reported, in a story published at 01:56 UTC, a Monday statement from the company. AAP, also dated Dec 7, reports the same statement. The company's newsroom page, updated Dec 7, 2026, now carries that wording as well. The company said: "We have now identified that a sample of data claimed to relate to our customers has been published online. The data has not been verified." It also said the breach is under "active criminal investigation with the New South Wales Police Force-Cybercrime Squad," and that it is working closely with the Australian Cyber Security Centre, relevant government authorities, and external cybersecurity experts. The Dec 7 newsroom update also says the company began emailing customers on the evening of Dec 4, 2026, that Bank for Christmas dollars have been unlocked for redemption, and that New Zealand and business customers are not affected.
+
+The same Sydney Morning Herald report describes a post on a dark-web forum from a user claiming to have customer data from the breach. That user claims the records contain email addresses and phone numbers for 10.3 million users, that the original file contained 93 gigabytes of data in a compressed zip format, and that they are seeking US$100,000 to US$200,000. Those figures are an unverified seller's claim. They are not a company confirmation, and this page does not treat them as fact.
+
 | Time (UTC) | Event | Who says so |
 | --- | --- | --- |
 | Dec 3, 2026 | Time of day not published. Woolworths Group technology teams identified unusual activity. | Company chief executive, via ABC News |
 | Dec 4, 2026 | Time of day not published. The company confirmed unauthorized access to the customer database. | Company chief executive, via ABC News |
 | Dec 4, 2026, 03:06 | Woolworths Group discloses the incident to the Australian Securities Exchange. | ASX filing; time via Bold Investors and The Market Floor |
 | Dec 4, 2026 | Time of day not published. The chief executive says no ransom demand has been received. | Company chief executive, via ABC News |
+| Dec 4, 2026 | Time of day not published. The company says it began emailing customers on Friday evening, Australia time. | Woolworths Group newsroom, Dec 7 update |
+| Dec 7, 2026, 01:56 | The Sydney Morning Herald reports the Monday statement: a claimed sample was published, unverified. | Sydney Morning Herald, quoting the company |
+| Dec 7, 2026 | Time of day not published. The company posts a Dec 7 update with the sample wording and the police investigation. | Woolworths Group newsroom |
+| Dec 7, 2026 | Time of day not published. AAP reports the same Monday company statement. | AAP, quoting the company |
 
 ## What was taken, and what it means
 
@@ -89,11 +100,13 @@ Woolworths Group lists the fields that were accessed, and the categories it says
 | Government-issued identity documents (driver's licenses, passports) | Not affected, per the company FAQ | Not a dumped ID-document file |
 | Transaction histories | Not in the database, per the chief executive as quoted by ABC News, the Guardian, and AAP | Purchase history is not part of this take |
 | New Zealand customer records | Not affected, per the company | Out of scope |
-| Business customer records | Unaffected, per AAP only | Not confirmed in the written statement |
+| Business customer records | Unaffected, per the company's Dec 7 newsroom update (earlier, AAP only) | Now confirmed in the company's own Dec 7 update |
 
 The written statement uses "accessed." In the press conference, the chief executive also spoke of "what was stolen," and the Sydney Morning Herald quoted a warning that addresses and phone numbers were stolen. This page inventories what the company has listed. It does not treat those spoken remarks as a separate, quantified exfiltration report.
 
 The combination is a phishing kit: a real name, a real date of birth, a real address, and a working email or phone number, plus a loyalty card number. That is enough to write a message that looks as if Everyday Rewards already knows you. It is not enough, on its own, to charge a payment card taken from this incident, because the company says those details were not in the database.
+
+On Dec 7, 2026, the company said a sample of data claimed to relate to its customers has been published online, and that the data has not been verified. A dark-web seller separately claims email addresses and phone numbers for 10.3 million users, a 93 GB compressed file, and a price of US$100,000 to US$200,000. That listing is unverified. This page does not add those figures to the inventory above.
 
 Under Australia's Notifiable Data Breaches scheme, an organisation that has suffered an eligible breach must notify people at risk of serious harm, and the Office of the Australian Information Commissioner, as soon as practicable. The company says it has already notified that office and the Australian Cyber Security Centre, and that customer notices are coming. What those individual notices will say, and who will receive them, is not yet published.
 
@@ -106,7 +119,7 @@ What can be said from the public record is narrower:
 - The affected system is described as Woolworths Group's customer database, not as the point-of-sale network or the online store itself. Shopping, in stores and online, is still operating.
 - The company treated rewards points balances as something to protect. That is why the Everyday Rewards app and website were restricted, and why the database was taken offline. That precaution does not, by itself, prove that points were stolen.
 - Passwords were not in the database, so a direct login with a stolen Woolworths password from this incident is not the story the company is telling. The follow-on risk is social engineering: a password reset, a one-time code, or a banking detail obtained later from the customer.
-- No attacker has been named. No ransom demand had been received as of the Dec 4, 2026 press conference.
+- No attacker has been named. No ransom demand had been received as of the Dec 4, 2026 press conference. On Dec 7, the company confirmed that a claimed sample has been published and is unverified. The dark-web seller described in the Sydney Morning Herald report has not been identified in those reports as the original intruder.
 
 We are not publishing exploit details, and none have been published that we would need to withhold.
 
@@ -160,6 +173,8 @@ Two other points are easy to over-read and should not be. First, BleepingCompute
 
 The useful lesson for operators is older than this incident: data you keep "just in case" for a loyalty program (a date of birth, a full address, a mobile number) is exactly the data that makes a later lure land. The useful lesson for customers is narrower and immediate: the official app may be down, and the unofficial text that offers to fix it is the attack.
 
+This page now includes a Dec 7, 2026 addendum on the company's statement that a sample of data claimed to relate to customers has been published online and has not been verified, and that New South Wales Police are investigating. A dark-web seller's 10.3 million-record claim remains unverified. We will add another update if the company verifies the published data, confirms a victim count, or names an attacker.
+
 ## Free tools, trainings, and runbooks
 
 - [Woolworths Group incident statement](https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html). The company's own wording on what was accessed, what was not, and what customers should do. Use this, not a forwarded text, as the official description until a later notice replaces it.
@@ -180,6 +195,9 @@ The useful lesson for operators is older than this incident: data you keep "just
 6. [The Sydney Morning Herald, "Woolworths customers' data seized in cyber hack" (Dec 4, 2026)](https://www.smh.com.au/business/companies/woolworths-customers-data-seized-in-cyber-hack-20261204-p61jy2.html). Used for: the company assessing how many records were accessed; government-issued documents not accessed; the overnight unusual-activity account; no ransom demand; and the warning that Woolworths will never send a message asking for a password or banking details.
 7. [iTnews, "Woolworths' group customer database breached" (Dec 4, 2026)](https://www.itnews.com.au/news/woolworths-group-customer-database-breached-630876). Used for: independent confirmation of the written statement, including that the impacted count is still being assessed.
 8. [The Guardian (Dec 4, 2026)](https://www.theguardian.com/business/2026/dec/04/personal-details-of-up-to-14m-australians-compromised-in-cyber-criminal-hack-on-woolworths). Used for: the "up to 14 million" upper-bound wording, transaction histories and identity documents not in the database, the no-ransom statement, and advice to watch for scam emails, texts, or calls. Not used to connect this incident to other organisations named in the same article.
+9. [Woolworths Group newsroom, updated Dec 7, 2026](https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html). Same URL as source 1, with a Dec 7 update. Used for: the company's own wording that a sample of data claimed to relate to its customers has been published online and has not been verified; that the breach is under active criminal investigation with the New South Wales Police Force-Cybercrime Squad; that the company is working closely with the Australian Cyber Security Centre, relevant government authorities, and external cybersecurity experts; that it began emailing customers on the evening of Dec 4; that Bank for Christmas dollars have been unlocked for redemption; and that New Zealand and business customers are not affected.
+10. [The Sydney Morning Herald, "Woolworths customer data appears on the dark web after hack" (Dec 7, 2026, 01:56 UTC)](https://www.smh.com.au/business/companies/woolworths-customer-data-allegedly-published-in-dark-web-ad-after-hack-20261207-p61kek.html). Used for: the 01:56 UTC report; independent quotation of the Monday company statement, including the published-sample wording, that the data has not been verified, the New South Wales Police Force-Cybercrime Squad investigation, and work with the Australian Cyber Security Centre; and the description of an unverified dark-web seller's claim of email addresses and phone numbers for 10.3 million users, a 93 GB compressed file, and a price of US$100,000 to US$200,000.
+11. [AAP, "Woolworths warns customer details could be on dark web" (Dec 7, 2026)](https://aapnews.aap.com.au/news/woolworths-warns-customer-details-could-be-on-dark-web). Used for: independent quotation of the same Monday company statement, including that a sample of data claimed to relate to customers has been published online and that the data has not been verified.
 
 ### Research and inspiration
 
@@ -201,9 +219,10 @@ The useful lesson for operators is older than this incident: data you keep "just
 | --- | --- | --- |
 | Dec 4, 2026 | Page created as a draft for breaking Short episode IA-014. The YouTube link is empty. | Initial draft, awaiting script approval and a video URL |
 | Dec 4, 2026 | Added the public YouTube URL and set draft to false. | Breaking Short published |
+| Dec 7, 2026 | Added an addendum on the company's statement that a sample of data claimed to relate to its customers has been published online and has not been verified, and that the breach is under investigation with the New South Wales Police Force-Cybercrime Squad. Recorded an unverified dark-web seller's claim of 10.3 million records, a 93 GB file, and a price of US$100,000 to US$200,000. Updated the Status line, the timeline, and the sources. The Dec 7 wording is now also on the company's newsroom page. | New company statement and reporting, verified Dec 7, 2026 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-014. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Last updated Dec 7, 2026, to record the company's statement that a sample of data claimed to relate to customers has been published online and has not been verified, and that New South Wales Police are investigating. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

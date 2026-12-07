@@ -100,9 +100,9 @@ On the same weekend, a different company with the NHN name posted a notice about
 | Some customer monitoring and communication services stopped | Confirmed by the company | NHN Techorus notice |
 | Entry route identified and blocked | Company says done | NHN Techorus notice |
 | Cygames put several games into emergency maintenance, from about 04:20 UTC on Dec 7, 2026 | Cygames says it is checking impact | Game*Spark |
-| Any link to NHN Cloud's Gwangju breach | Not established | None |
+| Any link to NHN Cloud's Gwangju breach, in either Techorus notice | Not established | None |
 
-We keep this out of the video so the two stories do not blur. If a source ties them together, we will add an update here.
+Later, NHN Techorus posted a second notice. It says it found traces of unauthorized access on a server it uses for operations management, and that it is temporarily stopping all services of its MMDS mail delivery service, starting from 22:00 on Dec 7, 2026 (the notice gives no time zone), with restart timing undecided. The notice does not say whether this is the same access as its first notice, and it does not mention NHN Cloud or the Gwangju region. We keep this out of the video so the two stories do not blur. If a source ties them together, we will add an update here.
 
 ## Technical breakdown
 
@@ -216,6 +216,7 @@ The company stated plainly what it knows, listed two indicators, and asked custo
 7. [News1 via Financial News, "Gwangju National AI Data Center hacking attempt... city says no damage to public services" (Dec 7, 2026, 18:51 local, 09:51 UTC; Korean)](https://www.fnnews.com/news/202612071851179435). Used for: the city government's statement that the public service zone is separated and not hit, that the container was in the private service area, and that the company recognized the breach on Dec 6.
 8. [Newsis, "Science ministry investigates LG Energy Solution, LG CNS, NHN Cloud breaches" (Dec 7, 2026, 17:25 local, 08:25 UTC; Korean)](https://www.newsis.com/view/NISX20261207_0003899180). Used for: the science ministry receiving NHN Cloud's report, looking into the cause and facts, and possibly forming a joint investigation team.
 9. [NHN Techorus, "Notice on unauthorized access to our servers" (Dec 7, 2026; Japanese)](https://nhn-techorus.com/support/detail/QsLiJWT9). Used for: the separate Japan incident: time of occurrence, response start, management server, stopped services and blocked entry route.
+    - [NHN Techorus support page, "Notice on unauthorized access to our operations management server" (Japanese)](https://nhn-techorus-support.zendesk.com/hc/ja/articles/65139309710105-%E5%BC%8A%E7%A4%BE%E9%81%8B%E7%94%A8%E7%AE%A1%E7%90%86%E7%94%A8%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%B8%E3%81%AE%E4%B8%8D%E6%AD%A3%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B). Used for: the later MMDS service stop in the separate Japan incident, starting 22:00 on Dec 7, 2026 (time zone not stated).
 10. [Game*Spark, "Cygames titles in emergency maintenance after unauthorized access at the server operator" (Dec 7, 2026; Japanese)](https://www.gamespark.jp/article/2026/12/07/175775.html). Used for: the Cygames maintenance start time, its impact investigation, and that no information-leak status is published.
 11. [NVIDIA, "Security Bulletin: NVIDIA GPU Display Drivers - May 2026" (updated Nov 25, 2026)](https://nvidia.custhelp.com/app/answers/detail/a_id/5821/~/security-bulletin%3A-nvidia-gpu-display-drivers---may-2026). Used for: what NVIDIA's driver bulletin lists, as a patch-check pointer. No source ties any listed CVE to this incident.
 12. [NVIDIA, "Security Bulletin: NVIDIA Container Toolkit - June 2026"](https://nvidia.custhelp.com/app/answers/detail/a_id/5850/~/security-bulletin%3A-nvidia-container-toolkit---june-2026). Used for: the container-to-host bulletin, as a patch-check pointer only. No source ties it to this incident.

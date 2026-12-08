@@ -1,0 +1,241 @@
+---
+title: "HashiCorp confirms a CI incident; whether its signing keys leaked is still open"
+date: 2026-12-08
+slug: hashicorp-signing-keys-dec-2026
+summary: "HashiCorp confirmed potentially malicious activity in its CI systems on Dec 5, 2026, and is rotating credentials and restricting new releases. Researchers say release-signing credentials were exposed; whether anyone obtained them is not shown publicly. Pin versions and pause automatic upgrades."
+youtube: "https://youtu.be/E-p-igOnsV4"
+tags:
+  - hashicorp
+  - terraform
+  - vault
+  - software-supply-chain
+  - github-actions
+  - signing-keys
+  - vendor-investigating
+cve: []
+severity: High
+status: vendor investigating
+episode: "IA-023"
+pillar: Breaches and incidents
+updated: 2026-12-08
+draft: false
+corrections:
+  - date: 2026-12-08
+    change: Page created for long-form episode IA-023.
+    reason: Initial publication
+---
+
+> **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against HashiCorp's security bulletin, the researchers' own write-ups, and the outlets that reported it. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
+
+## TL;DR
+
+- **What:** HashiCorp says that on Dec 5, 2026, it identified potentially malicious activity involving its continuous integration (CI) systems (HCSEC-2026-64). Researchers at Aikido Security say two HashiCorp bot accounts pushed secret-stealing GitHub Actions workflows and Go tests to 12 HashiCorp repositories that day, and that the exposed credentials appear to include release-signing keys and publishing tokens.
+- **Status:** HashiCorp is investigating, identifying and rotating affected credentials, and restricting new software releases. It says it has not identified evidence that published community or enterprise releases were compromised. It has not said which credentials were taken, whether the signing keys left, or that rotation is complete. A second firm, SafeDep, says the signing keys were written into one-day files that have since expired, and GitHub does not show who downloaded them.
+- **Do this now:** If you run Terraform, Vault, Consul, or Packer, pin exact versions, keep your Terraform lock file committed, and pause automatic upgrades until HashiCorp says the credentials are rotated.
+- **The contrast:** a signed release usually means a safe release. If the signing keys are in the wrong hands, a valid signature on a new release proves less than it normally does. Versions you already installed and locked are not the worry. The next release is.
+
+| 12 | 4 | 0 |
+| --- | --- | --- |
+| HashiCorp repositories that got rogue workflows, per Aikido and SafeDep | Repositories where SafeDep says run logs show secrets reaching attacker servers | Tampered releases found so far, per HashiCorp, Aikido, and StepSecurity |
+
+## Am I affected?
+
+You may be affected if any of these are true:
+
+- You install or upgrade Vault, Consul, Packer, or the AWS, Google, Azure, or HCP Terraform providers, especially with automatic upgrades (Dependabot, Renovate, `terraform init -upgrade`, or `latest` image tags).
+- You copy install commands or download links from developer.hashicorp.com into scripts or build pipelines. Aikido says a token for that site, which could be used to change download links and install instructions, was among the exposed secrets.
+- You use HashiCorp's GitHub Actions (such as `setup-terraform` or `vault-action`) by tag rather than by commit.
+
+You are probably not at risk today if you run versions published before Dec 5, 2026, and you install them through a lock file or pinned checksums. HashiCorp says it is restricting new releases, and StepSecurity says no affected project had published a release since the incident as of 16:23 UTC on Dec 7.
+
+This is not a breach of customer data that anyone has reported. The concern is the software supply chain: what could be shipped to you next.
+
+## What happened
+
+HashiCorp's bulletin HCSEC-2026-64, posted at 18:51 UTC on Dec 7, 2026, says it identified potentially malicious activity involving its CI systems on Dec 5, took steps to contain it, and is assessing potential unauthorized access to credentials used in its software build, signing, and distribution processes. It says it is rotating affected credentials, has not identified evidence that published releases were compromised, and is restricting new releases as a precaution. It published five network indicators (below).
+
+Aikido's write-up, published earlier on Dec 7, says two HashiCorp automation accounts, `hc-github-team-secure-vault-core` and `hashibot-web`, pushed branches to 12 `hashicorp` repositories. The branches carried workflows with routine-sounding names such as `docs-check` and `docs-link-check`, plus Go test files, that collected the job's secrets and cloud identity tokens. Most branches were deleted within minutes. In one repository a pull request was opened so the project's own test jobs ran the payload, then closed about 13 minutes later (StepSecurity).
+
+Aikido says it found no malicious code on a default branch, a release branch, a release, or the production developer site. It says some steps failed: HashiCorp's internal CI Vault refused connections from GitHub-hosted runners, AWS rejected some role requests, and GitHub held some runs. StepSecurity adds that the Vault bot could already push to Vault's default and release branches, yet every malicious commit went to a new branch. Nobody has said how the bot accounts were taken over.
+
+SafeDep, which read the same public run logs, confirms delivery to attacker servers from four repositories (`vault`, `terraform-provider-azurerm`, `go-discover`, and `enos`). For the signing keys, its reading is narrower. In `terraform-provider-google`, it says, the release keys, the Signore signing-service credentials, and the Terraform Registry sync token were packed into one-day workflow artifacts. Those artifacts have expired, and GitHub does not show who downloaded them.
+
+| Time (UTC) | Event | Who says so |
+| --- | --- | --- |
+| Dec 5, 2026, 13:59 | A bot account pushes the first secret-stealing workflow, named "docs-check", to the Vault repository. | Aikido; SafeDep |
+| Dec 5, 2026, 14:21 | A second bot account, hashibot-web, starts creating matching branches in Vault and Consul. | Aikido; StepSecurity |
+| Dec 5, 2026, 15:15 | Payloads switch to packing named secrets into one-day workflow artifacts. | SafeDep |
+| Dec 5, 2026, 19:09 | hashibot-web pushes a payload into the developer site's build config, run in a preview build. | SafeDep |
+| Dec 5, 2026, 19:54 | A Packer workflow prints encoded test AWS keys into a public job log. Last activity listed. | SafeDep |
+| Dec 5, 2026 | Time of day not published. HashiCorp identifies potentially malicious activity in its CI systems. | HashiCorp |
+| Dec 7, 2026, 05:34 | Aikido discloses the incident to HashiCorp. | The Stack (Aikido spokesperson) |
+| Dec 7, 2026, 09:28 | Aikido's public write-up carries this last-modified time. | Aikido |
+| Dec 7, 2026, 16:23 | No affected project has released since Dec 5, per StepSecurity's check. | StepSecurity |
+| Dec 7, 2026, 18:51 | HashiCorp posts HCSEC-2026-64: investigating, rotating credentials, restricting new releases. | HashiCorp |
+| Dec 8, 2026, 14:59 | Our check: no update to the bulletin, no rotation-complete notice, no new release. | Our check |
+
+## Scope and impact
+
+The table keeps what HashiCorp has confirmed apart from what researchers report.
+
+| Item | State | Who says so |
+| --- | --- | --- |
+| Potentially malicious activity in HashiCorp's CI systems | Confirmed by HashiCorp | HashiCorp |
+| Two HashiCorp bot accounts pushed rogue workflows to 12 repos | Reported, with public commit and run evidence | Aikido; SafeDep; StepSecurity |
+| Secrets delivered to attacker servers | Shown in run logs for vault, azurerm, go-discover, enos | SafeDep |
+| Release keys and Signore signing credentials exposed | Written to artifacts; possession not shown publicly | Aikido; SafeDep |
+| Terraform Registry sync token, Artifactory, GitHub tokens | Reported as exposed | Aikido; SafeDep |
+| Vercel token for developer.hashicorp.com | Reported as taken | Aikido |
+| Tampered release or developer-site change | None found | HashiCorp; Aikido; StepSecurity |
+| Credentials rotated | In progress; which ones not stated | HashiCorp |
+| New releases | Restricted as a precaution | HashiCorp |
+| How the bot accounts were compromised | Not known | HashiCorp; Aikido; StepSecurity |
+| Who did it | Not known; we do not guess | No source |
+
+What this means for a user: the danger is a future release, not the version you run today. Until HashiCorp says the keys and tokens are rotated, a new release that verifies correctly is not, on its own, proof that HashiCorp built it.
+
+## Technical breakdown
+
+The pattern the researchers describe has three parts.
+
+1. **Trusted identity.** The pushes came from real HashiCorp bot accounts with write access. Pushing a new branch was enough to run a workflow with the repository's secrets, without changing the default branch or merging anything (SafeDep).
+2. **Disguised jobs.** The workflows and test files used names like `docs-check`, `docs-link-check`, and `zz_probe_*_test.go`. A pull request was opened so a repository's own test jobs ran the payload, then closed.
+3. **Several ways out.** Results left by HTTP POST to an IP address, tunnels, webhook.site, one-day workflow artifacts, and encoded values in public job logs. GitHub's own guidance warns that "automatic redaction is not guaranteed" when a secret value is transformed, and SafeDep says base64 or hex output printed in clear.
+
+| Secret type (names as reported) | Why it matters | Who says so |
+| --- | --- | --- |
+| `HC_RELEASES_KEY_PROD`, `HC_RELEASES_KEY_STAGING` | Used for HashiCorp releases | Aikido; SafeDep |
+| Signore client ID and secret | HashiCorp's signing service | Aikido; SafeDep |
+| Terraform Registry sync token | Feeds provider releases to the Registry | Aikido; SafeDep |
+| Artifactory credentials | Can publish build artifacts | Aikido |
+| `ELEVATED_GITHUB_TOKEN` and other GitHub tokens | Can likely push to other repositories | Aikido |
+| Vercel API token | Could be used to change download links and install instructions on the developer site | Aikido |
+
+We do not reproduce the payloads here. The researchers' pages have the published code for defenders who need it.
+
+## Detection and indicators
+
+HashiCorp published five network indicators in HCSEC-2026-64 and recommends reviewing activity logs for them. The researchers published more, mainly useful to people who run CI or audit HashiCorp-sourced artifacts.
+
+**What to check** (defensive steps):
+
+- Whether any HashiCorp provider, Vault, Consul, or Packer version newer than your last known-good one has reached your systems since Dec 5, 2026, and how it got there.
+- Whether your lock files or checksums changed for HashiCorp providers in that window.
+- Whether any build or install script pulls a command or link from developer.hashicorp.com without a pinned checksum.
+- Whether you reference HashiCorp GitHub Actions by tag. StepSecurity says tags were unchanged as of Dec 7, so pinning to the current commit SHA locks in a known state.
+
+Published indicators (defanged, as reported by HashiCorp and the researchers):
+
+| Type | Indicator |
+| --- | --- |
+| Accounts | `hc-github-team-secure-vault-core`, `hashibot-web` |
+| Branch patterns | `probe-[0-9]{4}-*`, `ci/envprobe-*`, `ci/preview-env-*`, `ci/awsex-*` |
+| Workflow names | `docs-check`, `docs-link-check`, `probe6404`, `p7128`, `ci-exfil-17396` |
+| Network | `32.197.127[.]15`, `82.47.0[.]124`, `7feffc3d6d4b50.app.lhr[.]life`, `196135808be492.app.lhr[.]life` |
+| Network (HashiCorp, HCSEC-2026-64) | `154.192.25[.]245`, `32.197.127[.]15`, `84.75.40[.]249`, `euploading[.]com`, `app.lhr[.]life` |
+
+To see whether your Terraform providers changed recently, a plain diff of the lock file history is enough:
+
+```bash
+git log --since=2026-12-05 -p -- .terraform.lock.hcl
+```
+
+> **Official path.** Take HashiCorp releases only from its normal channels, and adopt a new one only when it has a matching tag, changelog, and announcement. Watch HCSEC-2026-64 on HashiCorp Discuss for updates, including when releases resume and which credentials were rotated. Do not trust an install command from a page or message without checking it against a second source.
+
+## Protect yourself roadmap
+
+### Individuals and families
+
+1. If you only use apps that happen to run on HashiCorp tools behind the scenes, there is nothing for you to do. This matters to people who install HashiCorp software themselves.
+2. If you run Terraform or Vault on a personal project, stay on the version you have and turn off automatic upgrades for now.
+3. Do not paste an install command from a web page or a chat message without checking it against HashiCorp's release page or GitHub tags.
+
+### Small business
+
+1. Pin exact versions of Terraform providers, Vault, Consul, and Packer, and commit `.terraform.lock.hcl`, as HashiCorp's bulletin recommends.
+2. Pause Dependabot or Renovate updates for those projects until HashiCorp confirms rotation.
+3. Ask your managed service provider in writing whether it has done the same, and keep the answer.
+
+### Enterprise
+
+1. Freeze upgrades of the affected HashiCorp projects in CI and image builds; use only artifacts published before Dec 5, 2026, verified by checksum.
+2. Pin HashiCorp GitHub Actions to commit SHAs, not tags.
+3. Before adopting any new HashiCorp release, check that it appears in the normal channels with a matching tag, changelog, and announcement. Treat a release at an odd time, from an odd account, or without a changelog as suspect.
+4. Review your own GitHub organization: which bot or automation accounts can push branches that run workflows with secrets, and whether an unusual commit identity would alert anyone.
+5. Track HashiCorp's response and resume upgrades only after it states the credentials are rotated.
+
+### What not to panic about
+
+- **"My Terraform state or Vault secrets were stolen."** Nobody has reported that. The reported theft is from HashiCorp's own build systems, not from customers.
+- **"The versions I run are poisoned."** No tampered release has been found, and the checksums already in your lock file still protect the versions you use, per HashiCorp, Aikido, and the Terraform docs.
+- **"Terraform's signature check is useless now."** It still catches many problems. It just cannot be the only proof for a new release until the keys are rotated.
+
+## Broader context and lessons learned
+
+This is not the first time HashiCorp's signing keys have been in question. In April 2021, after the Codecov incident exposed secrets in some of its CI pipelines, HashiCorp rotated its release-signing GPG key (HCSEC-2021-12). The Register notes that HashiCorp also rotated the GPG keys for its Linux packages in September 2026.
+
+The common lesson is that a build system is part of the product. The keys that sign releases sit in the same place as test jobs, and anything that can run a job can often read them. Three habits narrow that risk:
+
+- Keep signing keys out of general CI secrets, behind a separate service that only release jobs can reach.
+- Alert when an automation account uses a commit identity it never used before. StepSecurity says the attacker's identity matched no real bot commit.
+- Treat encoded or transformed secrets as unmasked in logs, as GitHub's own guidance warns.
+
+We will add an addendum here if HashiCorp says which credentials were taken or rotated, resumes releases, or if a tampered release appears.
+
+## Free tools, trainings, and runbooks
+
+- [HashiCorp Developer, Dependency Lock File](https://developer.hashicorp.com/terraform/language/files/dependency-lock). How Terraform records and checks provider checksums.
+- [HashiCorp Developer, terraform providers lock](https://developer.hashicorp.com/terraform/cli/commands/providers/lock). Pre-populate checksums for every platform you use.
+- [HashiCorp Developer, Provider requirements](https://developer.hashicorp.com/terraform/language/providers/requirements). How to pin exact provider versions.
+- [GitHub Docs, Security hardening for GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions). Secrets, tokens, and third-party actions.
+- [GitHub Docs, Configuring Dependabot version updates](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates). How to pause or limit updates.
+- [Renovate, Configuration options](https://docs.renovatebot.com/configuration-options/). How to hold specific packages.
+- [OpenSSF Scorecard](https://github.com/ossf/scorecard). Free checks for risky CI settings in your own repositories.
+- [SLSA](https://slsa.dev/). A framework for build integrity and provenance.
+- [NIST SP 800-218, Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final). Practices for protecting build and release systems.
+
+## Sources
+
+### Cited and authoritative
+
+1. [HashiCorp, "HCSEC-2026-64 - Security Update Regarding HashiCorp CI Systems" (Dec 7, 2026, 18:51 UTC)](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844). Used for: the confirmation of potentially malicious CI activity on Dec 5, the credential assessment and rotation, no evidence of compromised releases, the release restrictions, the recommended precautions, and the five network indicators.
+2. [Aikido Security, "Stolen HashiCorp release keys put Terraform and Vault users at risk" (Dec 7, 2026)](https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk). Used for: the first disclosure, the two bot accounts, the 12 repositories, the Dec 5 times, the projects whose credentials left, the reported secret types, the no-tampered-release finding, the failed steps, the advice to pin and pause, and the published indicators.
+3. [SafeDep, "Two HashiCorp Bots Pushed Secret-Stealing Code to 12 Repositories" (Dec 7, 2026)](https://safedep.io/blog/hashicorp-ci-bot-secret-theft). Used for: confirmed delivery from four repositories, the signing keys placed in one-day artifacts that have expired with no download record, the about-six-hour window, the 15:15, 19:09, and 19:54 times, and the encoded-log channel.
+4. [StepSecurity, "Six Payloads in 80 Minutes: How the HashiCorp CI Attacker Adapted When GitHub Pushed Back" (Dec 7, 2026)](https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline). Used for: no affected release since Dec 5 as of 16:23 UTC on Dec 7 and 06:55 UTC on Dec 8, the Dec 8 update that HashiCorp deleted six of eight leftover attacker branches, the bots' existing write access left unused, the pull request closed after about 13 minutes, unchanged GitHub Actions tags, the advice to pin actions to SHAs, and the mismatched commit identity.
+5. [The Register, "HashiCorp's keys to the kingdom allegedly nicked in GitHub raid" (Dec 7, 2026, 14:45 UTC)](https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969). Used for: independent reporting of the claim and the September 2026 Linux package key rotation.
+6. [Infosecurity Magazine, "HashiCorp CI Breach Exposes Signing Keys for Terraform and Vault" (Dec 7, 2026)](https://www.infosecurity-magazine.com/news/hashicorp-ci-breach-signing-keys/). Used for: Aikido's lock-file and pre-Dec 5 package advice.
+7. [The Stack, "HashiCorp signing keys stolen, repos tampered with" (Dec 7, 2026)](https://www.thestack.technology/hashicorp-signing-keys-stolen-repos-tampered-with/). Used for: Aikido's 05:34 UTC disclosure to HashiCorp.
+8. [BleepingComputer, "HashiCorp GitHub breach exposes keys used to publish software" (Dec 7, 2026)](https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/). Used for: independent reporting of the researchers' findings and their advice.
+9. [HashiCorp Discuss, Security category (read Dec 7, 2026, 20:18 UTC)](https://discuss.hashicorp.com/c/security/52). Used for: our check that HCSEC-2026-64 had no update and no rotation-complete notice.
+10. [GitHub Docs, Security hardening for GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions). Used for: the warning that automatic redaction is not guaranteed when a secret is transformed.
+11. [HashiCorp Developer, Dependency Lock File](https://developer.hashicorp.com/terraform/language/files/dependency-lock). Used for: how Terraform checks installed providers against recorded checksums.
+12. [HashiCorp, "HCSEC-2021-12: Codecov security event and HashiCorp GPG key exposure" (Apr 22, 2021)](https://discuss.hashicorp.com/t/hcsec-2021-12-codecov-security-event-and-hashicorp-gpg-key-exposure/23512). Used for: the 2021 precedent of a CI exposure that led to a signing-key rotation.
+13. [SecurityWeek, "HashiCorp Restricts Software Releases Following Cyberattack" (Dec 8, 2026)](https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/). Used for: independent coverage of the bulletin and the researchers' findings; no new HashiCorp statement and no new release as of Dec 8, 2026, per StepSecurity as quoted.
+14. [The Hacker News, "HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack" (Dec 8, 2026)](https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html). Used for: independent coverage of the bulletin's advice and the researchers' findings; nothing in the public findings involves secrets customers keep in their own Vault servers.
+
+### Research and inspiration
+
+- [InfraStack, live tracker CMP-202612-ofgthc](https://infrastack.ai/live/CMP-202612-ofgthc). A running summary of the researchers' findings.
+- [HOL, "HashiCorp's release-signing keys were exposed by its own build bots"](https://hol.org/blog/hashicorp-release-keys-stolen). A secondary summary of the artifact question.
+- [Crypto Briefing, "HashiCorp signing credentials allegedly stolen in GitHub attack, users told to pause upgrades"](https://cryptobriefing.com/hashicorp-credentials-stolen-github-attack/). Secondary coverage.
+- [GitHub Docs, Using secrets in GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions). How Actions secrets and log masking work.
+- [GitHub Docs, About security hardening with OpenID Connect](https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect). Background on the cloud identity tokens the payloads requested.
+- [HashiCorp Developer, Provider requirements](https://developer.hashicorp.com/terraform/language/providers/requirements). Version constraints.
+- [HashiCorp Developer, terraform providers lock](https://developer.hashicorp.com/terraform/cli/commands/providers/lock). Multi-platform checksums.
+- [SLSA](https://slsa.dev/). Build integrity levels.
+- [OpenSSF Scorecard](https://github.com/ossf/scorecard). Repository security checks.
+- [NIST SP 800-218, Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final). Secure build practices.
+- [CISA, tj-actions/changed-files and reviewdog/action supply chain compromise alert (Mar 18, 2025)](https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction). An earlier GitHub Actions secrets case.
+- [Sigstore](https://www.sigstore.dev/). Background on signing and transparency for releases.
+
+## Corrections log
+
+| Date | Change | Reason |
+| --- | --- | --- |
+| Dec 8, 2026 | Page created for long-form episode IA-023. | Initial publication |
+
+## About this page
+
+This companion page is the source of truth for Intelligence Adjacent episode IA-023. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
+
+Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

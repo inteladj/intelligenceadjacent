@@ -3,7 +3,7 @@ title: "5.7 million Payco users exposed: how the NHN Cloud breach reached a paym
 date: 2026-12-11
 slug: nhn-cloud-payco-breach-dec-2026
 summary: "NHN Payco says personal data on about 5.7 million individual members and about 360,000 merchant members left its servers on Dec 5, 2026, after an attack on the infrastructure service it uses. An NHN official ties the leak to the NHN Cloud breach that began with a GPU driver flaw in Gwangju. Logins, payment passwords and card data were not taken. The flaw, the full path and the attacker are not public."
-youtube: "https://youtu.be/cbAkP-ckgWw"
+youtube: "https://youtu.be/gehtNDzrE4I"
 tags:
   - nhn-payco
   - nhn-cloud

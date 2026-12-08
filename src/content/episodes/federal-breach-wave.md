@@ -17,7 +17,7 @@ episode: "IA-006"
 severity: High
 status: under investigation
 pillar: Incidents
-updated: 2026-12-01
+updated: 2026-12-07
 draft: false
 corrections:
   - date: 2026-12-01
@@ -79,6 +79,8 @@ Times below are in UTC. Where a source has not published a time of day, we say s
 | Nov 27, 2026, 15:28 | Reported; confirmed by a US official: NBC News reports that a US official confirmed the Cloud One hack, without details on timing or impact. The Air Force again declines to comment on specific systems. | NBC News |
 | Nov 28, 2026, 17:59 | Reported: AP reports, citing one person familiar who was not authorized to speak publicly, that the Cloud One intrusion happened in early 2026, was a "minor nuisance," affected no mission-critical or classified systems, and was mitigated by the Pentagon's Cyber Defense Command. The White House National Security Council and Homeland Security Council are investigating. The Air Force declines to comment on specific systems. | AP |
 | Nov 28, 2026, 21:14 | Reported: PBS NewsHour reports that a US official confirmed the Cloud One breach, said the intrusion was earlier this year, and said it was mitigated with no interruptions. | PBS NewsHour |
+| About Nov 23, 2026 | Separate incident, not linked by officials: the State Department's SHIFTS vendor payment system is breached, about two weeks before the Dec 7 reports (no exact date published), and is taken offline | State Department spokesperson and official to Fox News Digital; two people familiar to NBC News |
+| Dec 7, 2026, 21:39 | Confirmed by the department: NBC News reports the SHIFTS breach; Fox News Digital follows at 22:50 with on-record State Department statements | NBC News, Fox News |
 
 ## Scope and impact
 
@@ -180,6 +182,8 @@ Teams that run analytic or research platforms (my recommendation):
 
 The record doesn't support calling this one campaign. The Verge said it was unclear whether FinCEN's incident was related to the spy-agency reports. CNN's sources said the intelligence system breach did not appear related to a separate FBI incident. Reuters counts at least six other recently disclosed federal incidents.
 
+> **Update Dec 7, 2026:** Another federal agency has confirmed a breach during the same period. At 22:50 UTC on Dec 7, 2026, Fox News Digital published State Department statements confirming a breach of SHIFTS (the Secure HTTP Internet File Transfer System), an unclassified system the department uses to pay foreign vendors worldwide. NBC News first reported the breach at 21:39 UTC, citing two people familiar with the incident, and said other federal agencies also depend on the system. The breach happened about two weeks before those reports, around Nov 23, 2026; no exact date has been published. Fox News reported that the intruder got in through a "phishing-like" attack and that the system was still offline on Dec 7 while patches were applied. A department spokesperson said: "When potentially inappropriate activity was identified associated with this unclassified system, the Department proactively protected sensitive information." A department official said the vulnerability was patched, that others are being looked for, and that a workaround keeps payments moving. The department has not said who was responsible or what was accessed. Officials have not linked the SHIFTS breach to FinCEN, the CIA and ODNI system, NGA, or Cloud One, and this page does not treat it as part of the same incident. ([Fox News](https://www.foxnews.com/us/state-department-global-vendor-payment-system-remains-two-weeks-cyber-breach), [NBC News](https://www.nbcnews.com/politics/national-security/state-department-payment-tool-shuts-hack-sources-say-rcna613305))
+
 Questions that would change this page:
 
 - **FinCEN:** which systems were reached, how, since when, and whether the Nov 18 filing disruption and the intrusion share a cause.
@@ -217,6 +221,8 @@ If any of these get answered, this page is updated first and the change is logge
 13. [NBC News, "Hackers attack and penetrate Air Force's computing platform"](https://www.nbcnews.com/news/us-news/hackers-attack-penetrate-air-forces-computing-platform-rcna611559) (Nov 27, 2026, 15:28 UTC). Used for: a US official confirming the Cloud One hack, without details on timing or impact.
 14. [Associated Press, "Hackers got into the Air Force cloud computing system but critical parts not impacted"](https://www.kare11.com/article/news/nation-world/hackers-got-into-the-air-force-cloud-computing-system/507-78622b71-2b45-4e20-9602-c7eeddee274e) (Nov 28, 2026, 17:59 UTC; via KARE 11). Used for: the early-2026 timing, "minor nuisance," no mission-critical or classified systems, mitigation by the Pentagon's Cyber Defense Command, and White House councils investigating.
 15. [PBS NewsHour, post on the Cloud One breach](https://x.com/NewsHour/status/2126786791076143433) (Nov 28, 2026, 21:14 UTC). Used for: a US official confirming the breach, placing the intrusion earlier this year, and saying it was mitigated with no interruptions.
+16. [Fox News, "State Department global vendor payment system remains down two weeks after cyber breach"](https://www.foxnews.com/us/state-department-global-vendor-payment-system-remains-two-weeks-cyber-breach) (Dec 7, 2026, 22:50 UTC). Used for: the Dec 7, 2026 update: the on-record State Department spokesperson and official statements confirming the SHIFTS breach, the "phishing-like" access, the system still being offline, the patching, and the payment workaround.
+17. [NBC News, "State Department payment tool shuts down after hack, sources say"](https://www.nbcnews.com/politics/national-security/state-department-payment-tool-shuts-hack-sources-say-rcna613305) (Dec 7, 2026, 21:39 UTC). Used for: the Dec 7, 2026 update: the first report of the SHIFTS breach about two weeks earlier, and other federal agencies depending on the system.
 
 ### Research and inspiration
 
@@ -242,6 +248,6 @@ If any of these get answered, this page is updated first and the change is logge
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-006. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Last updated Dec 1, 2026, when the page was reformatted to the standard notes template with no factual changes. Facts were checked against primary sources on Nov 27, 2026, last at 15:33 UTC; Cloud One was re-checked against NBC News at 17:29 UTC on Nov 27, and against AP (via KARE 11) and PBS NewsHour at 21:22 UTC on Nov 28, 2026. If a source changes, we update this page and log it above.
+Times on this page are UTC only. Last updated Dec 1, 2026, when the page was reformatted to the standard notes template with no factual changes. Facts were checked against primary sources on Nov 27, 2026, last at 15:33 UTC; Cloud One was re-checked against NBC News at 17:29 UTC on Nov 27, and against AP (via KARE 11) and PBS NewsHour at 21:22 UTC on Nov 28, 2026. Update Dec 7, 2026: added the State Department SHIFTS breach as a separate, unlinked incident, checked against Fox News and NBC News at 01:30 UTC on Dec 8, 2026. If a source changes, we update this page and log it above.
 
 Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

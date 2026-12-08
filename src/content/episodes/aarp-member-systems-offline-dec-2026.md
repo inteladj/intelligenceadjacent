@@ -103,8 +103,6 @@ What the record supports, in the order AARP gives it:
 
 The phrase "rapid changes in AI" is AARP's wording, and it is the only reason AARP gives. Outlets that covered the notice, including BleepingComputer, say it is not clear what it means (source 2). We do not read more into it.
 
-Some third-party trackers, and a law-firm marketing site, list unverified claims from ransomware leak sites about AARP in November 2026, with dates that do not agree with each other. Those are assertions by criminals, not findings. AARP has not confirmed them, and no source we found links them to this outage. We do not name the groups, and we do not treat the claims as fact.
-
 ## Detection and indicators
 
 No indicators of compromise have been published. There is nothing technical to search your logs for from this incident. The practical risk for members is impersonation.
@@ -154,7 +152,7 @@ AARP's own warning, from its Q&A (source 1): "Scammers often pose as trusted org
 
 ### What not to panic about
 
-- **"AARP was hacked."** AARP has not said that. It calls the shutdown a precaution and has not said whether there was an attack. Unverified third-party claims exist, and no source links them to this outage.
+- **"AARP was hacked."** AARP has not said that. It calls the shutdown a precaution and has not said whether there was an attack.
 - **"My data was stolen."** AARP has not said any member data was taken, and it has not said it was not. Watch for an official notice from AARP.
 - **"I'll lose my membership or my points."** AARP says memberships remain active, Rewards points are not lost, and points due to expire during the outage will be extended.
 - **"Scammers are already calling members."** AARP warns they may, and says they often pose as trusted organizations when services are disrupted. We found no report of impersonation calls tied to this outage yet.
@@ -209,7 +207,6 @@ We will add an addendum here if AARP gives a cause, confirms or rules out a cybe
 - [Imisofts, "AARP Website Down: What Still Works, No Return Date Yet"](https://imisofts.com/blog/aarp-website-down/). Status explainer.
 - [BastionZero, "AARP website outage: systems offline over AI security"](https://www.bastionzero.com/blog/aarp-pulls-systems-offline-ai-security-review). Says AARP gave no restoration timeline and named no specific security concerns.
 - [The Mondo News, "AARP takes system offline over AI security concerns"](https://themondonews.com/technology/aarp-takes-system-offline-over-ai-security-concerns/). Rewrite of the BleepingComputer report.
-- [Class Action U, "AARP Data Breach" (updated Dec 2, 2026)](https://classactionu.org/current-data-breaches/aarp/). A lead-generation site for law firms that relays unverified ransomware leak-site claims about AARP and says AARP has not confirmed a breach. Not cited as evidence.
 
 ## Corrections log
 

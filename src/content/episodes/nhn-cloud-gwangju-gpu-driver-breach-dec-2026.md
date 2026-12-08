@@ -16,7 +16,7 @@ severity: High
 status: under investigation
 episode: "IA-024"
 pillar: Breaches and incidents
-updated: 2026-12-07
+updated: 2026-12-08
 draft: false
 corrections:
   - date: 2026-12-07
@@ -62,10 +62,14 @@ The notice does not say how the attacker got from the container to the hyperviso
 | --- | --- | --- |
 | Nov 28, 2026, 20:25 | First intrusion attempt, about this time. The company says the exact start is still under investigation. | NHN Cloud notice |
 | Dec 5, 2026 | Time of day not published. Company detects the incident, per a company official. One outlet says Dec 6. | The Elec; News1 |
+| Dec 5, 2026, 05:00 | NHN Payco says personal data on its servers was leaked from about 05:00 to 09:00. | NHN Payco notice |
 | Dec 6, 2026 | Time of day not published. Company reports to KISA and posts its notice. | NHN Cloud notice; The Elec |
+| Dec 6, 2026, 07:00 | NHN Payco says it recognized the security incident at about this time. | NHN Payco notice |
 | Dec 6, 2026, 23:05 | Yonhap publishes the first report of the notice. | Yonhap News |
 | Dec 7, 2026, 08:25 | Science ministry says it received the report and is looking into the cause. | Newsis |
 | Dec 7, 2026, 09:51 | Gwangju city says its public service zone is separate and not hit. | News1 |
+| Dec 8, 2026 | Time of day not published. NHN Payco notice: data on about 5.7 million individual and 360,000 merchant members leaked. | NHN Payco notice |
+| Dec 8, 2026, 05:41 | Yonhap quotes an NHN official: NHN Payco's data leak occurred as a result of the NHN Cloud breach. | Yonhap News |
 
 Dates in the Korean sources are local dates. Where no time of day is published, the UTC date could differ by up to a day. We have not found a primary source for the exact time of the notice.
 
@@ -192,6 +196,12 @@ The Elec counts this as the third incident involving NHN-affiliated companies si
 
 The company stated plainly what it knows, listed two indicators, and asked customers to check. The gaps are the story now: the flaw, the fix status and the customer count. We will add an addendum here if the company names the flaw, publishes a count, or updates its notice, if the science ministry publishes findings, if a source links the Japan incident, or if CISA or another authority lists a related vulnerability.
 
+> **Update Dec 8, 2026:** NHN Payco, which runs the Payco payment service, posted a notice dated Dec 8, 2026. It says it recognized a security incident caused by unauthorized access by an outsider on Dec 6, 2026, and that its investigation confirmed customer personal data had been leaked. According to the notice, an external attack on "the infrastructure service the company uses" began at about 05:25 on Nov 29 by the notice's own clock, which is about 20:25 UTC on Nov 28, 2026, the same minute NHN Cloud gave for the first intrusion attempt. The attacker used a software vulnerability to take administrator rights and installed a malicious program in the server management area. In that process, personal data stored on NHN Payco's servers was leaked between about 14:00 and 18:00 on Dec 5 by the notice's own clock, about 05:00 to 09:00 UTC on Dec 5, 2026. The company says it recognized the incident at about 16:00 on Dec 6 by the notice's own clock, about 07:00 UTC.
+>
+> The notice says the confirmed leak covers the personal data of about 5.7 million individual members and about 360,000 merchant members, and that the leaked items differ by customer. In the notice's table, the common items leaked unencrypted were date of birth, gender, nationality and CI (linking information, Korea's online identity key), and the common items leaked encrypted were name, address, mobile phone number and account number. For additional items covering about 2,000 people, workplace information (company name, department, position, workplace address and workplace phone), source of funds and purpose of transaction were leaked unencrypted, and resident registration numbers and ID-card copy images were leaked encrypted. The company says the encrypted information was leaked in encrypted form and that the key needed to decrypt it was not leaked. It says Payco login information (ID and password), payment passwords and card information were not included in the leaked items.
+>
+> NHN Payco's notice does not name the infrastructure provider. Yonhap, published at 05:41 UTC on Dec 8, 2026, quoted an NHN official: "We understand that NHN Payco's personal data leak also occurred as a result of the NHN Cloud breach." Yonhap also noted that the first intrusion attempt time NHN Cloud gave matches the start of the external attack in NHN Payco's notice. The wording earlier on this page, that no personal data leak was confirmed so far, was the position in NHN Cloud's notice when this page was published on Dec 7, 2026, and it stays as the record. No source names an attacker. ([NHN Payco notice](https://www.payco.com/noti/personal-info-leakage.nhn), [Yonhap](https://www.yna.co.kr/view/AKR20261208112051017))
+
 ## Free tools, trainings, and runbooks
 
 - [NVIDIA, GPU Display Driver security bulletins](https://nvidia.custhelp.com/app/answers/detail/a_id/5821/~/security-bulletin%3A-nvidia-gpu-display-drivers---may-2026). The list of fixed driver versions to compare with your own.
@@ -220,6 +230,8 @@ The company stated plainly what it knows, listed two indicators, and asked custo
 10. [Game*Spark, "Cygames titles in emergency maintenance after unauthorized access at the server operator" (Dec 7, 2026; Japanese)](https://www.gamespark.jp/article/2026/12/07/175775.html). Used for: the Cygames maintenance start time, its impact investigation, and that no information-leak status is published.
 11. [NVIDIA, "Security Bulletin: NVIDIA GPU Display Drivers - May 2026" (updated Nov 25, 2026)](https://nvidia.custhelp.com/app/answers/detail/a_id/5821/~/security-bulletin%3A-nvidia-gpu-display-drivers---may-2026). Used for: what NVIDIA's driver bulletin lists, as a patch-check pointer. No source ties any listed CVE to this incident.
 12. [NVIDIA, "Security Bulletin: NVIDIA Container Toolkit - June 2026"](https://nvidia.custhelp.com/app/answers/detail/a_id/5850/~/security-bulletin%3A-nvidia-container-toolkit---june-2026). Used for: the container-to-host bulletin, as a patch-check pointer only. No source ties it to this incident.
+13. [NHN Payco, "Personal information leak notice and apology" (registered Dec 8, 2026; Korean)](https://www.payco.com/noti/personal-info-leakage.nhn). Used for: the Dec 8, 2026 update: the attack start on the infrastructure service it uses, admin rights taken through a software vulnerability and malware installed, the Dec 5, 2026 leak window, recognition on Dec 6, 2026, about 5.7 million individual and 360,000 merchant members, the unencrypted and encrypted leaked items, the encryption key not leaked, and login, payment password and card information not leaked.
+14. [Yonhap News, "NHN Payco hack leaks personal data of 5.7 million... payment information not included" (Dec 8, 2026, 14:41 local, 05:41 UTC; Korean)](https://www.yna.co.kr/view/AKR20261208112051017). Used for: the Dec 8, 2026 update: the NHN official's statement that NHN Payco's personal data leak occurred as a result of the NHN Cloud breach, and that the two start times match.
 
 ### Research and inspiration
 
@@ -246,4 +258,4 @@ The company stated plainly what it knows, listed two indicators, and asked custo
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-024. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Update Dec 8, 2026: added the NHN Payco personal data leak as a dated addendum, with timeline rows and two sources, checked against the NHN Payco notice of Dec 8, 2026 and Yonhap (published 05:41 UTC, Dec 8, 2026) at 13:55 UTC on Dec 8, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

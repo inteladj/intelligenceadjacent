@@ -1,6 +1,6 @@
 ---
 title: "HashiCorp confirms a CI incident; whether its signing keys leaked is still open"
-date: 2026-12-09
+date: 2026-12-08
 slug: hashicorp-signing-keys-dec-2026
 summary: "HashiCorp confirmed potentially malicious activity in its CI systems on Dec 5, 2026, and is rotating credentials and restricting new releases. Researchers say release-signing credentials were exposed; whether anyone obtained them is not shown publicly. Pin versions and pause automatic upgrades."
 youtube: "https://youtu.be/E-p-igOnsV4"
@@ -17,10 +17,10 @@ severity: High
 status: vendor investigating
 episode: "IA-023"
 pillar: Breaches and incidents
-updated: 2026-12-09
+updated: 2026-12-08
 draft: false
 corrections:
-  - date: 2026-12-09
+  - date: 2026-12-08
     change: Page created for long-form episode IA-023.
     reason: Initial publication
 ---
@@ -232,7 +232,7 @@ We will add an addendum here if HashiCorp says which credentials were taken or r
 
 | Date | Change | Reason |
 | --- | --- | --- |
-| Dec 9, 2026 | Page created for long-form episode IA-023. | Initial publication |
+| Dec 8, 2026 | Page created for long-form episode IA-023. | Initial publication |
 
 ## About this page
 

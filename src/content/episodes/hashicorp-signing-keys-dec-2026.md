@@ -17,7 +17,7 @@ severity: High
 status: vendor investigating
 episode: "IA-023"
 pillar: Breaches and incidents
-updated: 2026-12-08
+updated: 2026-12-09
 draft: false
 corrections:
   - date: 2026-12-08
@@ -73,6 +73,8 @@ SafeDep, which read the same public run logs, confirms delivery to attacker serv
 | Dec 7, 2026, 16:23 | No affected project has released since Dec 5, per StepSecurity's check. | StepSecurity |
 | Dec 7, 2026, 18:51 | HashiCorp posts HCSEC-2026-64: investigating, rotating credentials, restricting new releases. | HashiCorp |
 | Dec 8, 2026, 14:59 | Our check: no update to the bulletin, no rotation-complete notice, no new release. | Our check |
+| Dec 8, 2026 | Time of day not published. Dec 8 bulletin update: signing key review complete, no evidence it was compromised. | HashiCorp |
+| Dec 9, 2026 | Time of day not published. Dec 9 bulletin update: unauthorized access in HCP Terraform; those services suspended. | HashiCorp |
 
 ## Scope and impact
 
@@ -182,6 +184,12 @@ The common lesson is that a build system is part of the product. The keys that s
 
 We will add an addendum here if HashiCorp says which credentials were taken or rotated, resumes releases, or if a tampered release appears.
 
+> **Update Dec 9, 2026:** HashiCorp has added two dated updates to bulletin HCSEC-2026-64, which now shows "Updated Date: December 9, 2026."
+>
+> In its update dated December 8, 2026, HashiCorp says its investigation "into the exposure of the Signore1 signing key is complete and did not identify evidence that the key was compromised or exfiltrated." It says its review of recorded release-signing activity from December 4 through December 8, 2026, "identified no unauthorized successful release-signing activity." It says it has completed its review of the identified public and private repository commits and merges affecting main and release branches, together with associated GitHub Actions and workflow logs. "This review did not identify evidence that published releases were compromised." It says it has completed integrity verification of the Vault Enterprise and Vault Community Edition release binaries included in its review, "with no integrity issues identified." It says these findings reflect the specific systems, credentials and software artifacts examined, and that its assessment of other potentially affected credentials, software releases and distribution processes "remains ongoing." It says it continues to assess the integrity of additional HashiCorp software releases and components, "prioritizing HashiCorp-maintained Terraform providers and Vault credential engines." It says the precautionary guidance from its December 7 security bulletin remains applicable, including pinning Terraform dependencies with dependency lock files and temporarily avoiding automated upgrades of Terraform, providers and other HashiCorp software.
+>
+> In a newer update dated December 9, 2026, at the top of the same bulletin, HashiCorp says it "has identified unauthorized access within the HCP Terraform environment (previously known as Terraform Cloud, Terraform SaaS)." It says an investigation is underway and that steps have been taken to contain the activity, "including suspending HCP Terraform services." It says self-managed and on-premises products, including Vault, Terraform, Packer, Boundary, Consul and Nomad, are not impacted by the unauthorized access and are out of scope, and that it has not identified any evidence of compromise to published community or enterprise product releases. It says Vault Self Hosted and Terraform Self Hosted customers are not impacted, and that releases for Vault, Terraform, Packer, Boundary, Consul and Nomad delivered on releases.hashicorp.com and IBM Passport Advantage "have been verified as authentic." It also says HashiCorp-maintained Terraform providers and Vault plugins have been verified for release integrity, including the Terraform providers for AWS, Azure and GCP. It says it will provide regular status updates on the resumption of services within the HCP Terraform environment, and will notify any clients if it determines any impact to a client or client data. The bulletin does not say whether this unauthorized access is connected to the CI activity described in its December 7 and December 8 sections. ([HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844))
+
 ## Free tools, trainings, and runbooks
 
 - [HashiCorp Developer, Dependency Lock File](https://developer.hashicorp.com/terraform/language/files/dependency-lock). How Terraform records and checks provider checksums.
@@ -213,6 +221,8 @@ We will add an addendum here if HashiCorp says which credentials were taken or r
 13. [SecurityWeek, "HashiCorp Restricts Software Releases Following Cyberattack" (Dec 8, 2026)](https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/). Used for: independent coverage of the bulletin and the researchers' findings; no new HashiCorp statement and no new release as of Dec 8, 2026, per StepSecurity as quoted.
 14. [The Hacker News, "HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack" (Dec 8, 2026)](https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html). Used for: independent coverage of the bulletin's advice and the researchers' findings; nothing in the public findings involves secrets customers keep in their own Vault servers.
 
+15. [HashiCorp, "HCSEC-2026-64 - Security Update Regarding HashiCorp CI Systems" (published Dec 7, 2026; updates dated December 8 and December 9, 2026; read Dec 9, 2026)](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844). Used for: the Dec 9, 2026 addendum: the Dec 8 findings on the Signore1 signing key, release-signing activity from Dec 4 to Dec 8, repository integrity and Vault release binaries; the ongoing review of other credentials, prioritizing Terraform providers and Vault credential engines; the continuing precautionary guidance; and the Dec 9 update on unauthorized access in HCP Terraform and the suspension of HCP Terraform services.
+
 ### Research and inspiration
 
 - [InfraStack, live tracker CMP-202612-ofgthc](https://infrastack.ai/live/CMP-202612-ofgthc). A running summary of the researchers' findings.
@@ -238,4 +248,4 @@ We will add an addendum here if HashiCorp says which credentials were taken or r
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-023. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Update Dec 9, 2026: added a dated addendum on HashiCorp's bulletin updates dated December 8 and December 9, 2026, checked against bulletin HCSEC-2026-64 on Dec 9, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

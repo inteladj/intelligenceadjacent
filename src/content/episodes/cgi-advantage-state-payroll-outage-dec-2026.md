@@ -1,5 +1,5 @@
 ---
-title: "Payments disrupted in five states after CGI pulled its Advantage finance system offline"
+title: "Paychecks and payments disrupted in 5 states after vendor CGI pulled its finance system offline"
 date: 2026-12-10
 slug: cgi-advantage-state-payroll-outage-dec-2026
 summary: "CGI, the IT vendor behind the Advantage finance and payroll system, says it detected suspicious activity on Dec 8, 2026 on a server supporting its hosted Advantage environment, where an unauthorized actor was attempting to gain access to Advantage databases. It took every hosted Advantage environment offline as a precaution and says it has no evidence that client data was exfiltrated. State officials say the shutdown has delayed or disrupted payroll and payments in Illinois, Arizona, Iowa, Colorado, and Maine. No source has named who was behind it, and nothing confirms a data breach or ransomware."

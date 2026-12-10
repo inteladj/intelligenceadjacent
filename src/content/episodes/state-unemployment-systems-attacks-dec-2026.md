@@ -1,0 +1,239 @@
+---
+title: "Attacks on state unemployment systems: what Texas, Maryland and Wisconsin confirm, what's still unverified, and what to check on your claim"
+date: 2026-12-10
+slug: state-unemployment-systems-attacks-dec-2026
+summary: "Unemployment portals went offline in several US states in early December 2026. Texas calls it a cyber incident, Maryland a cybersecurity incident, Wisconsin took its portal offline as a precaution, and the US Department of Labor has an open criminal investigation. One unnamed official told the AP that AI attacks hit at least 17 states since Dec 4, with claims filed in dead people's names and claimants' email and bank details changed; no agency has confirmed the count or the AI label. Claimants should use phone lines while portals are down, then check the email, bank account and sign-in method on their account."
+youtube: ""
+tags:
+  - unemployment-insurance
+  - account-takeover
+  - identity-theft
+  - state-government
+  - texas
+  - maryland
+  - wisconsin
+  - fraud-warning
+cve: []
+severity: High
+status: under investigation
+episode: "IA-040"
+pillar: Breaches and incidents
+updated: 2026-12-10
+draft: false
+corrections:
+  - date: 2026-12-10
+    change: Page created for breaking long-form IA-040.
+    reason: Initial publication
+---
+
+> **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against state agency statements, the US Department of Labor's responses, federal guidance, and the outlets that reported them. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
+
+## TL;DR
+
+- **What:** unemployment insurance portals went offline in several US states in early December 2026. The Texas Workforce Commission says it is responding to a "cyber incident." Maryland's Department of Labor says its BEACON system is offline "in response to a cybersecurity incident." Wisconsin took its claimant portal offline "to protect claimants' information."
+- **Status:** the US Department of Labor says there is an open criminal investigation. No agency has said how attackers got in, who is behind it, or whether one campaign explains every outage.
+- **What one official says:** an unnamed official in an affected state told the AP that "artificial intelligence attacks" hit at least 17 states since Dec 4, 2026, that at least seven took portals offline, and that states saw spikes in claims filed in the names of dead people plus unusual changes to claimants' email and banking details. The Washington Post cites the same 17 and 7 from a slide shown on a call between state agencies and the Labor Department. Neither figure has been published by an agency.
+- **Do this now:** use your state's phone lines while the portal is down. When it returns, check the email, bank account and sign-in method on your account, change your password, and call the state if anything changed that you did not change. If you never filed, watch for letters or a 1099-G form about a claim you did not make.
+- **The contrast:** the viral version is "AI hackers breached 17 states." The record so far is narrower: account takeovers and fake claims aimed at benefit payments, two states naming an incident, one precaution, and a federal criminal investigation.
+
+| 17 | 3 | Dec 4, 2026 |
+| --- | --- | --- |
+| States hit, per one unnamed official and a call slide (not confirmed by any agency) | States on the record: Texas and Maryland name an incident; Wisconsin took a precaution | When the attacks began, per the same official |
+
+## Am I affected?
+
+You may be affected if any of these is true:
+
+- **You are claiming benefits now** in a state whose portal is offline. You cannot file or certify online until it returns, and your account details may have been changed. Texas and Wisconsin say payments to eligible claimants continue (sources 3 and 7).
+- **You have ever had an unemployment account,** even an old one. Texas users reported takeovers of accounts they had not used in months or years, one since 2021 (source 4).
+- **You have never filed.** Fraudulent claims can be filed with a stolen identity. The official told the AP that claims in the names of deceased people spiked, which shows identities are being used (source 1).
+
+You are probably not affected by this specific wave if you have no unemployment account and see no letters, tax forms or employer notices about a claim. That is not a guarantee; check your mail through tax season.
+
+No state has said how many claimants were affected, and no agency has published the list of 17 states. Being offline is not the same as being attacked. Reporters found portals down in several more states, and the AP says it is not clear all of those outages are related (sources 1 and 10). We do not name those states as victims.
+
+## What happened
+
+The short version: claimants in Texas began reporting hijacked accounts in the first week of December, and the Texas Workforce Commission took five systems down for what it called emergency maintenance. On Dec 9, the attacks came up on a call between the Labor Department and state agencies. That evening, US time, Maryland and Wisconsin pulled their portals, and early on Dec 10 UTC, Texas confirmed a cyber incident.
+
+| Time (UTC) | Event | Who says so |
+| --- | --- | --- |
+| Dec 4, 2026 | Time of day not published. Attacks on state unemployment systems begin, per one official. | AP (unnamed official) |
+| Dec 5, 2026 | Time of day not published. Texas systems already down for "emergency maintenance"; reporter asks TWC. | BleepingComputer |
+| Dec 8, 2026, 19:34 | Report on Texas account takeovers: email, bank, PIN and sign-in app changed. TWC silent. | BleepingComputer |
+| Dec 9, 2026 | Time of day not published. Attacks discussed on a Labor Department call with state agencies. | AP; The Washington Post |
+| Dec 10, 2026, 01:14 | Maryland's governor says multiple states, including Maryland, are managing outages. | Gov. Wes Moore |
+| Dec 10, 2026, 01:46 | The Post reports 17 states hit and seven systems offline, citing a slide from the call. | The Washington Post |
+| Dec 10, 2026, 03:20 | Latest AP update: official says AI attacks hit 17 states; nine portals found offline. | AP |
+| Dec 10, 2026, 04:12 | Maryland says BEACON is offline in response to a cybersecurity incident. | Maryland Department of Labor |
+| Dec 10, 2026, 04:19 | Labor Department confirms an open criminal investigation, refers questions to its inspector general. | US Department of Labor |
+| Dec 10, 2026 | Time of day not published. Wisconsin says it took its portal offline to protect claimants. | Wisconsin governor's office |
+| Dec 10, 2026, 08:01 | TWC confirms a "cyber incident," working with the Texas Cyber Command; payments continue. | Texas Workforce Commission |
+| Not published | How attackers got into accounts, which 17 states, and whether one campaign is behind it. | Not disclosed |
+
+Where a time is the publication time of the report that carried a statement, the statement may be slightly earlier. Where no time of day is published, we do not invent one.
+
+## Scope and impact
+
+This table keeps the on-record statements apart from what one source has said.
+
+| Item | State | Who says so |
+| --- | --- | --- |
+| Texas: "cyber incident" | Confirmed; payments for eligible claimants continue | Texas Workforce Commission (source 3) |
+| Texas systems offline | Five: employer benefits, claimant benefits, tax services, tax registration, WorkInTexas | TWC notice (source 4) |
+| Maryland: "cybersecurity incident" | Confirmed; BEACON offline; new claims paused online | Maryland Department of Labor (sources 6 and 14) |
+| Wisconsin portal offline | Confirmed as a precaution; not said whether the state was hit | Wisconsin governor's office (source 7) |
+| Federal response | Open criminal investigation | US Department of Labor (source 8) |
+| One campaign? | Not confirmed by the Labor Department | Business Insider (source 9) |
+| 17 states hit, 7 offline | Reported, not confirmed by any agency | One official to AP; a call slide seen by the Post (sources 1 and 2) |
+| "AI attacks" | Reported, not confirmed by any agency | One official to AP (source 1) |
+| Claims in dead people's names | Reported spikes | Same official (source 1) |
+| Email and banking changes | Reported in unusual numbers | Same official (source 1); Texas user reports (source 4) |
+| Personal data taken from state systems | Not disclosed | None |
+| Who did it | Not disclosed; we do not guess | None |
+
+What it means, plainly: the damage reported so far is about money and identities moving through claimant accounts. A hijacked account can send the next payment to someone else. A fraudulent claim in your name can show up later as a letter or a tax form. Neither depends on the state's whole database being stolen, and no state has said that happened.
+
+## Technical breakdown
+
+No agency has published technical details, and the entry point is the biggest unknown. Here is the pattern the reports describe, matched to what the US Department of Labor calls "claim hijacking" or "claim/account takeover" (source 12).
+
+| Step | What has been reported | What is not known |
+| --- | --- | --- |
+| 1. Get into a real account | Accounts taken over overnight in Texas (source 4) | How: reused passwords, stolen data, a platform flaw or something else |
+| 2. Change the contact email | Unusual numbers of email changes (source 1); Texas users got change emails (source 4) | Whether alerts went to the old address everywhere |
+| 3. Replace the sign-in | One Texas user says a new authenticator app was registered and the PIN changed (source 4) | Whether this happened outside Texas |
+| 4. Change the bank account | Unusual numbers of banking changes (source 1) | How many payments were redirected |
+| 5. File new claims | Spikes in claims in the names of deceased people (source 1) | Whose data was used and where it came from |
+
+The Texas Workforce Commission has not tied the user reports to its incident (source 3). BleepingComputer, which first reported them, says it is not clear how the attackers gained access (source 4).
+
+Taking the portal offline is a containment step. With the website down, nobody can change an email, a bank account or a sign-in method online. Payments continue through existing claims and phone lines, according to Texas and Wisconsin (sources 3 and 7).
+
+On the AI claim: the only source is the official who spoke to the AP. The official did not say what the AI did. In its Nov 30 alert, CISA said AI-driven attack frameworks "enable cyber threat actors to operate at a greater speed and scale," and that they do not change the techniques attackers use (source 11). Nobody has linked that alert to these attacks; we include it as background only.
+
+## Detection and indicators
+
+No indicators of compromise have been published. For claimants and people whose identity may be used, these are the signs to watch for (sources 12 and 13):
+
+- An email or text saying your login, email address, PIN, bank account or sign-in method changed, when you did not change it.
+- A payment that does not arrive, or a claim that shows a bank account or address you do not recognize.
+- A letter from any state about an unemployment claim you did not file, or an unexpected debit card.
+- A 1099-G tax form for benefits you did not receive, possibly from a state you never lived in.
+- Your employer asking about an unemployment claim while you are still working.
+
+**Lure themes to flag** (not confirmed campaigns; these are what an outage like this makes likely):
+
+- A text or email with a link to "restore your unemployment account" or "verify your identity" while the portal is down.
+- A caller who says they are from the state agency and asks for your PIN, password or a one-time code.
+- A search ad or look-alike site offering to help you "file during the outage."
+
+> **Official path.** Type your state agency's address yourself, or use the US Department of Labor's state directory (source 12). Use the phone numbers published on the state's own site. Never send personal information in reply to a text, email or social media message.
+
+Published contact numbers from the three states on the record (sources 4, 6 and 15):
+
+- **Texas:** Tele-Serv 800-558-8321 to request a payment or check status; Tele-Center 800-939-6631 to file a claim.
+- **Maryland:** claims agent 667-207-6520.
+- **Wisconsin:** help center 414-435-7069 or toll-free 844-910-3661.
+
+## Protect yourself roadmap
+
+### Individuals and families
+
+1. While the portal is down, use only the phone numbers on your state's official site.
+2. When it returns, sign in and check three things: the email address, the bank account for payments, and the sign-in method (authenticator app, phone, PIN).
+3. If anything changed that you did not change, call the state right away and ask it to lock the account and stop payments to the new account.
+4. Change your password and PIN, and do not reuse them on any other site. Turn on an authenticator app or security key if your state offers one.
+5. If you never filed but get a letter, a 1099-G or an employer notice about a claim, report it to that state's unemployment agency first, then at IdentityTheft.gov (source 12).
+6. Consider a free credit freeze at Equifax, Experian and TransUnion, and check your reports at AnnualCreditReport.com (source 12).
+7. At tax time, report only the unemployment income you actually received. Do not wait for a corrected 1099-G to file (sources 12 and 13).
+
+### Small business
+
+1. Answer any state notice about an unemployment claim quickly, especially for someone still on your payroll, and mark it as possible fraud (source 13).
+2. Tell staff about the outage and the lures above, so nobody "verifies" an account through a link.
+3. If your business ID is being used to file fake claims, the IRS has a business identity theft process (source 13).
+
+### Enterprise
+
+These apply to state workforce agencies and anyone running a benefits or payments portal. They are general controls, not a diagnosis of this incident.
+
+1. Require phishing-resistant sign-in where you can, and retire legacy methods (source 11).
+2. Alert on bursts of contact, sign-in and bank changes across many accounts in a short window, not just failed logins (source 11).
+3. Notify the old email and phone whenever contact or bank details change, and hold the first payment to a new bank account for review.
+4. Match new claims against death records before paying.
+5. Keep containment ready: be able to freeze self-service changes without stopping payments to existing claims.
+
+### What not to panic about
+
+- **"17 states were breached."** The 17 is one official's count and a call slide. No agency has published it, and it describes attacks, not confirmed breaches of state databases.
+- **"It's an AI super-attack."** The AI label is unconfirmed. Even CISA's warning about AI tools says they speed up known techniques rather than invent new ones (source 11).
+- **"Payments have stopped."** Texas and Wisconsin say payments to eligible claimants continue (sources 3 and 7).
+- **"This is connected to the other recent breaches."** No official has linked these attacks to any other incident. We do not either.
+
+## Broader context and lessons learned
+
+Unemployment systems have been a fraud target for years. Texas reported 233 account takeovers with changed bank details in August 2020, and asked users to reset their PINs after suspicious activity in July 2024 (source 4). What is new here, if the official's account holds, is the number of states hit in the same few days.
+
+That speed fits a pattern CISA warned about on Nov 30, 2026: attackers using AI tools to reach more organizations faster, including state and local governments (source 11). Fitting a pattern is not evidence. No agency has said AI was used here, or how.
+
+The lesson for agencies: the account is the target, so the controls that matter are on account changes, not only on the network. The lesson for claimants: the moment your portal returns, check the details that route your money. We will add a dated addendum if the Labor Department, CISA or a state publishes the entry point, the list of states, or the number of people affected.
+
+## Free tools, trainings, and runbooks
+
+- [US Department of Labor, Report Unemployment Identity Fraud](https://www.dol.gov/agencies/eta/UIIDtheft). Warning signs, reporting steps, and a directory of every state's fraud line.
+- [IRS, Identity theft and unemployment benefits](https://www.irs.gov/identity-theft-fraud-scams/identity-theft-and-unemployment-benefits). What to do about a 1099-G for benefits you never got.
+- [IdentityTheft.gov](https://www.identitytheft.gov/). The FTC's site to report identity theft and get a recovery plan.
+- [AnnualCreditReport.com](https://www.annualcreditreport.com/). Free credit reports from all three bureaus.
+- [USA.gov, How to place or lift a security freeze](https://www.usa.gov/credit-freeze). Links to each bureau's free freeze.
+- [National Center for Disaster Fraud](https://www.justice.gov/disaster-fraud). Where the Labor Department says to report unemployment identity fraud after you report it to the state.
+- [US Department of Labor Office of Inspector General Hotline](https://www.oig.dol.gov/hotline.htm). Reporting unemployment fraud to federal investigators.
+- [CISA, More than a Password](https://www.cisa.gov/MFA). Plain guidance on multifactor sign-in.
+- [CISA, Defending Against Malicious Use of Agentic Offensive Frameworks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks). Defensive actions for organizations; background only.
+
+## Sources
+
+### Cited and authoritative
+
+1. [Associated Press, "AI attacks hit at least 17 states' unemployment systems and 7 take portals offline, AP source says" (latest update Dec 10, 2026, 03:20 UTC)](https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e). Used for: the 17-state and seven-offline count and the "AI" label, both from one unnamed official in an affected state; the Dec 4 start; the Dec 9 meeting with states; spikes in claims from deceased people and unusual email and banking changes; nine portals found offline.
+2. [The Washington Post, "Unemployment sites in more than a dozen states hit by major cyberattacks" (Dec 10, 2026, 01:46 UTC)](https://www.washingtonpost.com/business/2026/12/09/unemployment-sites-multiple-states-blocked-by-major-cyberattacks/). Used for: the 17 and 7 figures from a slide shown on a call between state workforce agencies and the Labor Department.
+3. [BleepingComputer, "Texas, Maryland confirm cyber incidents as unemployment sites go dark" (Dec 10, 2026, 08:01 UTC)](https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/). Used for: the Texas Workforce Commission statement on a "cyber incident," its work with the Texas Cyber Command, the Governor's Office and the Texas Department of Information Resources, and continuing payments; what the statement did not address.
+4. [BleepingComputer, "Texas Workforce Commission down for days amid account hijack reports" (Dec 8, 2026, 19:34 UTC)](https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/). Used for: the emergency maintenance notice and the five systems; user reports of takeovers, including one user's account of a changed email, bank account, PIN and authenticator app; access method unknown; the Texas phone lines; Texas takeovers in 2020 and the 2024 PIN reset.
+5. [Governor Wes Moore on X (Dec 10, 2026, 01:14 UTC)](https://x.com/GovWesMoore/status/2130833378412818864). Used for: the confirmation that multiple states, including Maryland, are managing outages in their unemployment insurance systems.
+6. [CBS News Baltimore, "Maryland unemployment portal taken offline in response to cybersecurity incident" (Dec 10, 2026, 04:12 UTC)](https://www.cbsnews.com/baltimore/news/maryland-unemployment-portal-taken-offline-in-response-to-cybersecurity-incident/). Used for: the Maryland Department of Labor statement and its joint investigation with the Department of Information Technology.
+7. [Milwaukee Journal Sentinel, "Wisconsin takes unemployment portal offline in light of AI threats" (Dec 10, 2026)](https://eu.jsonline.com/story/news/politics/2026/12/09/wisconsin-takes-unemployment-portal-offline-in-light-of-ai-cyberattack-threats/93169439007/). Used for: the Wisconsin governor's spokesperson's statement; claims still processed and paid; phone claims; no statement on whether Wisconsin was directly affected.
+8. [USA TODAY, "Unemployment portals offline in at least 8 states; feds launch criminal probe" (Dec 10, 2026, 04:19 UTC)](https://www.usatoday.com/story/money/2026/12/09/unemployment-portals-offline-in-at-least-8-states-feds-launch-criminal-probe/93169248007/). Used for: the Labor Department's email confirming an open criminal investigation and its referral to the inspector general.
+9. [Business Insider, "State Unemployment Systems Go Offline As Officials Probe Cyberattack" (Dec 10, 2026, 06:00 UTC)](https://www.businessinsider.com/unemployment-systems-cyberattack-states-offline-2026-12). Used for: the Labor Department not confirming that one unified attack was behind every state's outage.
+10. [CBS News, "Suspected AI cyberattacks hit multiple state unemployment websites" (Dec 10, 2026, 09:21 UTC)](https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/). Used for: the Dec 4 start; Maryland's BEACON notice; still unclear who is behind it or whether it is coordinated.
+11. [CISA, "Defending Against Malicious Use of Agentic Offensive Frameworks" (Nov 30, 2026, revised Dec 8, 2026)](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks). Used for: background only; AI-driven attack tools raising speed and scale without new techniques; incidents across state and local governments; phishing-resistant sign-in and burst monitoring. Not linked by any official to these attacks.
+12. [US Department of Labor, "Report Unemployment Identity Fraud"](https://www.dol.gov/agencies/eta/UIIDtheft). Used for: the definition of claim hijacking; warning signs; reporting steps; the state directory; the warning never to send personal information in reply to messages.
+13. [IRS, "Identity theft and unemployment benefits" (last reviewed Oct 31, 2026)](https://www.irs.gov/identity-theft-fraud-scams/identity-theft-and-unemployment-benefits). Used for: 1099-G forms for benefits never received; reporting only income received; employer notices; business identity theft; fake unemployment sites sent by text and email.
+14. [CNBC, "Unemployment insurance websites down in several U.S. states after suspected cyberattack" (Dec 10, 2026, 05:02 UTC)](https://www.cnbc.com/2026/12/10/unemployment-insurance-websites-down-in-several-us-states-after-suspected-cyberattack.html). Used for: the Maryland Department of Labor spokesperson's email; CISA, the FBI and the Labor Department not responding to requests for comment.
+15. [Wisconsin Department of Workforce Development, "Unemployment Benefits for Claimants" (checked Dec 10, 2026, 13:20 UTC)](https://dwd.wisconsin.gov/uiben/). Used for: the official notice that the claimant portal is down, and the help center numbers.
+
+### Research and inspiration
+
+- [WBAL-TV, "Maryland's unemployment portal goes offline in nationwide cyberattack" (Dec 10, 2026)](https://www.wbaltv.com/article/maryland-beacon-unemployment-portal-offline-cyberattack/74662513). Maryland's phone lines and the in-person kiosk limits.
+- [WISN 12, "Wisconsin disables unemployment claims website after cyberattack targets 17 states" (Dec 10, 2026)](https://www.wisn.com/article/wisconsin-unemployment-website-disabled-cyberattack/74658659). The Wisconsin statement.
+- [Civic Media, "Wisconsin takes unemployment portal offline amid nationwide cyberattacks" (Dec 10, 2026)](https://civicmedia.us/news/2026/12/09/wisconsin-takes-unemployment-portal-offline-amid-nationwide-cyberattacks-wisconsin-temporarily-shut-down-its-online-unemployment-insurance-portal-wednesday-following-repor). Wisconsin claim volumes and filing deadlines.
+- [KPRC Click2Houston, "Texas unemployment services disrupted amid nationwide cyberattacks: What to know" (Dec 10, 2026)](https://www.click2houston.com/news/texas/2026/12/10/texas-unemployment-services-disrupted-amid-nationwide-cyberattacks-what-to-know/). Texas phone services.
+- [KHOU 11, "Unable to access your Texas unemployment benefits online?" (Dec 10, 2026)](https://www.khou.com/article/news/local/texas-unemployment-benefits-website-down-how-to-access-benefits/285-2feb8a38-75ce-4cdd-bac9-b08654ac88df). Claimant reports before the agency's statement.
+- [Intelligent CISO, "Maryland takes unemployment insurance system offline following cybersecurity incident" (Dec 10, 2026)](https://www.intelligentciso.com/2026/12/10/maryland-takes-unemployment-insurance-system-offline-following-cybersecurity-incident/). What BEACON handles for employers.
+- [Newsweek, "Unemployment Systems Attacked Across 17 States" (Dec 10, 2026)](https://www.newsweek.com/unemployment-systems-attacked-across-17-states-cyberattack-artificial-intelligence-12811300). Wisconsin phone lines.
+- [AHA News, "CISA issues alert on defending against malicious use of agentic frameworks using AI" (Dec 1, 2026)](https://www.aha.org/news/headline/2026-12-01-cisa-issues-alert-defending-against-malicious-use-agentic-frameworks-using-ai). Sector summary of the CISA alert.
+- [Maryland Department of Labor](https://www.labor.maryland.gov/). The home page notice that BEACON is temporarily unavailable.
+- [US Department of Justice, National Center for Disaster Fraud](https://www.justice.gov/disaster-fraud). Federal reporting channel.
+- [US Department of Labor Office of Inspector General, Hotline](https://www.oig.dol.gov/hotline.htm). Federal reporting channel.
+- [USA.gov, credit freeze](https://www.usa.gov/credit-freeze). Freeze steps.
+
+## Corrections log
+
+| Date | Change | Reason |
+| --- | --- | --- |
+| Dec 10, 2026 | Page created for breaking long-form IA-040. | Initial publication |
+
+## About this page
+
+This companion page is the source of truth for Intelligence Adjacent episode IA-040. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with any agency or outlet named here.
+
+Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal or tax advice.

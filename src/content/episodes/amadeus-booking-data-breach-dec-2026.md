@@ -1,5 +1,5 @@
 ---
-title: "Someone read airline bookings at Amadeus for three years, and more than a dozen airlines are still counting"
+title: "Japan's airport outage wasn't a cyberattack. The bigger story is a three-year booking breach"
 date: 2026-12-10
 slug: amadeus-booking-data-breach-dec-2026
 summary: "Amadeus, which runs reservations and check-in for hundreds of airlines, told carriers in October 2026 that an unauthorized party had read booking data in its systems, with traces of access from Aug 10, 2023 to Sep 23, 2026. Japan Airlines, ANA, Cathay Pacific and Finnair confirmed counts in their own notices; SAS, Norwegian and Widerøe, Thai Airways and Singapore Airlines figures are reported from their filings. Amadeus has not published a total. The Dec 9, 2026 outage that canceled flights in Japan is a separate event: Amadeus and JAL say it was a configuration change, not a cyberattack, and no source links the two."

@@ -3,7 +3,7 @@ title: "Attacks on state unemployment systems: what Texas, Maryland and Wisconsi
 date: 2026-12-10
 slug: state-unemployment-systems-attacks-dec-2026
 summary: "Unemployment portals went offline in several US states in early December 2026. Texas calls it a cyber incident, Maryland a cybersecurity incident, Wisconsin took its portal offline as a precaution, and the US Department of Labor has an open criminal investigation. One unnamed official told the AP that AI attacks hit at least 17 states since Dec 4, with claims filed in dead people's names and claimants' email and bank details changed; no agency has confirmed the count or the AI label. Claimants should use phone lines while portals are down, then check the email, bank account and sign-in method on their account."
-youtube: ""
+youtube: "https://youtu.be/4y3cc9599hc"
 tags:
   - unemployment-insurance
   - account-takeover

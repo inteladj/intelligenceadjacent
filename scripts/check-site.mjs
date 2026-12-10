@@ -52,6 +52,68 @@ function zoneLeak(text) {
   return '';
 }
 
+// Exception: one state name in the IA-040 story is allowed only for the IA-040 notes page
+// (slug state-unemployment-systems-attacks-dec-2026), as a news fact approved by the owner on Dec 10, 2026.
+// It also covers the copies of that page's own title, summary and tags that the site generates on
+// listing pages (home, episodes index with its tag filter, RSS, corrections). Only that one pattern
+// is skipped, and only inside those files or inside markup blocks that link to that slug.
+// Every other timezone or place pattern still applies everywhere, including on that page.
+const texasNewsFactSlug = 'state-unemployment-systems-attacks-dec-2026';
+const texasPattern = new RegExp('\\b' + phrase('Tex', 'as') + '\\b', 'i');
+
+function isTexasNewsFactPage(relative) {
+  const normalized = relative.split(path.sep).join('/');
+  return (
+    normalized === `src/content/episodes/${texasNewsFactSlug}.md` ||
+    normalized === `dist/episodes/${texasNewsFactSlug}/index.html`
+  );
+}
+
+function maskTexasInSlugBlocks(text) {
+  const block = new RegExp(
+    `<(article|div|item|tr)\\b[^>]*>(?:(?!<\\1\\b)[\\s\\S])*?/episodes/${texasNewsFactSlug}/[\\s\\S]*?</\\1>`,
+    'g',
+  );
+  const maskWord = (chunk) => chunk.replace(new RegExp(texasPattern.source, 'gi'), '');
+  // Tag filter buttons on the episodes index, only if every card carrying that tag is this episode's card.
+  // Decided on the original text, before the word is masked inside the card.
+  const cards = [...text.matchAll(/<div data-tags="([^"]*)">([\s\S]*?)<\/article>/g)];
+  const tagged = cards.filter((card) =>
+    card[1].split(/\s+/).some((tag) => new RegExp('^' + texasPattern.source + '$', 'i').test(tag)),
+  );
+  let masked = text.replace(block, maskWord);
+  const onlyThisEpisode =
+    tagged.length > 0 && tagged.every((card) => card[2].includes(`/episodes/${texasNewsFactSlug}/`));
+  if (onlyThisEpisode) {
+    masked = masked.replace(
+      new RegExp(
+        '<button type="button" class="filter-button" data-filter="' +
+          phrase('tex', 'as') +
+          '" id="' +
+          phrase('tex', 'as') +
+          '" aria-pressed="false">\\s*' +
+          phrase('tex', 'as') +
+          '\\s*<\\/button>',
+        'g',
+      ),
+      '',
+    );
+  }
+  return masked;
+}
+
+function zoneLeakForFile(text, relative) {
+  if (isTexasNewsFactPage(relative)) {
+    for (const pattern of zonePatterns) {
+      if (pattern.source === texasPattern.source) continue;
+      const match = text.match(pattern);
+      if (match) return match[0];
+    }
+    return '';
+  }
+  return zoneLeak(maskTexasInSlugBlocks(text));
+}
+
 function walk(dir, skip = new Set()) {
   if (!fs.existsSync(dir)) return [];
   const files = [];
@@ -92,7 +154,7 @@ for (const file of sourceFiles) {
   if (text.includes(emDash)) {
     fail(`${relative} contains an em dash`);
   }
-  const zone = zoneLeak(text);
+  const zone = zoneLeakForFile(text, relative);
   if (zone) fail(`${relative} has a timezone or place hint (${zone})`);
 }
 
@@ -143,7 +205,7 @@ for (const file of builtText) {
   }
   if (text.includes(emDash)) fail(`${relative} contains an em dash`);
   if (!file.endsWith('.js')) {
-    const zone = zoneLeak(text);
+    const zone = zoneLeakForFile(text, relative);
     if (zone) fail(`${relative} has a timezone or place hint (${zone})`);
   }
   const scripts = [...text.matchAll(/<script\b[^>]*\ssrc=["']([^"']+)["']/gi)].map((match) => match[1]);

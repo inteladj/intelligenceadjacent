@@ -175,7 +175,7 @@ These apply to state workforce agencies and anyone running a benefits or payment
 
 Unemployment systems have been a fraud target for years. Texas reported 233 account takeovers with changed bank details in August 2020, and asked users to reset their PINs after suspicious activity in July 2024 (source 4). What is new here, if the official's account holds, is the number of states hit in the same few days.
 
-That speed fits a pattern CISA warned about on Nov 30, 2026: attackers using AI tools to reach more organizations faster, including state and local governments (source 11). Fitting a pattern is not evidence. No agency has said AI was used here, or how.
+That speed fits a pattern CISA warned about on Nov 30, 2026: attackers using AI tools to reach more organizations faster, including state and local governments (source 11). Security vendors report the same trend in their own case counts. On Dec 10, 2026, Axios reported that CrowdStrike observed roughly 600 AI-assisted intrusions in October and November, that Palo Alto Networks Unit 42 has identified more than 700 organizations targeted by autonomous AI hacking tools since September, and that Sophos says such attacks now make up the majority of its caseload (source 16). Those counts cover many kinds of victims and say nothing about these state systems. Fitting a pattern is not evidence. No agency has said AI was used here, or how.
 
 The lesson for agencies: the account is the target, so the controls that matter are on account changes, not only on the network. The lesson for claimants: the moment your portal returns, check the details that route your money. We will add a dated addendum if the Labor Department, CISA or a state publishes the entry point, the list of states, or the number of people affected.
 
@@ -210,6 +210,7 @@ The lesson for agencies: the account is the target, so the controls that matter 
 13. [IRS, "Identity theft and unemployment benefits" (last reviewed Oct 31, 2026)](https://www.irs.gov/identity-theft-fraud-scams/identity-theft-and-unemployment-benefits). Used for: 1099-G forms for benefits never received; reporting only income received; employer notices; business identity theft; fake unemployment sites sent by text and email.
 14. [CNBC, "Unemployment insurance websites down in several U.S. states after suspected cyberattack" (Dec 10, 2026, 05:02 UTC)](https://www.cnbc.com/2026/12/10/unemployment-insurance-websites-down-in-several-us-states-after-suspected-cyberattack.html). Used for: the Maryland Department of Labor spokesperson's email; CISA, the FBI and the Labor Department not responding to requests for comment.
 15. [Wisconsin Department of Workforce Development, "Unemployment Benefits for Claimants" (checked Dec 10, 2026, 13:20 UTC)](https://dwd.wisconsin.gov/uiben/). Used for: the official notice that the claimant portal is down, and the help center numbers.
+16. [Axios, "Scoop: Hidden AI hacking wave hits thousands" (Dec 10, 2026)](https://www.axios.com/2026/12/10/ai-hacking-wave-thousands-cyberattacks). Used for: background only; security vendors' counts of AI-assisted intrusions (CrowdStrike, Palo Alto Networks Unit 42, Sophos). The report does not mention the unemployment attacks.
 
 ### Research and inspiration
 

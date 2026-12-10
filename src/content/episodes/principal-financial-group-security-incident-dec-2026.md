@@ -16,7 +16,7 @@ severity: Medium
 status: under investigation
 episode: "IA-020"
 pillar: Breaches and incidents
-updated: 2026-12-06
+updated: 2026-12-10
 draft: false
 corrections:
   - date: 2026-12-06
@@ -73,6 +73,7 @@ The company's wording is "suspicious activity" and a protective shutdown. Bleepi
 | Dec 6, 2026, 19:03 | CyberSIXT reports the home-page notice and the open questions. | CyberSIXT |
 | Dec 6, 2026, 21:29 | Our check: the notice names suspicious activity, says it is contained, and says systems are coming back. | Our check of principal.com |
 | Dec 6, 2026, 21:52 | Our re-check: homepage notice and BleepingComputer unchanged; /systemdown still says access is temporarily unavailable. | Our check |
+| Dec 8, 2026 | Time of day not published. Service update page: experts assisting; no confirmed date for full restoration. | Principal service update page |
 
 
 A re-check at 21:52 UTC on Dec 6 found the home-page notice unchanged, and the BleepingComputer article still carries the same statement with no update. A separate page at [principal.com/systemdown](https://www.principal.com/systemdown) still says account access is temporarily unavailable and lists a company phone number. That is consistent with the company saying systems are still being restored. We found no group claim of responsibility and no new regulator filing.
@@ -169,6 +170,8 @@ The home-page notice moved from "system disruption" on Dec 4 to "suspicious acti
 
 The lesson for everyone is the same: confirm unusual requests through a channel you already trust. We will add an addendum here if the company names the type of incident, confirms or rules out data theft, or if a credible claim or regulator filing appears.
 
+> **Update Dec 8, 2026 (Principal service update):** Principal's service update page, marked "Last updated: December 8, 2026," says: "We are continuing to investigate with the help of leading cybersecurity experts." It says: "Retirement savings are secure and remain invested." On timing, it says: "We do not yet have a confirmed date for full restoration." On customer data, it says: "As we determine that personal information was affected, we will contact individuals directly." It also says: "We do not have additional details to share about the nature of the activity at this time." The page still does not say what type of incident it was or whether any data was taken. It is too soon to judge. We will revisit this as a full formal breakdown once more details are in, because it is definitely going to be something interesting. ([Principal service update](https://www.principal.com/service-update))
+
 ## Free tools, trainings, and runbooks
 
 - [CISA, Recognize and report phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing). Spotting phishing, and confirming a message through another channel.
@@ -196,6 +199,7 @@ The lesson for everyone is the same: confirm unusual requests through a channel 
 9. [CISA, Recognize and report phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing). Used for: confirming a suspicious message through a separate channel, not through its own links or numbers.
 10. [FTC, ReportFraud](https://reportfraud.ftc.gov). Used for: where US consumers can report scam messages.
 11. [IdentityTheft.gov, What to do right away](https://www.identitytheft.gov/Info-Lost-or-Stolen). Used for: recovery steps if personal information is later confirmed exposed (general guidance, not a statement that it was).
+12. [Principal Financial Group, service update (marked "Last updated: December 8, 2026"; read Dec 10, 2026, 14:29 UTC)](https://www.principal.com/service-update). Used for: the Dec 8, 2026 service update addendum: investigating "with the help of leading cybersecurity experts"; "Retirement savings are secure and remain invested"; "We do not yet have a confirmed date for full restoration"; "As we determine that personal information was affected, we will contact individuals directly"; "We do not have additional details to share about the nature of the activity at this time."
 
 ### Research and inspiration
 
@@ -228,4 +232,4 @@ The lesson for everyone is the same: confirm unusual requests through a channel 
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-020. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Update Dec 8, 2026 (Principal service update): added a dated addendum on Principal's service update page (marked "Last updated: December 8, 2026"): outside cybersecurity experts are assisting, retirement savings are secure and remain invested, there is no confirmed date for full restoration, and individuals will be contacted directly if personal information is determined to be affected; the company still has not said what type of incident it was or whether data was taken. Checked against the service update page on Dec 10, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

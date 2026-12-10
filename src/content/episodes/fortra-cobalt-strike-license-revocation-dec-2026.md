@@ -16,7 +16,7 @@ severity: Medium
 status: under investigation
 episode: "IA-031"
 pillar: Breaches and incidents
-updated: 2026-12-09
+updated: 2026-12-10
 draft: false
 corrections:
   - date: 2026-12-08
@@ -71,6 +71,7 @@ The status page then went quiet on detail for a week. Its next substantive updat
 | Dec 8, 2026, 12:58 | Status page: "no significant change"; the next update is promised by 14:00 UTC. | Fortra status page |
 | Dec 8, 2026, 21:03 | Status page: the downloads server is being brought back online; new license keys are being distributed. | Fortra status page |
 | Dec 8, 2026, 21:55 | Status page: "Cobalt Strike download server is back online"; new license keys are being distributed to all customers. | Fortra status page |
+| Dec 9, 2026 | Time of day not published. Dark Reading quotes a Fortra spokesperson: a cyberattack with an AI assisted component. | Dark Reading (Fortra spokesperson) |
 
 Where no time of day is published, we do not invent one. The Nov 29, Dec 4 and Dec 5 rows come from one secondary source reading Fortra's other status pages (source 7), so treat them as reported, not confirmed by us.
 
@@ -170,6 +171,8 @@ We will add an addendum here if Fortra publishes a root cause, says what was acc
 
 > **Update Dec 9, 2026:** Fortra's status page posted an update at 21:55 UTC on Dec 8, 2026: "Cobalt Strike download server is back online. We are in the process of distributing new license keys to all Cobalt Strike customers. Once customers receive their new license key, download Cobalt Strike 4.13.1 and discontinue use of the old version." An earlier update at 21:03 UTC on Dec 8, 2026 said the downloads server was "in the process of being brought back online." The incident is still marked "Investigating," and the status page still does not give a root cause or say what was accessed. The earlier lines on this page that say the download service is still offline describe the status before 21:55 UTC on Dec 8, 2026. ([Fortra status page](https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974))
 
+> **Update Dec 9, 2026 (Dark Reading):** In an article published at 21:14 UTC on Dec 9, 2026, Dark Reading reports: "Today, a Fortra spokesperson tells Dark Reading that 'the event was a cyberattack that Fortra identified as having an AI assisted component.'" Dark Reading adds that "The company maintains that, at this time, there is no evidence of customer information being compromised. The company also asserts that Cobalt Strike download packages were not affected." It says "As of now, the Cobalt Strike download server is back online," and that "Fortra also tells Dark Reading additional security controls were added in version 4.13.1." It adds: "Fortra expects new licenses to be distributed to all customers by the end of the week." Dark Reading also says "Fortra has not said at this time exactly where the AI component came into play." Fortra did not give a time of day for the statement. ([Dark Reading](https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack))
+
 ## Free tools, trainings, and runbooks
 
 - [Fortra status page](https://status.fortra.com/). Fortra's own record for the Cobalt Strike, Brand Protection, and email product incidents.
@@ -200,6 +203,7 @@ We will add an addendum here if Fortra publishes a root cause, says what was acc
 11. [Fortra, Cobalt Strike product page](https://www.fortra.com/products/cobalt-strike). Used for: Fortra's own description (software for adversary simulations and red team operations; Beacon post-exploitation payload).
 
 12. [Fortra status page, "Important Update Regarding Fortra Cobalt Strike" (opened Nov 30, 2026, 15:38 UTC; updates through Dec 8, 2026, 21:55 UTC; read Dec 9, 2026)](https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974). Used for: the Dec 9, 2026 addendum: the Dec 8, 2026, 21:55 UTC update that the Cobalt Strike download server is back online and that new license keys are being distributed to all Cobalt Strike customers, and the 21:03 UTC update that the downloads server was being brought back online.
+13. [Dark Reading, "Fortra Confirms Cobalt Strike Disruption Was a Cyberattack" (Alexander Culafi, published 21:14 UTC, Dec 9, 2026)](https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack). Used for: the Dec 9, 2026 Dark Reading addendum: a Fortra spokesperson saying "the event was a cyberattack that Fortra identified as having an AI assisted component"; no evidence of customer information being compromised; download packages not affected; the download server back online; additional security controls in 4.13.1; new licenses expected to be distributed to all customers by the end of the week; Fortra has not said where the AI component came into play.
 
 ### Research and inspiration
 
@@ -226,4 +230,4 @@ We will add an addendum here if Fortra publishes a root cause, says what was acc
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-031. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Update Dec 9, 2026: added a dated addendum that Fortra's status page says the Cobalt Strike download server is back online as of 21:55 UTC on Dec 8, 2026, and that new license keys are being distributed to all Cobalt Strike customers, checked against the Fortra status page on Dec 9, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Update Dec 9, 2026: added a dated addendum that Fortra's status page says the Cobalt Strike download server is back online as of 21:55 UTC on Dec 8, 2026, and that new license keys are being distributed to all Cobalt Strike customers, checked against the Fortra status page on Dec 9, 2026. Update Dec 9, 2026 (Dark Reading): added a dated addendum that a Fortra spokesperson told Dark Reading the event was a cyberattack with an AI assisted component, with no evidence of customer information being compromised, the download server back online and new licenses expected by the end of the week, checked against the Dark Reading article (published 21:14 UTC, Dec 9, 2026). Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

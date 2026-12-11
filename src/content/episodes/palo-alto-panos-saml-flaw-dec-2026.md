@@ -65,7 +65,7 @@ The short version: Palo Alto Networks published the advisory on Dec 9, 2026, and
 | Dec 10, 2026, 10:52 | heise online reports attacks on the flaw and says their extent is not known. | heise online |
 | Dec 10, 2026, 14:54 | NHS England's cyber team publishes alert CC-4916 and assesses further exploitation as likely. | NHS England Digital |
 | Dec 10, 2026 | Time of day not published. The company updates the advisory: fixed build 11.1.6-h43 is released. | Palo Alto Networks |
-| Dec 10, 2026 | Time of day not published. The company updates its mitigations to clarify that SSL decryption is needed for the Threat IDs only on SAML traffic to a management interface. | Palo Alto Networks |
+| Dec 10, 2026 | Time of day not published. Advisory clarifies Threat IDs need SSL decryption only for management-interface SAML. | Palo Alto Networks |
 | Dec 10, 2026 | Time of day not published. CISA adds CVE-2026-0342 to KEV, catalog 2026.12.10, due Dec 24, 2026. | CISA |
 | Dec 10, 2026, 17:25 | Our check: the KEV feed for catalog 2026.12.10, released at this time, lists CVE-2026-0342. | Our check of CISA's feed |
 | Dec 16, 2026 | Time of day not published. Expected date for several remaining fixed builds, per the advisory. | Palo Alto Networks |

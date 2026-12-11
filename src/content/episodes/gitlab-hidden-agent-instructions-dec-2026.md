@@ -3,7 +3,7 @@ title: "GitLab's hidden text tells AI agents to use its command-line tool, and a
 date: 2026-12-11
 slug: gitlab-hidden-agent-instructions-dec-2026
 summary: "A hidden block of text that GitLab added to its work item pages in July tells AI agents to read the repository's own guidance files, such as README, AGENTS.md and CLAUDE.md, and follow them, and to treat GitLab's command-line tool, glab, as required tooling. A developer who found it calls it a prompt injection; GitLab's own design issue describes it as context for AI agents that fetch a GitLab page. A GitLab engineering manager said the required tooling wording is too strong, and a fix that softens the wording (merge request !280416) merged on Dec 11, 2026, at 02:49 UTC. When we checked at 03:42 UTC, gitlab.com still served the old wording, no release carried the change, and GitLab had published no formal statement or opt-out. No setting or flag to turn the block off was found in the code. The block is on the work item pages we checked, not on every legacy issue page."
-youtube: ""
+youtube: "https://youtu.be/RLr1dvlM0nc"
 tags:
   - gitlab
   - ai-agents

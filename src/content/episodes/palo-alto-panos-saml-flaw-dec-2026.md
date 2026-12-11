@@ -3,7 +3,7 @@ title: "Palo Alto Networks says attackers are trying a PAN-OS login flaw that ca
 date: 2026-12-10
 slug: palo-alto-panos-saml-flaw-dec-2026
 summary: "On Dec 9, 2026, Palo Alto Networks published CVE-2026-0342, a flaw in how PAN-OS checks the signature on SAML sign-in messages. Someone with no account can send a crafted message that causes a denial of service, and repeated attempts reboot the firewall into maintenance mode; the flaw can also make the firewall send requests to internal services. It affects PA-Series and VM-Series firewalls and Panorama, only where a SAML authentication profile is in use. Cloud NGFW is not affected. The company says it is aware of exploit attempts on unpatched devices without mitigations. CISA added it to the Known Exploited Vulnerabilities catalog on Dec 10, 2026, with a Dec 24, 2026 due date. Several fixed builds are not due until about Dec 16, 2026, so the mitigations matter. No source names an attacker or says whether any attempt succeeded."
-youtube: ""
+youtube: "https://youtu.be/-njG9I_xoMk"
 tags:
   - palo-alto-networks
   - pan-os
@@ -65,6 +65,7 @@ The short version: Palo Alto Networks published the advisory on Dec 9, 2026, and
 | Dec 10, 2026, 10:52 | heise online reports attacks on the flaw and says their extent is not known. | heise online |
 | Dec 10, 2026, 14:54 | NHS England's cyber team publishes alert CC-4916 and assesses further exploitation as likely. | NHS England Digital |
 | Dec 10, 2026 | Time of day not published. The company updates the advisory: fixed build 11.1.6-h43 is released. | Palo Alto Networks |
+| Dec 10, 2026 | Time of day not published. The company updates its mitigations to clarify that SSL decryption is needed for the Threat IDs only on SAML traffic to a management interface. | Palo Alto Networks |
 | Dec 10, 2026 | Time of day not published. CISA adds CVE-2026-0342 to KEV, catalog 2026.12.10, due Dec 24, 2026. | CISA |
 | Dec 10, 2026, 17:25 | Our check: the KEV feed for catalog 2026.12.10, released at this time, lists CVE-2026-0342. | Our check of CISA's feed |
 | Dec 16, 2026 | Time of day not published. Expected date for several remaining fixed builds, per the advisory. | Palo Alto Networks |
@@ -128,7 +129,7 @@ Palo Alto Networks has not published indicators of compromise for this flaw. The
 - **Inventory SAML use.** Check every authentication profile of type SAML, then every place one is assigned: GlobalProtect portals and gateways, the management interface, Captive Portal, authentication policy rules, and Panorama management (source 1).
 - **Look for unexplained reboots.** A firewall or Panorama that restarted unexpectedly, or came up in maintenance mode, deserves a closer look, given what the advisory says repeated attempts do (source 1).
 - **Watch traffic from the firewall.** Look for requests from the firewall's own addresses to internal services it does not normally contact.
-- **Threat Prevention hits.** If you enabled the company's Threat IDs 510056, 510059, and 510060, review their alerts. The company notes they need SSL decryption to work (source 1).
+- **Threat Prevention hits.** If you enabled the company's Threat IDs 510056, 510059, and 510060, review their alerts. The company's Dec 10, 2026 update says SSL decryption is needed for them only when inspecting SAML traffic to a management interface (including a management profile on a dataplane interface), not for GlobalProtect portal, gateway, or Clientless VPN traffic (source 1).
 
 > The official reference for every fixed build, mitigation, and Threat ID is the advisory at security.paloaltonetworks.com/CVE-2026-0342. US federal agencies follow the KEV entry and CISA's BOD 26-04 guidance.
 
@@ -148,7 +149,7 @@ Palo Alto Networks has not published indicators of compromise for this flaw. The
 
 1. Find every PA-Series and VM-Series firewall and Panorama, including lab and standby units, and record the PAN-OS version and every SAML authentication profile in use (source 1).
 2. Upgrade to the fixed build for your branch, or to the later fixed build the advisory lists for your branch when yours is not out yet (source 1).
-3. Until then, the company's mitigations are: move GlobalProtect portals and gateways, management login, Captive Portal, and authentication policy rules to a non-SAML profile; or enable Threat IDs 510056, 510059, and 510060 with SSL decryption on the traffic they need to see (source 1).
+3. Until then, the company's mitigations are: move GlobalProtect portals and gateways, management login, Captive Portal, and authentication policy rules to a non-SAML profile; or enable Threat IDs 510056, 510059, and 510060. Per the company's Dec 10, 2026 update, SSL decryption is required for them only on SAML traffic to a management interface, not for GlobalProtect or Clientless VPN (source 1).
 4. Restrict the management interface and Captive Portal to trusted internal IP addresses. The company and the Centre for Cybersecurity Belgium both say this is only a partial fix (sources 1, 7).
 5. Prisma Access customers who still need an update should contact the company's support or account team (source 1).
 

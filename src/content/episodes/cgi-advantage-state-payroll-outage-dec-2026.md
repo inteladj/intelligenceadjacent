@@ -3,7 +3,7 @@ title: "At least 7 states, one vendor: CGI believes it found the entry point but
 date: 2026-12-10
 slug: cgi-advantage-state-payroll-outage-dec-2026
 summary: "CGI, the IT vendor behind the Advantage finance and payroll system, says it detected suspicious activity on Dec 8, 2026 on a server supporting its hosted Advantage environment, where an unauthorized actor was attempting to gain access to Advantage databases. It took every hosted Advantage environment offline as a precaution and says it has no evidence that client data was exfiltrated. It also says it believes it has identified the initial point of entry, but has not said what that was. At least seven states (Illinois, Arizona, Iowa, Colorado, Maine, Utah, and Wyoming) have reported outages or payment disruptions tied to the shutdown, and Illinois also names Michigan. Illinois says restoration is underway. No source has named who was behind it, and nothing confirms a data breach or ransomware."
-youtube: ""
+youtube: "https://youtu.be/odnx5KTNImk"
 tags:
   - cgi
   - cgi-advantage

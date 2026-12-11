@@ -2,7 +2,7 @@
 title: "5.7 million Payco users exposed: how the NHN Cloud breach reached a payment app"
 date: 2026-12-11
 slug: nhn-cloud-payco-breach-dec-2026
-summary: "NHN Payco says personal data on about 5.7 million individual members and about 360,000 merchant members left its servers on Dec 5, 2026, after an attack on the infrastructure service it uses. An NHN official ties the leak to the NHN Cloud breach that began with a GPU driver flaw in Gwangju. Logins, payment passwords and card data were not taken. The flaw, the full path and the attacker are not public."
+summary: "NHN Payco says personal data on about 5.7 million individual members and about 360,000 merchant members left its servers on Dec 5, 2026, after an attack on the infrastructure service it uses. An NHN official ties the leak to the NHN Cloud breach that began with a GPU driver flaw in Gwangju. Logins, payment passwords and card data were not taken. Other NHN Cloud customers have since disclosed leaks that Korean outlets tie to the same breach. The flaw, the full path, the total scope and the attacker are not public."
 youtube: "https://youtu.be/gehtNDzrE4I"
 tags:
   - nhn-payco
@@ -30,8 +30,8 @@ corrections:
 ## TL;DR
 
 - **What:** NHN Payco, which runs the Payco payment app in South Korea, says personal data on about 5.7 million individual members and about 360,000 merchant members left its servers on Dec 5, 2026. Its notice says the attack hit "the infrastructure service the company uses." An NHN official told Yonhap the leak happened as a result of the NHN Cloud breach, which NHN Cloud says began with vulnerabilities in some NVIDIA GPU drivers in its Gwangju region.
-- **Status:** Under investigation. The Financial Supervisory Service began an on-site inspection of NHN Payco on Dec 8, 2026. The science ministry is investigating NHN Cloud. Nobody has named the flaw, the full path, or the attacker.
-- **Do this now:** If you use Payco, expect convincing scam texts and calls that know your birth date and that you are a customer. Payco says it never asks for passwords, verification codes or account details by phone or text, and its notices about this leak contain no links. If you run workloads on NHN Cloud, search your logs for the two addresses under Detection. If you run GPU hosts anywhere, patch drivers and container toolkits on a deadline.
+- **Status:** Under investigation. The Financial Supervisory Service began an on-site inspection of NHN Payco on Dec 8, 2026. The science ministry is investigating NHN Cloud. Nobody has named the flaw, the full path, or the attacker. Since Dec 8, two other NHN Cloud customers have disclosed leaks that Korean outlets tie to the same breach: a shopping service run for SK Telecom, and Kia's online shop. No source gives a total across the provider's customers.
+- **Do this now:** If you use Payco, expect convincing scam texts and calls that know your birth date and that you are a customer. Payco says it never asks for passwords, verification codes or account details by phone or text, and its notices about this leak contain no links. If you run workloads on NHN Cloud, search your logs for the two addresses under Detection. If you use the Kia online shop or SK Telecom's T deal service, read the notice you received. If you run GPU hosts anywhere, patch drivers and container toolkits on a deadline.
 - **The contrast:** people assume a payment app breach means its app or login system was cracked. The record points one layer down, at the cloud it runs on, and a driver underneath that. Payco says logins, payment passwords and card data were not taken.
 
 | 5.7M | 360,000 | ~2,000 |
@@ -44,10 +44,11 @@ You may be affected if any of these are true:
 
 - You have a Payco account as an individual. Payco is sending text notices from Dec 8, 2026 and has a lookup page you can reach after logging in on its own site or app.
 - You accept payments through Payco as a merchant. Representative and settlement account details are in the merchant data.
-- You run servers, containers or storage on NHN Cloud. The company says it is checking whether customers other than Payco lost data, and that no impact is confirmed so far at two of its other Korean data centers.
+- You run servers, containers or storage on NHN Cloud. Other customers have since disclosed leaks that Korean outlets tie to the same breach, and the provider says it is still working out the scope. As of Dec 8, 2026, the company said no impact was confirmed at two of its other Korean data centers.
+- You have an account on the Kia online shop, or you used SK Telecom's T deal shopping service. Their operators have disclosed leaks (see What happened). Check the notice you received for the items that apply to you.
 - You run GPU servers or GPU containers on your own infrastructure. You are not named in this incident, but the stated entry point is a GPU driver flaw.
 
-You are probably unaffected if you have never used Payco and do not run workloads on NHN Cloud.
+You are probably unaffected if you have never used Payco, the Kia online shop or T deal, and do not run workloads on NHN Cloud.
 
 Not getting a text is not proof you are clear. Use the lookup on Payco's own site or app, typed in yourself, rather than a link in any message.
 
@@ -63,15 +64,27 @@ The link between the two companies rests on statements to reporters, not on Payc
 | --- | --- | --- |
 | Nov 25, 2026 | Time of day not published. NVIDIA updates its GPU display driver bulletin. No source ties it to this flaw. | NVIDIA; SBS (report) |
 | Nov 28, 2026, 20:25 | First intrusion attempt at NHN Cloud; same minute Payco gives for the attack on its provider. | NHN Cloud; NHN Payco |
+| Dec 4, 2026 | Time of day not published. Incross (SK Telecom's T deal) says unauthorized commands ran on a server Dec 4 and 5. | Incross, via Chosun Biz |
+| Dec 4, 2026, 09:54 | Outsiders reach the Kia online shop's servers through its cloud provider's equipment. Access ends Dec 5 at 10:36. | NHN Commerce notice to customers, as reported |
+| Dec 4, 2026, 10:16 | Kia online shop customer data is pulled from its database. It leaves between about 14:29 and 22:31. | NHN Commerce notice to customers, as reported |
 | Dec 5, 2026 | Time of day not published. NHN Cloud says it detected the breach. | Hankyoreh |
 | Dec 5, 2026, 05:00 | Payco customer data leaves its servers, from about 05:00 to about 09:00. | NHN Payco notice |
 | Dec 6, 2026 | Time of day not published. NHN Cloud posts its notice and reports to KISA. | NHN Cloud notice |
 | Dec 6, 2026, 07:00 | NHN Payco says it recognized the incident at about this time. | NHN Payco notice |
+| Dec 6, 2026, 13:09 | NHN Commerce says its cloud provider told it of the breach. | NHN Commerce notice to customers, as reported |
+| Dec 7, 2026 | Time of day not published. Incross says NHN Cloud told it of the breach; it reports to KISA the same day. | Incross, via Chosun Biz |
 | Dec 7, 2026, 08:25 | Science ministry says it received NHN Cloud's report and is investigating. | Newsis |
 | Dec 8, 2026 | Time of day not published. NHN Payco posts its notice and starts text notices. | NHN Payco notice |
 | Dec 8, 2026, 05:41 | Yonhap quotes an NHN official linking the Payco leak to the NHN Cloud breach. | Yonhap News |
 | Dec 8, 2026 | Time of day not published. Financial Supervisory Service begins an on-site inspection through Dec 14. | News1 via Financial News |
 | Dec 8, 2026, 11:17 | Hankyoreh reports the breach spread from Gwangju to the Pangyo data center. | Hankyoreh |
+| Dec 9, 2026, 00:15 | NHN Commerce confirms the Kia online shop data leak. | NHN Commerce notice to customers, as reported |
+| Dec 10, 2026, 00:57 | Korean press reports the Incross leak: internal customer identifiers and points records, scale not disclosed. | Chosun Biz |
+| Dec 11, 2026 | Time of day not published. NHN Commerce texts Kia shop customers. Two outlets say about 900,000; no official count. | NHN Commerce, via IT Chosun; Newsis; MoneyToday |
+
+**Other customers.** Since Dec 8, two more NHN Cloud customers have disclosed leaks that Korean outlets tie to the same breach. Incross, which runs SK Telecom's T deal shopping service, says that after NHN Cloud told it of the breach on Dec 7, it found unauthorized commands had run on one of its servers on Dec 4 and 5 and that data had left the company. The data was internal customer identifiers and points records (source 17). NHN Commerce, which runs the Kia online shop, told customers on Dec 11 that outsiders got in through its cloud provider's server operations equipment. Exposed were member and login IDs, names, CI, membership numbers, and vehicle data such as vehicle identification and plate numbers. Login passwords, resident registration numbers, bank and card numbers, phone numbers and addresses were not, per the notice (sources 18 and 19).
+
+Two cautions. The notice does not name NHN Cloud, so the tie to this breach is the press's reading and the timing. The 900,000 figure comes from Newsis and MoneyToday (source 20); IT Chosun and other outlets say the scale was not disclosed, so treat the number as reported, not confirmed. No source gives a total across NHN Cloud's customers. NHN told Newsway it is focused on working out the exact damage range (source 22). The Financial Supervisory Service has asked NHN Cloud's financial customers to check themselves and, as of Dec 11, had found no further damage there (source 21).
 
 ## What was taken, and what it means
 
@@ -146,6 +159,7 @@ grep -rE '84\.32\.70\.155|66\.165\.226\.43' /path/to/exported-logs/
 2. Treat any text or call that mentions the leak as suspect. Do not tap links, install apps, or read out codes. Hang up and call the official number yourself.
 3. Watch your Payco account and linked bank account for payments, top-ups or transfers you did not make, and report them to the help line.
 4. If you are among the about 2,000 people whose ID data was in the extra-items row, be extra careful with anyone claiming to be a bank, an investigator or a regulator.
+5. If you have a Kia online shop account, expect messages that mention your car or an order. Do not tap links in them. Use the contact details in the shop operator's own notice.
 
 ### Small business
 
@@ -156,7 +170,7 @@ grep -rE '84\.32\.70\.155|66\.165\.226\.43' /path/to/exported-logs/
 ### Enterprise
 
 1. Search flow, proxy, DNS and firewall logs for both addresses from Nov 28, 2026 on.
-2. Ask NHN Cloud which hosts, hypervisors and data centers your workloads shared, and what the "leaked permissions" were.
+2. Ask NHN Cloud which hosts, hypervisors and data centers your workloads shared, and what the "leaked permissions" were. Incross and NHN Commerce both say NHN Cloud told them of the breach, on Dec 7 and Dec 6, so ask whether you are on its notified list rather than waiting.
 3. Rotate long-lived API keys, service credentials and database passwords for NHN Cloud resources.
 4. Patch GPU drivers and container toolkits on a deadline, the way you patch browsers. Track them separately from operating system updates.
 5. Map your provider's providers: which cloud, which region, which data centers, and which shared management planes your critical vendors depend on.
@@ -166,11 +180,13 @@ grep -rE '84\.32\.70\.155|66\.165\.226\.43' /path/to/exported-logs/
 - **"Payco passwords and cards were stolen."** The company says login IDs, passwords, payment passwords and card data were not taken.
 - **"Every NVIDIA driver is compromised."** No flaw or driver version is named. Patch, but do not assume every GPU host is breached.
 - **"6 million people had their ID cards leaked."** Resident registration numbers and ID card images, encrypted, apply to about 2,000 people per the notice.
-- **"It's all of NHN Cloud."** No impact is confirmed so far at two of the company's other Korean data centers. Other customers are being checked.
+- **"Everything on NHN Cloud was hit."** Other customers have disclosed leaks, but no source gives a total. As of Dec 8, no impact was confirmed at two of the company's other Korean data centers, and as of Dec 11 the Financial Supervisory Service had found no damage at the provider's financial customers. Ask your provider rather than assume either way.
 
 ## Broader context and lessons learned
 
 A breach at a cloud provider is a breach at every customer who trusted it. Payco's users never chose NHN Cloud. They chose a payment app. The lesson is simple to say and hard to do: your data is only as safe as your provider's provider.
+
+By Dec 11 it was no longer one customer. A shopping service run for SK Telecom and the Kia online shop, whose operators the press says use the same cloud provider, have disclosed leaks that the press ties to the same breach. The pattern is the one the lesson predicts: people who never chose the cloud provider learn about the breach from a text.
 
 GPU infrastructure adds a newer layer to that old problem. Drivers and container toolkits often patch on their own schedule, separate from the operating system. If the reported patch gap holds, the window between a fix and an attack was days, not months.
 
@@ -210,6 +226,13 @@ Same group, separate incidents: Yonhap notes that NHN Dooray had a hacking incid
 15. [NVIDIA, "Security Bulletin: NVIDIA GPU Display Drivers - May 2026" (updated Nov 25, 2026)](https://nvidia.custhelp.com/app/answers/detail/a_id/5821/~/security-bulletin%3A-nvidia-gpu-display-drivers---may-2026). Used for: where to check driver patch levels. No source ties a listed CVE to this incident.
 16. [NVIDIA, "Security Bulletin: NVIDIA Container Toolkit - June 2026"](https://nvidia.custhelp.com/app/answers/detail/a_id/5850/~/security-bulletin%3A-nvidia-container-toolkit---june-2026). Used for: a container-to-host patch-check pointer. No source ties it to this incident.
 
+17. [Chosun Biz, "T deal customer data leaks in fallout from NHN Cloud breach" (Dec 10, 2026, 00:57 UTC)](https://biz.chosun.com/en/en-it/2026/12/10/MIHVK326MZEJTCIQUGTPMTDV2A/). Used for: Incross finding the hack after NHN Cloud told it of the breach on Dec 7; unauthorized commands on Dec 4 and 5; data leaving the company; the customer identifier and points records; KISA and privacy regulator reports; scale not disclosed.
+18. [IT Chosun, "NHN Cloud hack widens: damage reaches Kia through NHN Commerce" (Dec 11, 2026, 08:35 UTC; Korean)](https://it.chosun.com/news/articleView.html?idxno=3000000003219). Used for: the NHN Commerce customer notice, its times, the items exposed and not exposed, and that the scale was not disclosed.
+19. [eDaily, "NHN Cloud hack fallout: Kia online shop customer data also leaked" (Dec 11, 2026; Korean)](https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03929446645677536). Used for: a second outlet's reading of the same NHN Commerce notice and its statement that the scale was not disclosed.
+20. [Newsis, "NHN Cloud hack fallout: 900,000 Kia online shop customers' data leaked" (Dec 11, 2026, 09:37 UTC; Korean)](https://www.newsis.com/view/NISX20261211_0003906068) and [MoneyToday, "Personal information of 900,000 Kia Shop customers leaked in cyberattack" (Dec 11, 2026, 08:41 UTC)](https://www.mt.co.kr/en/industry/2026/12/11/2026121117270828822). Used for: the reported figure of about 900,000 customers, which the company's own notice does not give.
+21. [MTN, "Financial Supervisory Service checks NHN Cloud's financial customers" (Dec 11, 2026, 02:30 UTC; Korean)](https://news.mtn.co.kr/article/2026121110154998898). Used for: the regulator's check of the provider's financial customers and the finding of no further damage there so far.
+22. [Newsway, "NHN pushes cloud while the platform recovers: security incidents add pressure" (Dec 10, 2026, 05:15 UTC; Korean)](https://www.newsway.co.kr/news/view?ud=2026121010282907898). Used for: NHN saying it is focused on working out the exact damage range; a second outlet on the Incross leak.
+
 ### Research and inspiration
 
 - [Yonhap News Agency (English), urgent report on the Payco leak (Dec 8, 2026)](https://en.yna.co.kr/view/AEN20261208005300320). First English wire alert.
@@ -238,4 +261,4 @@ Same group, separate incidents: Yonhap notes that NHN Dooray had a hacking incid
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-029. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Sources were checked on Dec 8, 2026, and re-checked before publication. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Sources were checked on Dec 8, 2026, and re-checked on Dec 11, 2026, before publication. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

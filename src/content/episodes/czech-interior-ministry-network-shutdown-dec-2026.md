@@ -1,5 +1,5 @@
 ---
-title: "Czech ID cards and passports halted for a day: ministry cut its own network, no attacker named"
+title: "Czech Interior Ministry cut its whole network after a cyberattack, and the cause is unconfirmed"
 date: 2026-12-11
 slug: czech-interior-ministry-network-shutdown-dec-2026
 summary: "On Dec 10, 2026, the Czech Interior Ministry detected what it called a very serious and forceful cyberattack and disconnected all interconnected systems. The Citizen Portal, the Public Administration Portal and the eDoklady digital ID app went down, and on Dec 11 services that depend on the population register, ID card, travel document and driver's license systems were suspended for the day. The interior minister believes the quick disconnect prevented data theft, but forensics are ongoing and police, cyber authorities and intelligence services are investigating. The ministry says the cause and the originator are not confirmed, and officials gave no attack type. One Czech outlet reports, from one unnamed source, that the NemesIIS flaw (CVE-2026-142748) was used; that is not confirmed. A smaller attempted attack on the Citizen Portal on Nov 29, 2026 took the same three services offline for about two days."

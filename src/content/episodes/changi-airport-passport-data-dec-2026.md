@@ -3,7 +3,7 @@ title: "Changi Airport says hackers took passport details of about 1.7 million p
 date: 2026-12-10
 slug: changi-airport-passport-data-dec-2026
 summary: "Changi Airport Group (CAG) says attackers gained unauthorized access to one of its cloud-based computing environments, which hosts support systems, and that personal data tied to flight bookings, including passport information of about 1.7 million passengers, was exfiltrated. The incident was detected on Dec 6, 2026 and disclosed on Dec 10, 2026. CAG says no credit card or banking details were compromised and no critical airport systems were affected, and that flight operations are normal. CAG has not said when the affected passengers travelled through the airport or who was behind the attack, and it warns of phishing messages posing as airlines, airport operators or government agencies."
-youtube: ""
+youtube: "https://youtu.be/kIUPGi8V7lM"
 tags:
   - changi-airport
   - singapore

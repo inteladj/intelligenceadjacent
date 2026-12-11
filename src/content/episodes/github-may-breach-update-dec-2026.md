@@ -3,7 +3,7 @@ title: "GitHub's May breach was bigger: about 4,300 internal repositories copied
 date: 2026-12-11
 slug: github-may-breach-update-dec-2026
 summary: "GitHub's Dec 10, 2026 update on its May 2026 incident raises the count of internal repositories an attacker copied from about 3,800 to about 4,300. The attacker got in through a poisoned VS Code extension, Nx Console 18.95.0, which updated itself on an employee's laptop and stole the employee's GitHub CLI token. Workflows the attacker ran in 11 internal repositories printed stored secrets, and one copied repository held the key that signs GitHub Enterprise Server updates, which GitHub replaced in May. A third-party review found a limited amount of customer-provided information, in some cases names and business contact details, and affected enterprise customers were notified on Dec 10, 2026. GitHub says no data in customer enterprises, organizations or repositories was impacted and has not named the attacker. GitHub has not said how many customers were notified."
-youtube: ""
+youtube: "https://youtu.be/MSFR2jHYTTE"
 tags:
   - github
   - supply-chain

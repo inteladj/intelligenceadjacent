@@ -3,7 +3,7 @@ title: "A letter says the FBI jobs portal hack claimed by ShinyHunters exposed m
 date: 2026-12-10
 slug: fbi-hack-clearance-files-dec-2026
 summary: "A Dec 9, 2026 letter from Rep. Jamie Raskin, the top Democrat on the House Judiciary Committee, to FBI Director Kash Patel says the FBI told Congress that the September hack of its recruiting portal, claimed by ShinyHunters, compromised personal information on at least 100,000 people, including security clearance investigation materials on White House personnel, federal judges and congressional staff, and that the total will likely be significantly higher. The letter also says Patel told staff not to put anything in writing about a separate investigation into the NCIC crime database breach. The FBI later said in posts on X that it told Congress before the required deadline and did not hide anything."
-youtube: ""
+youtube: "https://youtu.be/xxovslpaKLI"
 tags:
   - fbi
   - data-breach

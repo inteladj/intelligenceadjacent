@@ -17,7 +17,7 @@ severity: High
 status: access closed Sep 23, 2026; disclosures continuing; no total published
 episode: "IA-048"
 pillar: Breaches and incidents
-updated: 2026-12-10
+updated: 2026-12-11
 draft: false
 corrections:
   - date: 2026-12-10
@@ -31,7 +31,7 @@ corrections:
 
 - **What:** Amadeus, a Spanish company whose passenger systems hundreds of airlines rent, told carriers from Oct 20, 2026 that an unauthorized party had accessed reservation data in its systems. Japan Airlines puts the traces of access between Aug 10, 2023 and Sep 23, 2026 (source 1). Norway's national security authority says the intruder had access "for at least three years" (source 6).
 - **How:** Cathay Pacific says Amadeus told it the party used "login credentials assigned to its system account" (source 3). Amadeus describes a vulnerability in "a travel booking display environment" (source 4). Whether those are the same issue has not been confirmed.
-- **Who:** at least 13 airlines are confirmed or reported affected. Four have published counts in their own notices; others were reported from filings to regulators. Amadeus has not given a total (source 4).
+- **Who:** at least 13 airlines are confirmed or reported affected. Four have published counts in their own notices; others were reported from filings to regulators or from regulator data cited by news outlets. Caribbean Airlines also confirmed on Nov 15, 2026 that it was affected (source 23). Amadeus has not given a total (source 4).
 - **Status:** Amadeus says the access is closed and it added monitoring. No card numbers or passwords were involved, the airlines say. No attacker has been named, and we do not guess.
 - **Do this now:** treat any message about a past or future booking with suspicion, even when it quotes real details; go to the airline's site or app yourself; use any new booking reference your airline issues.
 - **The contrast:** what people assume, the Dec 9 outage in Japan was a hack; what the record says, the outage was a configuration change by the company's own account, and the real exposure is a separate breach disclosed weeks earlier.
@@ -59,6 +59,8 @@ On Sep 21, 2026, Amadeus became aware of a potential vulnerability that "affecte
 
 The airline notices came weeks later. Korean Air and Asiana were told on Oct 20 and disclosed on Oct 23 (source 12). Japan Airlines was told on Oct 23 (source 1). Cathay Pacific was told on Oct 28 (source 3). European carriers followed in November (sources 7, 9, 10).
 
+Korean outlets added a detail on Nov 11, 2026. News1, citing data that Korea's privacy commission gave a lawmaker's office, reports that Amadeus blocked the account used for the access on Sep 23 but told Korean Air only on Oct 20, 27 days later, and that Korean Air told customers on Oct 23. Korean Air said it asked Amadeus why the notice took so long and had no reply when the story ran (source 22). We have not seen Amadeus answer that.
+
 | Time (UTC) | Event | Who says so |
 | --- | --- | --- |
 | Aug 10, 2023 | Time of day not published. Earliest trace of outside access to JAL booking records. | Japan Airlines |
@@ -73,7 +75,9 @@ The airline notices came weeks later. Korean Air and Asiana were told on Oct 20 
 | Nov 3, 2026 | Time of day not published. Singapore Airlines says about 46,000 booking records were accessed. | CNA |
 | Nov 6, 2026 | Time of day not published. Norway's NSM warns the intruder had access for at least three years. | NSM |
 | Nov 9, 2026 | Time of day not published. Finnair (about 116,000 reservations) and SAS (350,164 travelers) disclose. | Finnair; SVT via Nordisk Post |
+| Nov 11, 2026 | Time of day not published. News1 reports about 106,000 Korean Air records, from regulator data, not from the airline. | News1 |
 | Nov 12, 2026 | Time of day not published. Norwegian and Widerøe report 144,249 passengers to Norway's regulator. | NRK |
+| Nov 15, 2026 | Time of day not published. Caribbean Airlines says it was told of unauthorized access to its bookings. | Caribbean Airlines |
 | Dec 9, 2026, 03:30 | Separate event: an Amadeus outage hits check-in and boarding at JAL in Japan. | Japan Airlines; Jiji |
 | Dec 9, 2026, 07:15 | JAL systems restored; JAL has canceled 116 flights affecting 14,154 passengers. | Jiji via The Japan Times |
 
@@ -97,9 +101,11 @@ The figures below cannot be added into one total. Airlines count in different un
 | SAS | 350,164 | travelers | None identified so far, per SAS | Reported (source 9) |
 | Norwegian and Widerøe | 144,249 | passengers | Not stated | Reported (source 10) |
 | Thai Airways | 60,529 | records | 376 with passport and contact data | Reported (source 12) |
-| Korean Air, Asiana, Malaysia Airlines | No figure | | Booking references (Korean carriers) | Reported affected (sources 8, 12) |
+| Korean Air | ~106,000 (106,661) | booking records (PNR) | Not stated | Reported by News1 from privacy commission data given to a lawmaker's office, not a Korean Air figure (source 22) |
+| Asiana, Malaysia Airlines | No figure | | Booking references (Korean carriers) | Reported affected (sources 8, 12) |
+| Caribbean Airlines | No figure | | Not stated | Confirmed affected, in its own statement (source 23) |
 
-The published figures add up to more than 800,000 in mixed units. Treat that as a floor, not a total. Qantas has said it is working with Amadeus to establish the impact, which is not a confirmation that its records were accessed.
+The airline notices and filings in the table add up to more than 800,000 in mixed units, before the reported Korean Air figure. Treat that as a floor, not a total. Qantas has said it is working with Amadeus to establish the impact, which is not a confirmation that its records were accessed.
 
 What was not involved, according to the airlines and Amadeus: payment card numbers, bank details and account passwords (sources 1, 2, 4, 7). Singapore Airlines says no bookings were changed (source 8).
 
@@ -203,9 +209,12 @@ The lesson for any organization is the one the airlines learned here: your own s
 19. [Anadolu Agency, "System disruptions hit airline operations in Japan, Hong Kong, Egypt" (Dec 9, 2026)](https://aa.com.tr/en/asia-pacific/system-disruptions-hit-airline-operations-in-japan-hong-kong-egypt/4152796). Used for: Hong Kong manual check-in and the EgyptAir warning.
 20. [Newspim, "Korean Air, Asiana Face Ticketing Disruptions in Reservation System Outage" (Dec 9, 2026)](https://global.newspim.com/news/view/20261209001258). Used for: Korean Air and Asiana delays during the outage.
 21. [BleepingComputer, "Japan Airlines suffers third-party data breach exposing passenger info" (Oct 29, 2026)](https://www.bleepingcomputer.com/news/security/japan-airlines-suffers-third-party-data-breach-exposing-passenger-info/). Used for: Amadeus's website statement dated Oct 1, 2026, and Amadeus not answering questions on scope.
+22. [News1, "[Exclusive] Korean Air partner told it 27 days after blocking the hack; 107,000 records leaked" (Nov 11, 2026, Korean, translated)](https://www.news1.kr/industry/general-industry/6350193). Used for: 106,661 Korean Air booking records (PNR) from privacy commission data given to a lawmaker's office, the Sep 23 account block, the Oct 20 notice to Korean Air and the Oct 23 customer notice.
+23. [Newsource Guyana, "Caribbean Airlines confirms passenger reservations data breach, says payment card details unaffected" (Nov 15, 2026)](https://www.newsource.gy/caribbean-airlines-confirms-passenger-reservations-data-breach-says-payment-card-details-unaffected/). Used for: Caribbean Airlines' own statement that Amadeus told it an unauthorized party exploited a vulnerability to access booking and reservation information, with preliminary data showing no payment card data.
 
 ### Research and inspiration
 
+- [Financial News (News1 syndication), Korean Air partner told it 27 days after blocking the hack (Nov 11, 2026, Korean)](https://www.fnnews.com/news/202611111102487652). Same report as source 22, reachable without the News1 block.
 - [South China Morning Post, Amadeus blames system glitch for Cathay check-in disruption (Dec 9, 2026)](https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3377394/cathay-pacific-self-check-system-fails-hong-kong-and-narita-airports). Hong Kong angle.
 - [CNA, Airline system problems disrupt flights at Japan, Hong Kong airports (Dec 9, 2026)](https://www.channelnewsasia.com/asia/japan-hong-kong-airports-flights-delay-cancellations-system-malfunction-6649331). Ministry statements.
 - [The Independent, operations largely back to normal (Dec 10, 2026)](https://www.independent.co.uk/travel/news-and-advice/japan-flights-amadeus-jal-ana-haneda-narita-b3100089.html). Next-day status.

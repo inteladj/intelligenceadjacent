@@ -2,7 +2,7 @@
 title: "A letter says the FBI jobs portal hack claimed by ShinyHunters exposed more than 100,000 people, including security clearance files"
 date: 2026-12-10
 slug: fbi-hack-clearance-files-dec-2026
-summary: "A Dec 9, 2026 letter from Rep. Jamie Raskin, the top Democrat on the House Judiciary Committee, to FBI Director Kash Patel says the FBI told Congress that the September hack of its recruiting portal, claimed by ShinyHunters, compromised personal information on at least 100,000 people, including security clearance investigation materials on White House personnel, federal judges and congressional staff, and that the total will likely be significantly higher. The letter also says Patel told staff not to put anything in writing about a separate investigation into the NCIC crime database breach. The FBI did not immediately comment."
+summary: "A Dec 9, 2026 letter from Rep. Jamie Raskin, the top Democrat on the House Judiciary Committee, to FBI Director Kash Patel says the FBI told Congress that the September hack of its recruiting portal, claimed by ShinyHunters, compromised personal information on at least 100,000 people, including security clearance investigation materials on White House personnel, federal judges and congressional staff, and that the total will likely be significantly higher. The letter also says Patel told staff not to put anything in writing about a separate investigation into the NCIC crime database breach. The FBI later said in posts on X that it told Congress before the required deadline and did not hide anything."
 youtube: ""
 tags:
   - fbi
@@ -24,6 +24,9 @@ corrections:
   - date: 2026-12-10
     change: Page created for breaking Short IA-050.
     reason: Initial publication
+  - date: 2026-12-10
+    change: Added the FBI's response to the letter from its posts on X, and updated the Status line.
+    reason: The FBI responded to the letter later on Dec 10, 2026
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the letter itself, the committee's press release, and the outlets that reported it. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -34,7 +37,7 @@ corrections:
 - **Who is in it:** the letter says the data includes personnel records of FBI agents and other federal, state and local law enforcement officers, plus "security clearance investigation materials" on White House personnel, federal judges and congressional staff. It says the total "will likely be significantly higher" (source 2).
 - **Who claimed it:** the extortion group ShinyHunters claimed the hack of the FBIJobs.gov portal in September (sources 2, 8 and 9).
 - **A second allegation:** the letter says the committee "has learned" that Patel told FBI personnel "not to put anything in writing" about the investigation into a separate November breach of the NCIC crime database. The letter does not cite documents for this (source 6).
-- **Status:** the FBI did not immediately respond to requests for comment from Reuters, The Record or MS NOW (sources 3, 5 and 6). It has not published its own count. CyberScoop reports that Patel recently declined to comment on the NCIC breach, citing a pending investigation.
+- **Status:** the FBI has responded. Early on Dec 10, 2026, it did not immediately respond to requests for comment from Reuters, The Record or MS NOW (sources 3, 5 and 6). Later that day, the FBI's Rapid Response account on X said the bureau told Congress about incidents like this "BEFORE the mandated timeline" and "did not hide ANYTHING" (source 13). A second post said the director personally spoke to a bipartisan group of Gang of Eight members and that "The FBI did not 'cover up' anything" (source 14). The FBI has not published its own count of people affected.
 - **Do this now:** if you applied to the FBI, work or worked there, or had a background check through it, consider a free credit freeze, and treat any message that uses your personal details to pressure you as a red flag.
 - **The contrast:** in September the group claimed data on "almost ALL" of the FBI's workforce of roughly 35,000 people (source 3). The figure the FBI gave Congress, per the letter, is larger and reaches well beyond FBI staff.
 
@@ -68,6 +71,8 @@ The short version: on Sep 22, 2026, ShinyHunters said it had broken into the FBI
 | Dec 9, 2026 | Time of day not published. Raskin dates his letter to Patel asking him to testify by year's end. | Raskin letter |
 | Dec 10, 2026, 10:00 | MS NOW reports the letter, which it says it obtained. | MS NOW |
 | Dec 10, 2026, 10:45 | Reuters reports the letter; the FBI did not immediately return a message seeking comment. | Reuters |
+| Dec 10, 2026, 17:28 | The FBI's Rapid Response account on X says it told Congress before the mandated timeline. | FBI Rapid Response on X |
+| Dec 10, 2026, 20:05 | A second FBI post says the director briefed Gang of Eight members and denies a cover-up. | FBI Rapid Response on X |
 | Not published | The FBI's own count, list of data types, and notification timeline. | Not disclosed |
 
 Where no time of day is published, we do not invent one.
@@ -88,9 +93,18 @@ This table separates what the letter says the FBI told Congress from the group's
 | Volume | 2 TB to 3 TB, covering nearly all current and former employees and applicants | ShinyHunters' claim, unverified |
 | Other FBI systems | Background screening, medical and other internal services | ShinyHunters' claim; Reuters could not corroborate all of it |
 | Notification | Tens of thousands not yet notified when the FBI briefed Congress | Raskin letter |
-| FBI comment | None so far on the letter | Reuters; The Record; MS NOW |
+| FBI response | Says it told Congress before the mandated timeline, hid nothing, and denies a cover-up | FBI Rapid Response on X |
+| FBI count of people affected | Not published by the FBI | Not disclosed |
 
-What it means, plainly: background-check files exist to find anything that could be used to pressure someone. The letter's concern is that this kind of record, on officials in all three branches of government, is now in criminal hands (source 2). The FBI has not confirmed the letter's description in public, and it has not said what it is doing for the people involved.
+What it means, plainly: background-check files exist to find anything that could be used to pressure someone. The letter's concern is that this kind of record, on officials in all three branches of government, is now in criminal hands (source 2). The FBI's posts dispute the cover-up allegation and say it told Congress early. They do not address the letter's figures on people affected or clearance files, and the FBI has not said what it is doing for the people involved.
+
+### The FBI's response
+
+In a post on X at 17:28 UTC on Dec 10, 2026, the FBI's official Rapid Response account wrote: "Mr. Raskin may be misinformed but the FBI is statutorily required to inform Congress of incidents like this - and we did so BEFORE the mandated timeline. This FBI did not hide ANYTHING." A spokesperson referred The Record to that post (sources 13 and 5).
+
+In a second post at 20:05 UTC, the same account wrote that the director "personally spoke to a bipartisan group of members from the Gang of Eight regarding the incident" and offered more phone briefings, and that Gang of Eight staff from both parties were also briefed. It added that this was "in addition to notifying Congress BEFORE the statutorily required deadline" and that "The FBI did not 'cover up' anything. Nonsense" (source 14). CBS News reported the same denial (source 15).
+
+The FBI's posts speak to how it informed Congress. They do not directly address the letter's claim that staff were told not to put anything in writing about the NCIC investigation. An FBI source told NewsNation that the bureau "preemptively told Congress that these attacks were happening" (Research and inspiration).
 
 ## Technical breakdown
 
@@ -141,7 +155,7 @@ For organizations that run Oracle PeopleSoft PeopleTools 8.61 or 8.62, the defen
 ### What not to panic about
 
 - **"Every FBI agent's file is public."** The full-workforce figure is the group's claim. The FBI's count, per the letter, is at least 100,000 people, and the FBI has not published details.
-- **"The FBI confirmed all of this."** The figures come from the letter's description of what the FBI told Congress. The FBI has not commented in public on the letter.
+- **"The FBI confirmed all of this."** The figures come from the letter's description of what the FBI told Congress. The FBI's response says it informed Congress early and denies a cover-up. It does not confirm or dispute the figures.
 - **"The NCIC breach and the jobs portal hack are the same attack."** The letter treats them as two separate breaches, two months apart.
 
 ## Broader context and lessons learned
@@ -152,7 +166,7 @@ The lesson is about patches and restores, not exotic hacking. According to the l
 
 The second lesson is about disclosure. People whose data is involved cannot protect themselves well until they are told. The letter says tens of thousands had not been notified when the FBI briefed Congress (source 2).
 
-The letter also makes political arguments about FBI staffing. We report the security facts it contains and do not assess those arguments. We will add a dated addendum if the FBI publishes its own count, responds to the letter, or if Patel testifies.
+The letter also makes political arguments about FBI staffing. We report the security facts it contains and do not assess those arguments. The FBI has since responded, and its response is described above. We will add a dated addendum if the FBI publishes its own count or if Patel testifies.
 
 ## Free tools, trainings, and runbooks
 
@@ -171,7 +185,7 @@ The letter also makes political arguments about FBI staffing. We report the secu
 2. [Rep. Jamie Raskin, letter to FBI Director Kash Patel (Dec 9, 2026, PDF)](https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/evo-media-document/2026-12-09-raskin-to-patel-fbi-re-cyber-breaches.pdf). Used for: all direct quotes; the FBI's report to Congress as described; ShinyHunters' claim; the Oracle patch, offline period and restore without the fix; notification gap; the NCIC allegation.
 3. [Reuters, via USA Today, "ShinyHunters' FBI hack hit more than 100,000 people, including judges, lawmaker says" (Dec 10, 2026, 10:45 UTC)](https://www.usatoday.com/story/news/crime/2026/12/10/shinyhunters-fbi-hack-hit-judges-white-house-staff/93171648007/). Used for: wire confirmation; the letter drew on what the FBI told Congress; no immediate FBI comment; the earlier "almost ALL" claim on a roughly 35,000-person workforce; the partially authenticated medical records sample.
 4. [AP, "Hack of FBI jobs portal compromised personal information on more than 100,000 people, lawmaker says" (Dec 10, 2026)](https://apnews.com/article/fbi-patel-raskin-hacks-judges-white-house-31d4928946ef330d921821cd1aee542a). Used for: second wire confirmation of the figures and the group's name.
-5. [The Record from Recorded Future News, "Raskin demands answers from FBI director over hacks that compromised sensitive data" (Dec 10, 2026)](https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches). Used for: the group's claim of several terabytes; no immediate FBI comment.
+5. [The Record from Recorded Future News, "Raskin demands answers from FBI director over hacks that compromised sensitive data" (Dec 10, 2026)](https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches). Used for: the group's claim of several terabytes; no immediate FBI comment at first publication; later update that an FBI spokesperson referred it to the FBI's post on X.
 6. [MS NOW, "Kash Patel accused by top Democrat of attempting to cover up FBI cyber breach" (Dec 10, 2026, 10:00 UTC)](https://www.ms.now/news/kash-patel-accused-by-top-democrat-of-attempting-to-cover-up-fbi-cyber-breach). Used for: the letter cites no sources or documents for the NCIC allegation; the committee source's comment; the FBI official on vendor software; no immediate FBI comment.
 7. [NBC News, "FBI warns ShinyHunters crime group that hacked agent data after arrest" (Sep 29, 2026)](https://www.nbcnews.com/tech/security/fbi-warns-shinyhunters-crime-group-hacked-agent-data-arrest-rcna600480). Used for: the Sep 21 break-in date; the Sep 22 incident designation and the data types on the affected system, from a Justice Department notice to lawmakers.
 8. [AP, "FBI investigating apparent hack of its jobs website" (Sep 23, 2026)](https://apnews.com/article/fbi-criminal-hacking-group-jobs-website-beach-d627cbc6811344e7ad41e9f164cdf1c9). Used for: the FBI's Sep 23 statement that it was investigating the group's claims.
@@ -179,10 +193,14 @@ The letter also makes political arguments about FBI staffing. We report the secu
 10. [Oracle, "Security Alert Advisory - CVE-2026-35273" (Jun 10, 2026)](https://www.oracle.com/security-alerts/alert-cve-2026-35273.html). Used for: the June PeopleSoft PeopleTools alert and patch, severity and affected versions.
 11. [FBI, "National Crime Information Center (NCIC)"](https://le.fbi.gov/informational-tools/ncic). Used for: what NCIC is.
 12. [CVE record CVE-2026-35273](https://www.cve.org/CVERecord?id=CVE-2026-35273). Used for: the official CVE record.
+13. [FBI Rapid Response on X, post replying to NewsNation's report on the letter (Dec 10, 2026, 17:28 UTC)](https://x.com/FBI_Response/status/2131078663781392826). Used for: the FBI's statement that it told Congress "BEFORE the mandated timeline" and "did not hide ANYTHING."
+14. [FBI Rapid Response on X, post quoting MS NOW's report on the letter (Dec 10, 2026, 20:05 UTC)](https://x.com/FBI_Response/status/2131118145385488866). Used for: the director's briefings of Gang of Eight members and staff; "The FBI did not 'cover up' anything. Nonsense."
+15. [CBS News, "Rep. Raskin accuses Kash Patel of cover-up after FBI crime database hit by cyberattack" (Dec 10, 2026, updated 21:42 UTC)](https://www.cbsnews.com/news/rep-raskin-accuses-fbi-kash-patel-cover-up-cyberattack/). Used for: independent reporting of the FBI's denial of the cover-up allegation and its statement about notifying Congress.
 
 ### Research and inspiration
 
 - [The Hill, "Rep. Jamie Raskin demands transparency from Kash Patel on FBI hack" (Dec 10, 2026)](https://thehill.com/national-security/6271464-jamie-raskin-kash-patel-fbi-hack-transparency/). The NCIC allegation rests on a tip.
+- [NewsNation, "Democrat accuses Kash Patel of FBI cyberattack cover-up" (Dec 10, 2026)](https://www.newsnationnow.com/politics/democrat-accuses-kash-patel-fbi-cyber-attack-cover-up/). An FBI source says the bureau "preemptively told Congress"; quotes the FBI's X post.
 - [CyberScoop, "Top House Dem accuses FBI director of cover-up in NCIC breach, demands testimony" (Dec 10, 2026)](https://cyberscoop.com/jamie-raskin-accuses-kash-patel-fbi-ncic-breach-cover-up/). Patel recently declined to comment on NCIC, citing a pending investigation.
 - [Security Today, "Lawmaker Says September FBI Cyberattack Exposed Data on at Least 100,000 People" (Dec 10, 2026)](https://securitytoday.com/articles/2026/12/10/lawmaker-september-fbi-cyberattack-exposed-data-at-least-100000-people.aspx). Trade press summary of the letter.
 - [NBC News, "Key Democrat demands answers on Kash Patel's handling of FBI database breaches" (Dec 10, 2026, 09:45 UTC)](https://www.nbcnews.com/politics/justice-department/key-democrat-demands-answers-kash-patels-handling-fbi-database-breache-rcna613746). Early report of the letter.
@@ -203,6 +221,7 @@ The letter also makes political arguments about FBI staffing. We report the secu
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 10, 2026 | Page created for breaking Short IA-050. | Initial publication |
+| Dec 10, 2026 | Added the FBI's response to the letter from its posts on X, and updated the Status line. | The FBI responded to the letter later on Dec 10, 2026 |
 
 ## About this page
 

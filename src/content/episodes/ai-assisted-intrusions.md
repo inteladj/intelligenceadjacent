@@ -23,9 +23,12 @@ episode: "IA-005"
 severity: High
 status: actively exploited
 pillar: AI and security
-updated: 2026-12-05
+updated: 2026-12-11
 draft: false
 corrections:
+  - date: 2026-12-11
+    change: "Logged Mitel's Dec 10, 2026 revision 2.0 of MISA-2026-0015: the MiCollab hardening script now also supports v10.2 SP1 FP2 and v9.8 SP3 FP2; security updates are still in development; the MiVoice Business SVI affected-version text now reads R2.1.0.9 and earlier, where revision 1.0 read R2.1.0.9-2 and earlier."
+    reason: Mitel revised the advisory, verified Dec 11, 2026
   - date: 2026-12-05
     change: "Added the FBI IC3 Public Service Announcement I-120526-PSA (Dec 5, 2026), \"Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector.\" The PSA describes SI-enabled campaigns since at least October 2026 against organizations globally across critical-infrastructure sectors, including government and law enforcement; lists 102 IP addresses and ARTEX traces in user agents and file names; and names no victims and gives no attribution."
     reason: New official source, verified Dec 5, 2026
@@ -50,7 +53,7 @@ corrections:
 - **What:** In one week, four primary sources described attackers using AI to move faster through systems they could already reach. On Nov 30, 2026, CISA said it has observed and responded to numerous incidents involving agentic offensive frameworks in the United States.
 - **Status:** The confirmed entry points were internet-facing systems. Most had a known fix or a password that should not have worked. MiCollab was the exception: a zero-day, per Accenture.
 - **Do this now:** Cut exposure, patch internet-facing systems fast, and watch for machine-speed behavior.
-- **Mitel update (Dec 3, 2026):** On Dec 2, 2026, Mitel reported active exploitation of MiCollab 10.3 (10.3.0.18) and earlier and MiVoice Business SVI R2.1.0.9-2 and earlier in MISA-2026-0015, rated critical. No CVEs are listed, and Mitel says security updates are still in development. The Nov 16, 2026 patch guidance in MISA-2026-0012 is now incomplete. Interim hardening scripts and configuration guidance are in KB000129466; Mitel says those mitigations may interrupt service.
+- **Mitel update (Dec 3, 2026):** On Dec 2, 2026, Mitel reported active exploitation of MiCollab 10.3 (10.3.0.18) and earlier and MiVoice Business SVI R2.1.0.9-2 and earlier in MISA-2026-0015, rated critical. No CVEs are listed, and Mitel says security updates are still in development. The Nov 16, 2026 patch guidance in MISA-2026-0012 is now incomplete. Interim hardening scripts and configuration guidance are in KB000129466; Mitel says those mitigations may interrupt service. Update Dec 11, 2026: Mitel revised the advisory to rev 2.0 on Dec 10, 2026. The MiCollab hardening script now also supports v10.2 SP1 FP2 and v9.8 SP3 FP2, and security updates are still in development.
 - **FBI update (Dec 5, 2026):** The FBI's Internet Crime Complaint Center published PSA I-120526-PSA on SI-enabled campaigns that, it says, have used ARTEX and other frameworks since at least October 2026 against organizations globally, including government and law enforcement. The PSA lists 102 IP addresses and ARTEX traces in user agents and file names. It names no victims and does not attribute the activity.
 - **The contrast:** People assume AI attacks need AI defenses. What's true is the same basics: less exposure, faster patching, MFA, least privilege, and logs that live somewhere the attacker cannot edit.
 
@@ -85,6 +88,10 @@ All times UTC. Dates are when the source says the event happened, not when it wa
 
 > **Update (Dec 5, 2026):** On Dec 5, 2026, the FBI's Internet Crime Complaint Center published Public Service Announcement I-120526-PSA, "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector." The FBI says it is updating tactics, techniques, and procedures and indicators of compromise associated with recent Super Intelligence (SI)-enabled cyber attacks against public and private sector entities. The FBI says threat actors have "weaponized SI to conduct agentic attacks," using ARTEX and other SI frameworks, "to streamline multiple phases of cyber intrusions, from reconnaissance through data exfiltration." The PSA says it should be read with the FBI's Nov 13, 2026 product, "Threat Overview of ARTEX Autonomous Penetration Testing Framework." The FBI describes ARTEX as one example of a broader shift toward SI-driven, largely automated cyberattacks. It says that, since at least October 2026, malicious cyber actors have conducted SI-enabled campaigns targeting organizations globally across multiple critical infrastructure sectors, including government and law enforcement. The PSA lists 102 IP addresses, which the FBI says should be treated as historically observed infrastructure and vetted before blocking, because addresses can be reassigned. It also describes ARTEX traces that may include the word "artex" in user agents (for example, "artex-auth-pentest") and file names, and probing or testing activity against ADFS, Azure AD and Azure AD B2C, Exchange/EWS, and Oracle HCM, plus Playwright scripts for login workflows and password spraying. The FBI names no victims and does not attribute the activity. This page does not treat the PSA as confirmation of any specific organization, or as a link to other incidents described here. ([FBI IC3, I-120526-PSA](https://www.ic3.gov/PSA/2026/PSA261205))
 
+> **Update (Dec 11, 2026):** On Dec 10, 2026, Mitel revised MISA-2026-0015 to revision 2.0. The revision note says "Solution updated with additional compatibility for MiCollab hardening script." The advisory now says the MiCollab hardening script is supported on v10.2 SP1 FP2 and v9.8 SP3 FP2, in addition to the v10.3 guidance it described in revision 1.0. Mitel still says security updates "are in development and will be released through Mitel Security Advisories as soon as they are available," and that the mitigations are service impacting. The advisory still lists no CVEs, and this page still does not attribute the activity to anyone.
+>
+> One wording change is not explained in the revision note. The MiVoice Business SVI row of the affected-products table now reads "R2.1.0.9 and earlier," where revision 1.0 read "R2.1.0.9-2 and earlier." We do not know whether Mitel changed the scope or only the wording, and the sections below keep the revision 1.0 wording as the record for that line. Checked at 16:08 UTC on Dec 11, 2026. ([Mitel, MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015))
+
 | Time (UTC) | Event | Who says so |
 | --- | --- | --- |
 | Jul 22, 2026 | Check Point ships a Jumbo hotfix for CVE-2026-16232 and notes in-the-wild use against "a handful of customers". CISA adds it to KEV the same day. | Check Point, CISA |
@@ -103,6 +110,7 @@ All times UTC. Dates are when the source says the event happened, not when it wa
 | Dec 2, 2026 | MISA-2026-0015: active exploitation of MiCollab 10.3.0.18 and earlier and MiVB SVI R2.1.0.9-2 and earlier; no patch yet. | Mitel |
 | Nov 30, 2026 | CISA publishes "Defending Against Malicious Use of Agentic Offensive Frameworks." CISA says it has observed and responded to numerous incidents involving AOFs, including ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, across federal civilian agencies, state, local, tribal, and territorial governments, and critical infrastructure organizations in the United States. | CISA |
 | Dec 5, 2026 | The FBI's Internet Crime Complaint Center publishes PSA I-120526-PSA, "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector." The FBI says threat actors have used ARTEX and other Super Intelligence frameworks in SI-enabled campaigns since at least October 2026 against organizations globally across critical-infrastructure sectors, including government and law enforcement. The PSA lists 102 IP addresses and ARTEX traces in user agents and file names. It names no victims and does not attribute the activity. | FBI (IC3) |
+| Dec 10, 2026 | Time of day not published. Mitel revises MISA-2026-0015 to revision 2.0: MiCollab hardening script now also supported on v10.2 SP1 FP2 and v9.8 SP3 FP2; patches still in development. | Mitel |
 
 ## Scope and impact
 
@@ -241,7 +249,7 @@ Behavioral signals that the primary sources point to:
   - reset the LDAP connector account and any Kerberoastable service accounts
   - review that account on every domain controller
   - do not stop at the Nov 16, 2026 MISA-2026-0012 patch; that guidance is now incomplete
-  - follow MISA-2026-0015 (Dec 2, 2026, rev 1.0) for MiCollab 10.3 (10.3.0.18) and earlier and MiVB SVI R2.1.0.9-2 and earlier
+  - follow MISA-2026-0015 (Dec 2, 2026, rev 1.0; now rev 2.0, Dec 10, 2026) for MiCollab 10.3 (10.3.0.18) and earlier and MiVB SVI R2.1.0.9-2 and earlier
   - apply the interim hardening scripts and configuration guidance in KB000129466 only after you have weighed Mitel's warning that the mitigations may interrupt service; ask a Mitel partner for the article if you cannot open it
   - watch for Mitel's promised product updates; they were still in development as of the Dec 2, 2026 advisory
 - **Check Point:**
@@ -298,14 +306,14 @@ Microsoft and CSIRT Italia both frame these tools as dual-use. They are the same
 - [MITRE ATT&CK](https://attack.mitre.org/)
 - [SigmaHQ detection rules](https://github.com/SigmaHQ/sigma)
 - [Accenture APEX Labs MiCollab indicators](https://accenture.github.io/cyber-intelligence/micollab-exploitation/) (full IOC list)
-- [Mitel, MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015): Dec 2, 2026 advisory (rev 1.0). The companion hardening article is KB000129466, "MiCollab Security Update, MISA-2026-0015," which may require a Mitel partner login.
+- [Mitel, MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015): Dec 2, 2026 advisory (rev 1.0; revised Dec 10, 2026, to rev 2.0). The companion hardening article is KB000129466, "MiCollab Security Update, MISA-2026-0015," which may require a Mitel partner login.
 
 ## Sources
 
 ### Cited and authoritative
 
 - [Mitel, MISA-2026-0012](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012), Nov 16, 2026, rev 2.0 Nov 24, 2026. Used for: the five AWV flaws, the patch date, and the note that chaining them can amplify their impact.
-- [Mitel, MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015), Dec 2, 2026, rev 1.0. Used for: the report of active exploitation affecting MiCollab 10.3 (10.3.0.18) and earlier and MiVoice Business SVI R2.1.0.9-2 and earlier; the critical severity rating; the absence of listed CVEs; the statement that security updates are in development; the pointer to interim hardening scripts and configuration guidance in KB000129466; and the warning that those mitigations are service impacting.
+- [Mitel, MISA-2026-0015](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015), Dec 2, 2026, rev 1.0; rev 2.0 Dec 10, 2026, checked 16:08 UTC on Dec 11, 2026. Used for: the report of active exploitation affecting MiCollab 10.3 (10.3.0.18) and earlier and MiVoice Business SVI R2.1.0.9-2 and earlier; the critical severity rating; the absence of listed CVEs; the statement that security updates are in development; the pointer to interim hardening scripts and configuration guidance in KB000129466; and the warning that those mitigations are service impacting; and, from revision 2.0, the added hardening script support for MiCollab v10.2 SP1 FP2 and v9.8 SP3 FP2 and the MiVB SVI "R2.1.0.9 and earlier" wording.
 - [Accenture APEX Labs, When patch day comes too late](https://accenture.github.io/cyber-intelligence/micollab-exploitation/), Nov 2026. Used for: pre-patch exploitation, the 32-minute timeline, the AI-tooling assessment, and MiCollab indicators.
 - [CISA, Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133323), version 2026.11.25. Used for: the five MiCollab KEV listings and due dates.
 - [CISA, Defending Against Malicious Use of Agentic Offensive Frameworks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), Nov 30, 2026. Used for: CISA's observation of numerous AOF incidents across federal civilian agencies, state, local, tribal, and territorial governments, and critical infrastructure organizations; the five named frameworks; CISA's statement that AOFs do not change attacker tactics or targeted vulnerabilities; and the recommended exposure, detection, and incident-response actions.
@@ -329,6 +337,7 @@ Microsoft and CSIRT Italia both frame these tools as dual-use. They are the same
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 5, 2026 | Added the FBI IC3 Public Service Announcement I-120526-PSA (Dec 5, 2026), "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector." The PSA describes SI-enabled campaigns since at least October 2026 against organizations globally across critical-infrastructure sectors, including government and law enforcement; lists 102 IP addresses and ARTEX traces in user agents and file names; and names no victims and gives no attribution. | New official source, verified Dec 5, 2026 |
+| Dec 11, 2026 | Logged Mitel's Dec 10, 2026 revision 2.0 of MISA-2026-0015: the MiCollab hardening script now also supports v10.2 SP1 FP2 and v9.8 SP3 FP2; security updates are still in development; the MiVoice Business SVI affected-version text now reads R2.1.0.9 and earlier, where revision 1.0 read R2.1.0.9-2 and earlier. | Mitel revised the advisory, verified Dec 11, 2026 |
 | Dec 3, 2026 | Added Mitel MISA-2026-0015 (Dec 2, 2026, rev 1.0): active exploitation of MiCollab 10.3 (10.3.0.18) and earlier and MiVoice Business SVI R2.1.0.9-2 and earlier; critical; no CVEs listed; updates still in development; interim hardening in KB000129466 may interrupt service. Noted that the Nov 16, 2026 patch guidance in MISA-2026-0012 is now incomplete. This is an addition, not a claim that 0015 is the same as, or distinct from, the 0012 flaws. | New official advisory, verified Dec 3, 2026 |
 | Dec 1, 2026 | Added CISA's Nov 30, 2026 alert on agentic offensive frameworks. | New official source |
 | Dec 1, 2026 | Page reformatted to the standard notes template; no factual changes. | Formatting only |
@@ -338,6 +347,6 @@ Microsoft and CSIRT Italia both frame these tools as dual-use. They are the same
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-005. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Last updated Dec 5, 2026, to add the FBI IC3 PSA I-120526-PSA. Facts were checked against primary sources on Nov 26, 2026, the CISA alert was checked on Dec 1, 2026, MISA-2026-0015 was checked on Dec 3, 2026, and the FBI PSA was checked on Dec 5, 2026. If a source changes, we update this page and log it above.
+Times on this page are UTC only. Last updated Dec 11, 2026, to add Mitel's Dec 10, 2026 revision 2.0 of MISA-2026-0015 (checked Dec 11, 2026, 16:08 UTC). Dec 5, 2026: added the FBI IC3 PSA I-120526-PSA. Facts were checked against primary sources on Nov 26, 2026, the CISA alert was checked on Dec 1, 2026, MISA-2026-0015 was checked on Dec 3, 2026, and the FBI PSA was checked on Dec 5, 2026. If a source changes, we update this page and log it above.
 
 Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

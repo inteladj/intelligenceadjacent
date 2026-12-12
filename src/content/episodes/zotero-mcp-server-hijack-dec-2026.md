@@ -3,7 +3,7 @@ title: "Hijacked Zotero AI add-on shipped malware on PyPI, but researchers say t
 date: 2026-12-12
 slug: zotero-mcp-server-hijack-dec-2026
 summary: "A community add-on that connects AI assistants to the Zotero research library, zotero-mcp-server, shipped a malicious version 0.18.1 on PyPI on Dec 10, 2026. The maintainer says the release was pushed with his GitHub account without his knowledge and believes the account's credentials were stolen. On the first run on a configured Mac or Windows PC, a hidden downloader fetched malware from the project's own GitHub page. Socket says both payloads failed to execute as intended in its tests, but warns that this does not make the release safe. PyPI removed 0.18.1, and 0.18.0 is the last legitimate release. The Docker image tags 0.18, 0.18.1 and 0.18.2 still served malicious images when we checked on Dec 12, 2026. No one has said who did it, and no victim count has been published."
-youtube: ""
+youtube: "https://youtu.be/GYIBkhpsFRM"
 tags:
   - zotero-mcp-server
   - pypi

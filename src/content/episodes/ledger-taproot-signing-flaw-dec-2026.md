@@ -3,7 +3,7 @@ title: "Updating isn't enough: Ledger tells some Taproot users to move funds aft
 date: 2026-12-12
 slug: ledger-taproot-signing-flaw-dec-2026
 summary: "Ledger says a flaw in a randomness function in its software development kit can let a private key be recovered once that key has signed enough transactions. It says Taproot Bitcoin accounts (addresses starting with bc1p) that sent bitcoin with a Ledger Bitcoin app older than version 2.6.0 may be at risk, along with seven other device apps. Ledger's steps are in order: update first, then move the funds, because signatures already on the blockchain stay public. The recovery phrase is not affected. Ledger says about 1 BTC has been found in transactions consistent with potential exploitation, and that the figure may change. Outside analysts report larger numbers that Ledger has not confirmed."
-youtube: ""
+youtube: "https://youtu.be/FIi4pvCBwDc"
 tags:
   - ledger
   - taproot

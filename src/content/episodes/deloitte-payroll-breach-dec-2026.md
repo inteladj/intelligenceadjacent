@@ -3,7 +3,7 @@ title: "Deloitte confirms September breach of US payroll records, possibly inclu
 date: 2026-12-12
 slug: deloitte-payroll-breach-dec-2026
 summary: "Deloitte says an unauthorized third party gained access to internal personnel payroll data on Sep 21, 2026, and that on Nov 12 it determined some people's personal information may have been affected. Its notice letter says that information may have included names, Social Security numbers, dates of birth, bank account and routing numbers, a corporate card number and compensation. Deloitte says no clients or client systems were affected and there is no evidence the data was published or misused. It has not disclosed how many people are affected, how the access happened, or whether data was taken. Affected people are offered 24 months of free credit monitoring."
-youtube: ""
+youtube: "https://youtu.be/OsHOIaJYsBI"
 tags:
   - deloitte
   - payroll

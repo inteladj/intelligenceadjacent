@@ -3,7 +3,7 @@ title: "Jet2 says 23 customers had payment details accessed in APEXX breach affe
 date: 2026-12-12
 slug: apexx-airline-passenger-data-dec-2026
 summary: "Ryanair, Jet2 and Virgin Atlantic say a data breach at their payment provider APEXX exposed passenger data. Ryanair says about 500,000 of its passengers had names, contact details and booking references exposed, with no payment information. Jet2 says about 75,000 customers were affected and 23 had payment details accessed. Virgin Atlantic says about 100 customers were affected. The BBC adds the Ryanair and Jet2 figures to about 575,000; APEXX has given no total. Ryanair's customer notice says an unauthorized third party accessed APEXX's database on or around Dec 3, 2026. How the intruder got in has not been disclosed. Names, contact details and booking references are enough to write a convincing fake message about a booking."
-youtube: ""
+youtube: "https://youtu.be/hiikLxqPGU0"
 tags:
   - apexx
   - ryanair

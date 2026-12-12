@@ -3,7 +3,7 @@ title: "Google says romance scammers can fake live video calls with face swaps a
 date: 2026-12-12
 slug: google-romance-scam-face-swap-dec-2026
 summary: "In its Dec 10, 2026 scams advisory, Google says that in the second half of 2026 its teams found scam operations in Southeast Asia and West Africa using AI to write weeks of personalized messages, and real-time face-swapping and voice-cloning software to appear on video calls as a stolen persona when a target asks for video proof. Google's own advice is that a brief live video call is no longer proof of who someone is. Google published no victim count, loss figure, or named group, app or tool, and we found no independent confirmation."
-youtube: ""
+youtube: "https://youtu.be/-2lk7pLJ5Rc"
 tags:
   - romance-scams
   - deepfakes

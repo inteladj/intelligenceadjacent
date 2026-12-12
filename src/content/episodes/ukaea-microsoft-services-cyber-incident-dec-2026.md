@@ -3,7 +3,7 @@ title: "Britain's fusion agency shut down Microsoft services. A leak points to a
 date: 2026-12-12
 slug: ukaea-microsoft-services-cyber-incident-dec-2026
 summary: "The UK Atomic Energy Authority (UKAEA), Britain's national fusion laboratory, says it closed some of its Microsoft services as a precaution after a cyber incident that began on Dec 9, 2026. It says its operational sites remain safe and secure, that the National Cyber Security Centre is helping, and that recovery is a phased return to normal operations. The Financial Times reports staff still cannot use Microsoft email or Teams, and The Sunday Times says leaked documents link the incident to a Microsoft vulnerability and warn of disruption into next week. UKAEA has not said which flaw, whether any data was taken, or who is behind it."
-youtube: ""
+youtube: "https://youtu.be/xdGg8VG5SjA"
 tags:
   - ukaea
   - uk-atomic-energy-authority

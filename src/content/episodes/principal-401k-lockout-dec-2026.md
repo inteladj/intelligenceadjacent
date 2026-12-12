@@ -3,7 +3,7 @@ title: "Principal says your 401(k) money is safe, so why are millions still lock
 date: 2026-12-12
 slug: principal-401k-lockout-dec-2026
 summary: "Principal Financial Group says it identified suspicious activity late on Dec 2, 2026, took back-end systems offline, and on Dec 3 took its customer-facing systems offline as a precaution. It says retirement savings are secure and remain invested, but as of Dec 12 savers still cannot make most plan transactions and there is no confirmed date for full restoration. Its Dec 11 SEC filing says it believes the activity was contained and expects no material financial impact, but does not name the kind of incident or say whether data was taken. Two other retirement systems reported separate, different incidents the same week; no source connects them."
-youtube: ""
+youtube: "https://youtu.be/cellD7T8j80"
 tags:
   - principal-financial-group
   - 401k

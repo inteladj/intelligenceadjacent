@@ -3,7 +3,7 @@ title: "PostHog says an attacker took 329 AI provider keys that were stored in p
 date: 2026-12-12
 slug: posthog-ai-provider-keys-attack-dec-2026
 summary: "PostHog says an attacker chained several bugs to reach its internal systems between Dec 6 and Dec 8, 2026, searched them for secrets, and took 329 third-party AI provider keys that customers and their users had sent to PostHog in plain text, in AI chats, traces and queries. The attacker also viewed names and emails for 321 customers. PostHog says fewer than 0.5% of its organizations were affected, it has no evidence that analytics events or session recordings were downloaded, every bug it knows of is fixed, and the keys were revoked with the providers. This is PostHog's own account; we found no independent investigation yet. Never paste a secret into a prompt, and rotate any key you did."
-youtube: ""
+youtube: "https://youtu.be/oAFscj-Ye-E"
 tags:
   - posthog
   - ai-keys

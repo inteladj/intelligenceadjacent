@@ -3,7 +3,7 @@ title: "You approve the transfer, but a hidden Chrome extension sends the money 
 date: 2026-12-12
 slug: walletlink-bank-transfer-extension-dec-2026
 summary: "Cleafy, a fraud-prevention company, says a fraud kit it calls WalletLink installs a malicious Chrome extension that swaps the recipient, and sometimes the amount, of a bank transfer the victim starts, then rewrites later screens so the victim still sees their own details. The documented install route is a fake invoice email; a second route that uses a fake robot check is, in Cleafy's words, only a potential delivery vector. Cleafy counts 14 targeted banking apps in Italy and Germany, names no banks, and publishes no victim or loss numbers."
-youtube: ""
+youtube: "https://youtu.be/TCMlVsctWsw"
 tags:
   - walletlink
   - cleafy

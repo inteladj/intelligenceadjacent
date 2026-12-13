@@ -18,12 +18,15 @@ severity: High
 status: under investigation
 episode: "IA-040"
 pillar: Breaches and incidents
-updated: 2026-12-10
+updated: 2026-12-12
 draft: false
 corrections:
   - date: 2026-12-10
     change: Page created for breaking long-form IA-040.
     reason: Initial publication
+  - date: 2026-12-12
+    change: "Added a Dec 11, 2026 addendum: Maryland Governor Wes Moore declared a State of Emergency, citing a wave of recent AI-driven cybersecurity incidents, including one affecting Maryland's BEACON unemployment system, and said states across the country, including Maryland, face coordinated AI-driven cybersecurity incidents. Added timeline rows and sources 17 and 18. Earlier text is unchanged."
+    reason: New statement from Maryland's governor, verified Dec 12, 2026
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against state agency statements, the US Department of Labor's responses, federal guidance, and the outlets that reported them. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -69,6 +72,10 @@ The short version: claimants in Texas began reporting hijacked accounts in the f
 | Dec 10, 2026, 04:19 | Labor Department confirms an open criminal investigation, refers questions to its inspector general. | US Department of Labor |
 | Dec 10, 2026 | Time of day not published. Wisconsin says it took its portal offline to protect claimants. | Wisconsin governor's office |
 | Dec 10, 2026, 08:01 | TWC confirms a "cyber incident," working with the Texas Cyber Command; payments continue. | Texas Workforce Commission |
+| Dec 11, 2026, 19:02 | Maryland's governor posts a "Cyber Incident Response Strategy" broadcast. | Gov. Wes Moore on X |
+| Dec 11, 2026, 19:04 | Maryland's governor says he signed a State of Emergency order after recent cyber incidents. | Gov. Wes Moore on X |
+| Dec 11, 2026 | Time of day not published. Maryland declares a State of Emergency over "AI-driven" incidents, including BEACON. | Office of Governor Wes Moore |
+| Dec 12, 2026, 01:07 | Maryland's governor says he declared a State of Emergency over recent cyber incidents. | Gov. Wes Moore on X |
 | Not published | How attackers got into accounts, which 17 states, and whether one campaign is behind it. | Not disclosed |
 
 Where a time is the publication time of the report that carried a statement, the statement may be slightly earlier. Where no time of day is published, we do not invent one.
@@ -177,7 +184,19 @@ Unemployment systems have been a fraud target for years. Texas reported 233 acco
 
 That speed fits a pattern CISA warned about on Nov 30, 2026: attackers using AI tools to reach more organizations faster, including state and local governments (source 11). Security vendors report the same trend in their own case counts. On Dec 10, 2026, Axios reported that CrowdStrike observed roughly 600 AI-assisted intrusions in October and November, that Palo Alto Networks Unit 42 has identified more than 700 organizations targeted by autonomous AI hacking tools since September, and that Sophos says such attacks now make up the majority of its caseload (source 16). Those counts cover many kinds of victims and say nothing about these state systems. Fitting a pattern is not evidence. No agency has said AI was used here, or how.
 
-The lesson for agencies: the account is the target, so the controls that matter are on account changes, not only on the network. The lesson for claimants: the moment your portal returns, check the details that route your money. We will add a dated addendum if the Labor Department, CISA or a state publishes the entry point, the list of states, or the number of people affected.
+The lesson for agencies: the account is the target, so the controls that matter are on account changes, not only on the network. The lesson for claimants: the moment your portal returns, check the details that route your money.
+
+> **Update Dec 11, 2026 (Maryland State of Emergency):** On Dec 11, 2026, Maryland Governor Wes Moore declared a State of Emergency. The governor's office says he declared it "in response to a wave of recent artificial intelligence (AI)-driven cybersecurity incidents, including one impacting Maryland's Unemployment Insurance system (BEACON), which remains temporarily offline to safeguard Marylanders' data and the system while state agencies and partners investigate the situation and implement additional protective measures" (source 17). Governor Moore said: "As states across the country, including Maryland, face coordinated AI-driven cybersecurity incidents, we are taking a decisive whole-of-government action." The release says the Maryland National Guard's cyber units are helping the response, that there is not yet an estimated time to restore BEACON, and that claimants cannot file new claims or certify weekly claims online while the portal is offline.
+>
+> On X, the governor posted a "Cyber Incident Response Strategy" broadcast at 19:02 UTC on Dec 11, 2026 (source 18). At 19:04 UTC he wrote that he had signed a State of Emergency order "in response to recent cyber incidents, including one that hit unemployment systems in several states, including Maryland." At 01:07 UTC on Dec 12, 2026, he wrote: "I've declared a State of Emergency to address recent cyber incidents." The X posts say "cyber incidents" and do not use the AI wording; the "AI-driven" and "coordinated" wording is in the press release.
+>
+> What this changes: a state government now officially describes these incidents as AI-driven and coordinated. Maryland's governor ties the wave to the incident affecting BEACON and says states across the country, including Maryland, face coordinated AI-driven cybersecurity incidents. Before this, the AI label and any coordination came only from one unnamed official who spoke to the AP.
+>
+> What this does not change: the release gives no state count, so the figure of at least 17 states is still one official's count and a call slide, not confirmed by any agency. The release does not say how AI was used in these incidents. Its general line that threat actors use advanced AI tools "to find and exploit system weaknesses faster than defenders can respond" describes AI-driven threats broadly, not what happened here. It does not say who is behind the incidents.
+>
+> Earlier sections of this page describe the record as of Dec 10, 2026, and are left unchanged.
+
+We will add a dated addendum if the Labor Department, CISA or a state publishes the entry point, the list of states, or the number of people affected.
 
 ## Free tools, trainings, and runbooks
 
@@ -211,6 +230,8 @@ The lesson for agencies: the account is the target, so the controls that matter 
 14. [CNBC, "Unemployment insurance websites down in several U.S. states after suspected cyberattack" (Dec 10, 2026, 05:02 UTC)](https://www.cnbc.com/2026/12/10/unemployment-insurance-websites-down-in-several-us-states-after-suspected-cyberattack.html). Used for: the Maryland Department of Labor spokesperson's email; CISA, the FBI and the Labor Department not responding to requests for comment.
 15. [Wisconsin Department of Workforce Development, "Unemployment Benefits for Claimants" (checked Dec 10, 2026, 13:20 UTC)](https://dwd.wisconsin.gov/uiben/). Used for: the official notice that the claimant portal is down, and the help center numbers.
 16. [Axios, "Scoop: Hidden AI hacking wave hits thousands" (Dec 10, 2026)](https://www.axios.com/2026/12/10/ai-hacking-wave-thousands-cyberattacks). Used for: background only; security vendors' counts of AI-assisted intrusions (CrowdStrike, Palo Alto Networks Unit 42, Sophos). The report does not mention the unemployment attacks.
+17. [Office of Governor Wes Moore, "Governor Moore Declares State of Emergency to Protect Marylanders Against Recent AI-Driven Cyber Incidents" (Dec 11, 2026; read Dec 12, 2026)](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc). Used for: the Dec 11, 2026 addendum: the State of Emergency declared "in response to a wave of recent artificial intelligence (AI)-driven cybersecurity incidents, including one impacting" BEACON; BEACON remains temporarily offline; Governor Moore's statement that "states across the country, including Maryland, face coordinated AI-driven cybersecurity incidents"; the Maryland National Guard cyber units helping the response; no estimated time of restoration; online filing and weekly certifications paused. The release gives no state count and does not say how AI was used in these incidents.
+18. [Governor Wes Moore on X (Dec 11, 2026, 19:02 and 19:04 UTC; Dec 12, 2026, 01:07 UTC)](https://x.com/GovWesMoore/status/2131465069795926390). Used for: the Dec 11, 2026 addendum timeline: the "Cyber Incident Response Strategy" broadcast post (19:02 UTC), the post saying he signed a State of Emergency order after recent cyber incidents, including one that hit unemployment systems in several states (19:04 UTC), and the post "I've declared a State of Emergency to address recent cyber incidents" (01:07 UTC on Dec 12, 2026).
 
 ### Research and inspiration
 
@@ -232,9 +253,10 @@ The lesson for agencies: the account is the target, so the controls that matter 
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 10, 2026 | Page created for breaking long-form IA-040. | Initial publication |
+| Dec 12, 2026 | Added a Dec 11, 2026 addendum: Maryland Governor Wes Moore declared a State of Emergency, citing a wave of recent AI-driven cybersecurity incidents, including one affecting Maryland's BEACON unemployment system, and said states across the country, including Maryland, face coordinated AI-driven cybersecurity incidents. Added timeline rows and sources 17 and 18. Earlier text is unchanged. | New statement from Maryland's governor, verified Dec 12, 2026 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-040. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with any agency or outlet named here.
 
-Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal or tax advice.
+Times on this page are UTC only. Update Dec 12, 2026: added a dated addendum on Maryland Governor Wes Moore's State of Emergency of Dec 11, 2026, which cites AI-driven cybersecurity incidents, including one affecting BEACON, and his statement that states across the country, including Maryland, face coordinated AI-driven cybersecurity incidents. Added timeline rows and sources 17 and 18. Earlier text is unchanged. Checked against the governor's press release and X posts on Dec 12, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal or tax advice.

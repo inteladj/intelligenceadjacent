@@ -1,5 +1,5 @@
 ---
-title: "EVE Online's maker says stolen data ties characters to each other and, for some, to real names"
+title: "EVE Online breach: passwords and payments weren't taken, but characters can be linked to you"
 date: 2026-12-12
 slug: eve-online-account-data-breach-dec-2026
 summary: "Fenris Creations, formerly CCP Games and the maker of EVE Online and EVE Vanguard, says a third party took an internal credential for its login service from one of its websites on Dec 5, 2026 and used it to collect account information at scale. For most accounts the data was email addresses, account usernames and character names; for some, mostly accounts created before June 2019, it also included full name and date of birth. Passwords and payment information were not involved, and Fenris has found no evidence of any account takeover. Fenris has not said how many accounts were affected, who did it, or whether any demand was made."

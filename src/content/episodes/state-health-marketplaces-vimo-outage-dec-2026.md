@@ -3,7 +3,7 @@ title: "9 states' health insurance sign-up sites went down. Check whether your d
 date: 2026-12-12
 slug: state-health-marketplaces-vimo-outage-dec-2026
 summary: "Health insurance sign-up sites in nine states (Georgia, Illinois, Minnesota, Nevada, New Jersey, New Mexico, Oregon, Pennsylvania and Virginia) went offline from late Thursday, Dec 10, 2026, US time. They all run on the platform of one vendor, Vimo, which says it took its health exchange systems down. The federal agency that oversees the marketplaces says the state exchanges were taken offline for unscheduled maintenance due to unusual activity, and HealthCare.gov stayed up. On Dec 12, 2026 Vimo said service was restored in Georgia, Minnesota, New Jersey, New Mexico, Oregon and Virginia, and that it was still working on timelines for Illinois, Nevada and Pennsylvania. Several states moved their enrollment deadlines. One unnamed source told the Wall Street Journal the incident looked like coordinated unauthorized access; no official has confirmed that, named anyone behind it, or reported any data exposure."
-youtube: ""
+youtube: "https://youtu.be/Rw64vZV8fDU"
 tags:
   - vimo
   - health-insurance

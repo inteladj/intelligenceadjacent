@@ -3,7 +3,7 @@ title: "Instagram, Facebook and WhatsApp all went down for hours. Meta says it w
 date: 2026-12-14
 slug: meta-apps-global-outage-dec-2026
 summary: "Instagram, Facebook, WhatsApp, Messenger, Threads and Meta's AI agent Muse had problems worldwide on Dec 14, 2026. Outage tracker Downdetector shows user reports starting about 04:08 UTC, and reports had largely cleared by about 07:30 UTC. Feeds would not refresh and photos and videos would not send. At 12:33 UTC Meta spokesperson Andy Stone said a technical issue in an internal system disrupted some services and that it was not a cyber attack. Meta has not said what the issue was, how many people it affected, or why. Microsoft's Azure Storage outage the day before was also not a cyber attack, and Reuters calls the two unrelated."
-youtube: ""
+youtube: "https://youtu.be/TFs2hYn1_QM"
 tags:
   - meta
   - instagram

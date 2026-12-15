@@ -16,12 +16,15 @@ severity: Medium
 status: confirmed outage and vendor shutdown; cause, scope and any data exposure not confirmed
 episode: "IA-069"
 pillar: Incidents and breaches
-updated: 2026-12-12
+updated: 2026-12-15
 draft: false
 corrections:
   - date: 2026-12-12
     change: Page created for breaking Short IA-069.
     reason: Initial publication
+  - date: 2026-12-15
+    change: "Added a Dec 15, 2026 update: Pennsylvania (Pennie, Dec 13, 2026, evening), Illinois (Get Covered Illinois, outage Dec 10 to Dec 13) and Nevada (Nevada Health Authority, Dec 14, 2026) each say they are back online, so all nine marketplaces now report being restored. Nevada extended open enrollment through Jan 31, 2027, and keeps Dec 31, 2026 as the deadline for Jan 1 coverage. Changes made on Dec 10 were not kept. Added timeline rows and dated notes on the status and waiting-list lines. Earlier text is unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the official state and federal notices, NBC News, and the other outlets that covered it. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -30,7 +33,7 @@ corrections:
 
 - **What:** the health insurance sign-up sites in nine states went offline together from late Thursday, Dec 10, 2026, US time. They all run on one vendor's platform, Vimo, which says it took its systems down (sources 5, 7).
 - **Why, so far:** the federal agency that oversees the marketplaces, CMS, says the state exchanges were taken offline for unscheduled maintenance due to "unusual activity". Pennsylvania's marketplace says its vendor identified "a cyber security incident" (sources 5, 6).
-- **Status on Dec 12, 2026:** Vimo says service is restored in Georgia, Minnesota, New Jersey, New Mexico, Oregon and Virginia, and it is working with Illinois, Nevada and Pennsylvania on restoration timelines. HealthCare.gov was not affected (source 5).
+- **Status on Dec 12, 2026:** Vimo says service is restored in Georgia, Minnesota, New Jersey, New Mexico, Oregon and Virginia, and it is working with Illinois, Nevada and Pennsylvania on restoration timelines. HealthCare.gov was not affected (source 5). Update Dec 15, 2026: Pennsylvania (Dec 13, evening), Illinois (Dec 13) and Nevada (Dec 14) have each since said they are back online, so all nine marketplaces report being restored. See the Dec 15, 2026 update under Broader context and lessons learned.
 - **Do this now:** check your state's new deadline, enroll only through your state's official site or HealthCare.gov, and never pay anyone who offers to fix your enrollment (sources 1, 2, 4, 11).
 - **Not confirmed:** one unnamed source told the Wall Street Journal this looked like coordinated unauthorized access. No official has confirmed that, named anyone behind it, or reported any data exposure (sources 5, 7).
 - **The contrast:** it is easy to assume that a sign-up site going dark means your data was stolen. Illinois says no personal customer information was affected, and Georgia says its portal was not attacked. Neither is a full finding, and the investigation is still open (sources 2, 4, 7).
@@ -44,7 +47,7 @@ corrections:
 **You may be if you enroll through a state-run marketplace in Georgia, Illinois, Minnesota, Nevada, New Jersey, New Mexico, Oregon, Pennsylvania or Virginia.** The federal exchange, HealthCare.gov, stayed operational (source 5).
 
 - **Your state is on the "restored" list:** Georgia, Minnesota, New Jersey, New Mexico, Oregon and Virginia are back online, per Vimo. Check your state's own page for its deadline (sources 4, 5, 10).
-- **Your state is on the "waiting" list:** Illinois, Nevada and Pennsylvania had no restoration timeline from Vimo on Dec 12, 2026. Illinois and Pennsylvania have posted new deadlines (sources 1, 2, 5).
+- **Your state is on the "waiting" list:** Illinois, Nevada and Pennsylvania had no restoration timeline from Vimo on Dec 12, 2026. Illinois and Pennsylvania have posted new deadlines (sources 1, 2, 5). (Update Dec 15, 2026: Illinois, Nevada and Pennsylvania have each since said they are back online. Nevada's open enrollment now runs through Jan 31, 2027, and its deadline for Jan 1 coverage is Dec 31, 2026.)
 - **You are in Pennsylvania:** the new deadline is Dec 22, 2026 for coverage that starts Jan 1, 2027. Plans bought from Dec 23, 2026 through Jan 15, 2027 start Feb 1, 2027 (source 1).
 - **You are in Illinois:** the new deadline is Dec 31, 2026. Plans bought from Jan 1 through Jan 15, 2027 start Feb 1, 2027 (source 2).
 - **You are in Georgia:** the deadline moved from Dec 15 to Dec 22, 2026 (source 3).
@@ -66,6 +69,9 @@ Georgia says it was notified late Thursday evening of unusual activity in some s
 | Dec 12, 2026 | Time of day not published. Georgia says its portal is fully operational and the deadline stays Dec 22. | Georgia OCI |
 | Dec 12, 2026 | Time of day not published. Get Covered NJ is back online Saturday morning. | NJ101.5 |
 | Dec 12, 2026, 20:32 | NBC News updates: Vimo says six states are restored; Illinois, Nevada and Pennsylvania are not. | NBC News, Vimo |
+| Dec 13, 2026 | Time of day not published. Pennie says its platform is back online with full functionality (evening). | Pennie |
+| Dec 13, 2026 | Time of day not published. Get Covered Illinois says its platform is back online after a Dec 10 to 13 outage. | Get Covered Illinois |
+| Dec 15, 2026, 01:54 | Release dated Dec 14. Nevada says Nevada Health Link is fully restored; open enrollment runs to Jan 31. | Nevada Health Authority |
 
 **What people assume versus what the record says.**
 
@@ -154,6 +160,14 @@ Other outages and attacks were in the news the same week, including state unempl
 
 Open questions: whether anyone got in, which systems were touched, whether any data was viewed, who is responsible, when Illinois, Nevada and Pennsylvania will be back, and whether more states will move their deadlines. We will add a dated update if officials answer any of these.
 
+> **Update Dec 15, 2026 (all nine marketplaces report being back):** The three states that had no restoration timeline on Dec 12, 2026 have now each said they are back online.
+>
+> - **Illinois.** Get Covered Illinois' [site notice](https://getcovered.illinois.gov/latest-news.html) says the enrollment platform "was down from December 10-13 to address a security incident, but it is now safely back online," with the deadline for Jan 1 coverage extended to Dec 31.
+> - **Pennsylvania.** Pennie's [press release](https://agency.pennie.com/pennies-open-enrollment-deadline-has-been-extended-for-2027-coverage-until-december-22/), dated Dec 13, 2026, says that "as of the evening of Sunday, December 13th," the enrollment platform is back online and pennie.com is operating with full functionality. It says that, based on the facts known at this time, "there is no indication that consumer data was affected," and that the investigation with the vendor is ongoing. The deadline for Jan 1 coverage is Dec 22.
+> - **Nevada.** The Nevada Health Authority's [press release](https://www.gov.nv.gov/press-releases/nevada-health-link-back-online--deadline-for-open-enrollment-period-extended/) dated Dec 14, 2026 (the page's metadata shows it published at 01:54 UTC on Dec 15), "Nevada Health Link Back Online - Deadline for Open Enrollment Period Extended," says the platform "has been fully restored." It says the outage ran Dec 10 to Dec 14, after the agency was notified of an issue affecting exchange platforms run by its vendor, Vimo, in multiple states. Nevada extended open enrollment through Jan 31, 2027, and the deadline to enroll for Jan 1, 2027 coverage is still Dec 31, 2026. The [Nevada Health Link site](https://nevadahealthlink.com/) adds that the system did not keep any changes made on Thursday, Dec 10, so people who enrolled or made updates that day must do so again.
+>
+> Illinois and Pennsylvania say the same about Dec 10 actions. Pennsylvania says it is working to restore account actions over the coming weeks, but that repeating them by Dec 22 is the fastest way to finish. Nevada, Illinois and Pennsylvania give no cause. We did not re-check the other six states. Vimo has still not published a technical account, and nobody has publicly said who is behind the incident or whether any data was exposed.
+
 ## Free tools, trainings, and runbooks
 
 - [HealthCare.gov: protect yourself from Marketplace fraud and scams](https://www.healthcare.gov/protect-from-fraud-and-scams/). Official guidance on spotting scams and who never asks for payment.
@@ -195,7 +209,8 @@ Open questions: whether anyone got in, which systems were touched, whether any d
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 12, 2026 | Page created for breaking Short IA-069. | Initial publication |
+| Dec 15, 2026 | Added a Dec 15, 2026 update: Pennsylvania (Pennie, Dec 13, 2026, evening), Illinois (Get Covered Illinois, outage Dec 10 to Dec 13) and Nevada (Nevada Health Authority, Dec 14, 2026) each say they are back online, so all nine marketplaces now report being restored. Nevada extended open enrollment through Jan 31, 2027, and keeps Dec 31, 2026 as the deadline for Jan 1 coverage. Changes made on Dec 10 were not kept. Added timeline rows and dated notes on the status and waiting-list lines. Earlier text is unchanged. | New information, re-verified against primary sources on Dec 15, 2026 |
 
 ## About this page
 
-This companion page is the source of truth for Intelligence Adjacent episode IA-069. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with Vimo, any state marketplace, CMS, NBC News, the Wall Street Journal or any organization named here. Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is exploit guidance.
+This companion page is the source of truth for Intelligence Adjacent episode IA-069. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with Vimo, any state marketplace, CMS, NBC News, the Wall Street Journal or any organization named here. Times on this page are UTC only. Update Dec 15, 2026: added a dated update on Illinois, Nevada and Pennsylvania reporting their marketplaces back online, plus three timeline rows, checked on Dec 15, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is exploit guidance.

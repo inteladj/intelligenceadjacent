@@ -16,12 +16,15 @@ severity: High
 status: confirmed by the company's own page, notice and SEC filing; kind of incident, data involvement and restoration date not disclosed
 episode: "IA-061"
 pillar: Incidents and breaches
-updated: 2026-12-12
+updated: 2026-12-15
 draft: false
 corrections:
   - date: 2026-12-12
     change: Page created for long-form IA-061.
     reason: Initial publication
+  - date: 2026-12-15
+    change: "Added a Dec 15, 2026 update: Principal's service update page (marked Last updated: December 15, 2026, no time of day) and a CEO letter say systems are back online, customers can log in and view balances, and retirement customers can transact, with some service delays expected. Added a timeline row and a dated note on the status line. Earlier text is unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the company's own service page, blackout notice, CEO letter and SEC filing, employers' SEC filings, the statements of two other retirement systems, and the outlets that reported on them. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -29,7 +32,7 @@ corrections:
 ## TL;DR
 
 - **What:** Principal Financial Group says it identified suspicious activity in its technology environment late on Dec 2, 2026. It took certain back-end systems offline within minutes, and on Dec 3 took its customer-facing systems offline "out of an abundance of caution" (sources 1, 2).
-- **Status:** as of Dec 12, 2026, the company's page says there is no confirmed date for full restoration. Savers cannot direct investments, take loans or take distributions during the blackout (sources 1, 4).
+- **Status:** as of Dec 12, 2026, the company's page says there is no confirmed date for full restoration. Savers cannot direct investments, take loans or take distributions during the blackout (sources 1, 4). Update Dec 15, 2026: Principal now says its systems are back online, and retirement customers can transact. Its page no longer says there is no confirmed date for full restoration. See the Dec 15, 2026 update under Broader context and lessons learned.
 - **Money versus access:** the company says "Your retirement savings are secure and remain invested," and that core trading and asset management are operating. The lockout is about access, not a report of money taken (source 1).
 - **Not disclosed:** the kind of incident and whether any personal information was involved. The company's Dec 11 SEC filing says it believes the activity was contained (sources 1, 2).
 - **Do this now:** never share a password or verification code with anyone who contacts you. The company says it will never ask for them unexpectedly. Use the number on your plan paperwork (sources 1, 18).
@@ -64,6 +67,7 @@ The company says it found suspicious activity late on Dec 2, 2026, began contain
 | Dec 11, 2026 | Time of day not published. Company files Form 8-K: activity believed contained, no expected material financial impact | Principal (2) |
 | Dec 11, 2026 | Time of day not published. CEO letter; automated pension and annuity payments restored | Principal (3) |
 | Dec 12, 2026, 14:30 | Service page still dated Dec 11; no confirmed restoration date | Principal (1), our check |
+| Dec 15, 2026 | Time of day not published. Principal says systems are back online; retirement customers can transact. | Principal service update; Principal CEO letter |
 
 ## Scope and impact
 
@@ -145,6 +149,14 @@ No source connects these incidents to each other or names a shared cause. The NY
 
 > **Update Dec 14, 2026 (Principal service update):** Principal's service update page, marked "Last updated: December 14, 2026," says: "We are actively bringing our systems back online and continue to make progress in restoring critical services. Customers can now log in and view their accounts. Call centers can also verify balances. We are working to restore full functionality as soon as possible." The page gives no time of day for this update. It still says: "We do not yet have a confirmed date for full restoration." It also still says: "Our investigation into the nature and scope of this incident, including what information was involved, remains ongoing." And: "We do not have additional details to share about the nature of the activity at this time." So Principal says customers can log in and view their accounts again, but full functionality is not restored yet, and the type of incident is still not confirmed. ([Principal service update](https://www.principal.com/service-update))
 
+> **Update Dec 15, 2026 (Principal service update and CEO letter):** Principal's [service update page](https://www.principal.com/service-update) is now marked "Last updated: December 15, 2026" and no longer says systems are being brought back. It says: "Our systems are back online, and customers have access to the services they depend on." The page gives no time of day. A letter from the company's chair, president and CEO, dated Dec 15, 2026, carries the same message ([Principal CEO letter](https://www.principal.com/letter-from-our-ceo).
+>
+> - **What is restored.** "As of December 14, customers can log in to their accounts and view their balances. Retirement customers can transact." Call centers are open and prioritizing customers with urgent needs. Disability and insurance coverage remain in place, claims are being processed and paid, "including some disability payments that were temporarily interrupted," and payments are processing across its custody, pension and annuity businesses. Its core trading and asset management functions "remain operational." The letter adds that retirement customers can transact across web and mobile, and that payroll contributions are being invested.
+> - **What it still says is open.** The CEO letter says: "we do expect some service delays as we work through outstanding requests." The service page says the investigation into "the nature and scope of this incident, including what information was involved, remains ongoing," and that if the company determines personal information was affected, it will contact individuals as appropriate. The page's account of what happened is unchanged: suspicious activity identified late on Dec 2, back-end systems taken offline, and customer-facing systems taken offline on Dec 3.
+> - **What it does not say.** It gives no cause, no type of incident, and no count of affected people, and we found no group claiming responsibility. We do not guess at one.
+>
+> The earlier updates on this page describe the position on the dates shown.
+
 The lesson people assume is that a long outage means money is gone. The reality here is different: a company can take its own systems offline on purpose, keep the investments in place, and still leave savers unable to act for days. Access is part of the service.
 
 ## Free tools, trainings, and runbooks
@@ -202,7 +214,8 @@ The lesson people assume is that a long outage means money is gone. The reality 
 ## Corrections log
 
 - Dec 12, 2026: Page created for long-form IA-061.
+- Dec 15, 2026: Added a Dec 15, 2026 update: Principal's service update page (marked Last updated: December 15, 2026, no time of day) and a CEO letter say systems are back online, customers can log in and view balances, and retirement customers can transact, with some service delays expected. Added a timeline row and a dated note on the status line. Earlier text is unchanged.
 
 ## About this page
 
-This page is the companion to the Intelligence Adjacent video on the Principal 401(k) lockout. It separates what the company and filings confirm from what is only reported. It does not name an attacker, because none is confirmed. The video narration uses a synthetic voice, and a human reviewed the research. Dates are month-day-year and times are UTC.
+This page is the companion to the Intelligence Adjacent video on the Principal 401(k) lockout. It separates what the company and filings confirm from what is only reported. It does not name an attacker, because none is confirmed. The video narration uses a synthetic voice, and a human reviewed the research. Dates are month-day-year and times are UTC. Update Dec 15, 2026: added a dated update on Principal's statement that its systems are back online and one timeline row, checked on Dec 15, 2026.

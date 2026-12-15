@@ -17,12 +17,15 @@ severity: Informational
 status: under review
 episode: "IA-032"
 pillar: AI and security
-updated: 2026-12-08
+updated: 2026-12-15
 draft: false
 corrections:
   - date: 2026-12-08
     change: Page created for breaking Short IA-032.
     reason: Initial publication
+  - date: 2026-12-15
+    change: "Added a Dec 15, 2026 update: Apple's Dec 14, 2026 newsroom post says Siri Recap and Live Rewind will continue to be available in the developer and public betas, and The Verge (Dec 14, 2026, 18:16 UTC) reported the features are delayed. Neither source links this to the New Hampshire review, and we found no newer state action. Added a timeline row and a dated note on the status line. Earlier text is unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against Apple's own documents, the statutes involved, and the outlets that reported the review. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -30,7 +33,7 @@ corrections:
 ## TL;DR
 
 - **What:** On Dec 7, 2026, 404 Media published an emailed statement from the New Hampshire Department of Justice: its Data Privacy Unit "is actively reviewing this matter and has been in contact with Apple regarding the technology and its potential implications under New Hampshire law." The matter is Live Rewind and Siri Recap, two Audio Intelligence features on Apple Watch Series 12 and Apple Watch Ultra 4.
-- **Status:** A review, not a ruling. No finding, lawsuit or fine has been announced. The department said it cannot comment further during the review. Apple did not give 404 Media a statement. Illinois's attorney general's office did not confirm a review; it told 404 Media it encourages affected consumers to file a complaint.
+- **Status:** A review, not a ruling. No finding, lawsuit or fine has been announced. The department said it cannot comment further during the review. Apple did not give 404 Media a statement. Illinois's attorney general's office did not confirm a review; it told 404 Media it encourages affected consumers to file a complaint. Update Dec 15, 2026: Apple says Siri Recap and Live Rewind will stay in the developer and public betas with its 27.3 updates. We found no new state action. See the Dec 15, 2026 update under Broader context and lessons learned.
 - **What the features do:** Live Rewind shows the last 15 seconds of speech as text after a double-press of the Digital Crown, with a chime. Siri Recap summarizes conversations through the day. Apple says neither creates an audio recording, both are opt in, and both are in beta.
 - **What is disputed:** Apple says Siri Recap is designed to prioritize conversations the wearer is in. A 404 Media reporter says his watch summarized conversations he was not part of, and MacRumors says its own testing was consistent with that.
 - **Do this now:** If you wear one, turn Siri Recap off around people who have not agreed to it. To switch the features off, open the Watch app on your iPhone and go to Siri settings; Siri Recap also has a Control Center switch.
@@ -66,6 +69,7 @@ Gizmodo, AppleInsider, MacRumors and The Verge relayed the statement. AppleInsid
 | Dec 7, 2026, 17:04 | AppleInsider publishes its report on the New Hampshire review. | AppleInsider |
 | Dec 7, 2026, 17:31 | The Verge posts a short item on the review. | The Verge |
 | Dec 8, 2026 | Time of day not published. MacRumors reports its own testing and the review. | MacRumors |
+| Dec 14, 2026, 18:16 | The Verge reports Apple is delaying Siri Recap and Live Rewind; they stay in beta in Apple's 27.3 updates. | Apple Newsroom; The Verge |
 | Not published | Date of the New Hampshire statement itself. 404 Media says it asked Apple about it the week before Dec 7. | 404 Media |
 
 ## Scope and impact
@@ -149,6 +153,10 @@ The review is also part of a wider argument about wearable AI. Public Citizen to
 
 We will add an addendum if New Hampshire names a statute or announces a finding, if another state confirms a review, if Apple responds or changes how Siri Recap signals to bystanders, or when the features leave beta.
 
+> **Update Dec 15, 2026 (Apple keeps Siri Recap and Live Rewind in beta):** Apple's Dec 14, 2026 newsroom post about its 27.3 software updates says: "Siri Recap and Live Rewind will continue to be available in the developer and public betas" ([Apple Newsroom](https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/)). The Verge reported the same day at 18:16 UTC, under the headline "Apple is delaying Siri Recap and Live Rewind," that the two features "will remain in developer and public beta" and were originally supposed to arrive this year ([The Verge](https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind)).
+>
+> Apple's post does not mention the New Hampshire review, and the Verge article does not link the delay to it. We found no newer statement from New Hampshire's Department of Justice, and no new state action. Apple has not said why the features stay in beta. The review is still a review, not a ruling.
+
 ## Free tools, trainings, and runbooks
 
 - [Apple Support, About Audio Intelligence features](https://support.apple.com/en-us/148354). Apple's description of the features, requirements and controls.
@@ -194,9 +202,10 @@ We will add an addendum if New Hampshire names a statute or announces a finding,
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 8, 2026 | Page created for breaking Short episode IA-032. | Initial publication |
+| Dec 15, 2026 | Added a Dec 15, 2026 update: Apple's Dec 14, 2026 newsroom post says Siri Recap and Live Rewind will continue to be available in the developer and public betas, and The Verge (Dec 14, 2026, 18:16 UTC) reported the features are delayed. Neither source links this to the New Hampshire review, and we found no newer state action. Added a timeline row and a dated note on the status line. Earlier text is unchanged. | New information, re-verified against primary sources on Dec 15, 2026 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-032. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Update Dec 15, 2026: added a dated update on Apple keeping the two features in beta and one timeline row, checked on Dec 15, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

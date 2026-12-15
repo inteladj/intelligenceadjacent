@@ -17,12 +17,15 @@ severity: High
 status: actively exploited
 episode: "IA-051"
 pillar: Exploited vulnerabilities and patches
-updated: 2026-12-10
+updated: 2026-12-15
 draft: false
 corrections:
   - date: 2026-12-10
     change: Page created for breaking Short IA-051.
     reason: Initial publication
+  - date: 2026-12-15
+    change: "Added a Dec 15, 2026 update: the advisory for CVE-2026-0342 now shows Updated 2026-12-14 and no expected-date notes, and lists a fixed version for every branch, including the builds this page showed as due about Dec 16, 2026. Added a timeline row and a dated note on the Do this now line. Earlier text is unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against Palo Alto Networks' own advisory and its machine-readable version, the CVE record, CISA's Known Exploited Vulnerabilities catalog, national cyber agency alerts, and the security news sites that reported on them. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -32,7 +35,7 @@ corrections:
 - **What:** a flaw in how PAN-OS, the software on Palo Alto Networks firewalls, checks the cryptographic signature on SAML sign-in messages (CWE-347). The company says an unauthenticated user can cause a denial of service "by sending a specially crafted SAML response" or make "unauthorized requests from the firewall to internal services" (source 1).
 - **Status:** exploit attempts seen. The company says it "has become aware of exploit attempts on unpatched PAN-OS devices without mitigations applied," and rates exploit maturity as Attacked (source 1). CISA added CVE-2026-0342 to its Known Exploited Vulnerabilities (KEV) catalog on Dec 10, 2026, with a due date of Dec 24, 2026 (source 4).
 - **Who:** PA-Series and VM-Series firewalls and Panorama (virtual and M-Series), but only where a SAML authentication profile is configured and in active use. Cloud NGFW is not affected (source 1).
-- **Do this now:** check whether any service on the device uses a SAML authentication profile. If one does, upgrade to the fixed build for your branch. If your build is not out yet (several are due about Dec 16, 2026), move those services to a non-SAML profile or turn on the company's Threat Prevention signatures, and limit the management interface and Captive Portal to trusted internal addresses (source 1).
+- **Do this now:** check whether any service on the device uses a SAML authentication profile. If one does, upgrade to the fixed build for your branch. If your build is not out yet (several are due about Dec 16, 2026), move those services to a non-SAML profile or turn on the company's Threat Prevention signatures, and limit the management interface and Captive Portal to trusted internal addresses (source 1). (Update Dec 15, 2026: the advisory no longer lists expected dates, so the builds said to be due about Dec 16 are now listed as fixed versions. See the Dec 15, 2026 update under Broader context and lessons learned.)
 - **The contrast:** people hear "firewall flaw under attack" and assume a takeover. The advisory describes a crash and forced maintenance mode, plus requests sent to internal services. It does not describe a way to log in to the firewall or run code on it (sources 1, 4).
 - **Not said:** who is behind the attempts, when they started, how many devices were targeted, or whether any attempt succeeded. We do not guess.
 
@@ -68,6 +71,7 @@ The short version: Palo Alto Networks published the advisory on Dec 9, 2026, and
 | Dec 10, 2026 | Time of day not published. Advisory clarifies Threat IDs need SSL decryption only for management-interface SAML. | Palo Alto Networks |
 | Dec 10, 2026 | Time of day not published. CISA adds CVE-2026-0342 to KEV, catalog 2026.12.10, due Dec 24, 2026. | CISA |
 | Dec 10, 2026, 17:25 | Our check: the KEV feed for catalog 2026.12.10, released at this time, lists CVE-2026-0342. | Our check of CISA's feed |
+| Dec 13, 2026, 20:45 | Advisory revision 6 (the advisory page dates it Dec 14): expected dates removed for the remaining versions. | Palo Alto Networks (advisory record) |
 | Dec 16, 2026 | Time of day not published. Expected date for several remaining fixed builds, per the advisory. | Palo Alto Networks |
 | Dec 24, 2026 | Time of day not published. KEV due date for US federal civilian agencies. | CISA |
 
@@ -167,6 +171,10 @@ This is not the first SAML problem in PAN-OS. In 2020, Palo Alto Networks fixed 
 
 Edge devices are a steady target. Help Net Security reported this flaw alongside exploited flaws in other vendors' network gear in the same week (source 8). Patching closes this flaw, but it does not show what happened before the patch, so reviewing reboots and outbound traffic belongs next to upgrading. We will add a dated update if the company publishes more about the attempts or confirms a successful attack.
 
+> **Update Dec 15, 2026 (the advisory no longer lists expected dates):** Palo Alto Networks' [advisory for CVE-2026-0342](https://security.paloaltonetworks.com/CVE-2026-0342) now shows "Updated 2026-12-14," and its change timeline ends with "2026-12-14: Remove ETA for remaining versions." The advisory's machine-readable record logs that revision at Dec 13, 2026, 20:45 UTC, and gives a current release date of Dec 14, 2026, 04:42 UTC. Earlier revisions removed expected dates as builds were released (for example "Removed ETA for 11.1.6-h43 as the version is released" on Dec 10).
+>
+> The advisory now lists a fixed version for every branch with no expected-date notes, including the builds our table above shows as "still due about Dec 16, 2026": 12.1.4-h16 and 12.1.7-h16, 11.2.4-h26, 11.2.10-h20 and 11.2.13-h7, 11.1.4-h41, 11.1.7-h15, 11.1.10-h39 and 11.1.13-h19, and 10.2.7-h42, 10.2.13-h30 and 10.2.16-h15. We read the advisory only. We did not check the company's software download portal. The rest is unchanged: exploit attempts are reported, the KEV due date is Dec 24, 2026, and the SAML profile exposure conditions and mitigations still apply.
+
 ## Free tools, trainings, and runbooks
 
 - [Palo Alto Networks security advisory CVE-2026-0342](https://security.paloaltonetworks.com/CVE-2026-0342). Affected and fixed builds, exposure conditions, mitigations, and Threat IDs.
@@ -211,9 +219,10 @@ Edge devices are a steady target. Help Net Security reported this flaw alongside
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 10, 2026 | Page created for breaking Short IA-051. | Initial publication |
+| Dec 15, 2026 | Added a Dec 15, 2026 update: the advisory for CVE-2026-0342 now shows Updated 2026-12-14 and no expected-date notes, and lists a fixed version for every branch, including the builds this page showed as due about Dec 16, 2026. Added a timeline row and a dated note on the Do this now line. Earlier text is unchanged. | New information, re-verified against primary sources on Dec 15, 2026 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-051. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with Palo Alto Networks, CISA, or any organization named here.
 
-Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Update Dec 15, 2026: added a dated update on the advisory removing its remaining expected dates, plus one timeline row, checked on Dec 15, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

@@ -16,7 +16,7 @@ severity: High
 status: investigating
 episode: "IA-015"
 pillar: Breaches and incidents
-updated: 2026-12-07
+updated: 2026-12-15
 draft: false
 corrections:
   - date: 2026-12-05
@@ -28,6 +28,9 @@ corrections:
   - date: 2026-12-07
     change: Added a Dec 7, 2026 addendum on G.SKILL's official security notice, which confirms unauthorized modifications to software download links, says the affected links were removed on Dec 5, 2026 (UTC+8 date), and advises users who downloaded from the official site on or after Nov 30, 2026, not to run those files and to do a clean Windows install if they already did. Updated the Status line, the timeline, the checklist, and the sources. The earlier wording that G.SKILL had not published a statement was true when this page was first published and is left as the Dec 5 record.
     reason: Official G.SKILL security notice, verified Dec 7, 2026
+  - date: 2026-12-15
+    change: "Added a Dec 15, 2026 update on G.SKILL's replacement security notice: the link-modification window is now Nov 30 to Dec 5, 2026 (UTC+8), more products are listed (WigiDash, Phoenix Blade, RIPJAWS KM570, KM780, MX780, SR910 and SV710 software or firmware), and G.SKILL is reviewing whether member-account and RMA data was accessed. Added a timeline row. Earlier text is unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the primary reporting and the vendor's own pages. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -35,7 +38,7 @@ corrections:
 ## TL;DR
 
 - **What:** BleepingComputer reports that software download links on G.SKILL's official website were changed to point to a lookalike domain, gskill[.]cfd. It says it independently confirmed that the domain serves malware. The sample it analyzed poses as G.SKILL's Trident Z Lighting Control. It installs a real, signed app called Twake Desktop with a tampered file that runs a JavaScript backdoor.
-- **Status:** On Dec 7, 2026, G.SKILL published a security notice confirming unauthorized modifications to software download links on its official website, which redirected users to malicious downloads. It says it removed the affected links on Dec 5, 2026 (UTC+8 date; no time of day is given). Its IT team is investigating. The notice does not say how many users were affected, how the links were changed, or when the change began. No attacker has been named.
+- **Status:** On Dec 7, 2026, G.SKILL published a security notice confirming unauthorized modifications to software download links on its official website, which redirected users to malicious downloads. It says it removed the affected links on Dec 5, 2026 (UTC+8 date; no time of day is given). Its IT team is investigating. The notice does not say how many users were affected, how the links were changed, or when the change began. No attacker has been named. Update Dec 15, 2026: G.SKILL replaced its notice. The link-modification window is now Nov 30 to Dec 5, 2026 (UTC+8), more products are listed, and the company is reviewing whether member-account and RMA data was accessed. See the Dec 15, 2026 update under Broader context and lessons learned.
 - **Do this now:** If you downloaded G.SKILL software from its official site on or after Nov 30, 2026, do not run any installer or executable from that period. If you already ran one, G.SKILL strongly recommends a clean Windows install, because the full extent of what ran is unknown. Change passwords for potentially affected accounts from a separate, trusted device while the affected computer is powered off. Search your drive for a folder named `TechMaxliteTechSoft`. If you never downloaded G.SKILL software from the site in that window, this incident does not touch you.
 - **The contrast:** people assume a signed app is a safe app, and that a download from the vendor's own page is safe. Here the signature belongs to the borrowed Twake program, not to the tampered file it loads, and the vendor's page is where the bad links were.
 
@@ -83,6 +86,7 @@ The same notice advises users who downloaded software from the official G.SKILL 
 | Dec 4, 2026 | Time of day not published. G.SKILL had not responded to BleepingComputer at publication. | BleepingComputer |
 | Dec 5, 2026 | Time of day not published. UTC+8 date, not converted. The company says it removed the affected download links. | G.SKILL security notice |
 | Dec 7, 2026 | Time of day not published. G.SKILL publishes a security notice confirming the unauthorized download-link changes. | G.SKILL security notice |
+| Dec 15, 2026 | Time of day not published. G.SKILL replaces its Dec 7 notice: window Nov 30 to Dec 5, more products. | G.SKILL security notice (Dec 15, 2026) |
 
 ## Scope and impact
 
@@ -203,6 +207,15 @@ Cyber Security News notes a separate case in which Q-Dir and DesktopOK installer
 
 This page now includes a Dec 7, 2026 addendum on G.SKILL's official security notice. We will add another update if the company gives a victim count, says how the links were changed, or names an attacker.
 
+> **Update Dec 15, 2026 (G.SKILL replaces its Dec 7 notice):** G.SKILL posted an updated security notice dated Dec 15, 2026 (a UTC+8 date; no time of day), which says it "replaces the notice posted on December 7, 2026" and will be updated as the investigation continues ([G.SKILL security notice](https://www.gskill.com/community/1502239313/1796637082/G.SKILL-Issues-Security-Notice-Regarding-Website-Software-Downloads)).
+>
+> - **A bounded window.** G.SKILL now says: "Between November 30, 2026, and December 5, 2026 (UTC+8), some download links pointed to malicious files hosted on a fraudulent lookalike domain, gskill.cfd." It removed software download functions on Dec 5, 2026 (UTC+8), and downloads stay suspended. It says these dates come from its investigation to date and may be revised.
+> - **More products named.** Besides Trident Z Lighting Control (versions 1.00.31 through 1.00.38), the notice lists WigiDash software (v1.0.8755.30239 through v1.2.9760.30359), the Phoenix Blade toolbox and driver (v1.0, r1709 and r2321), RIPJAWS KM570 and KM780 keyboard software (versions 0.90 and 2.00 through 2.04), RIPJAWS MX780 mouse software (0.78, 1.01 and 1.03), RIPJAWS KM570 MX keyboard firmware (v21), RIPJAWS SR910 software (0.1.0.19) and RIPJAWS SV710 software (0.1.0.18). It adds "any other software or driver downloaded from gskill.com during this period."
+> - **Company data under review.** G.SKILL says it is investigating whether information on its own systems, "including gskill.com member account information and product return (RMA) requests, was accessed." It says: "We have not confirmed any such access to date." If it finds personal information was affected, it says it will notify people and authorities as required by law.
+> - **Still open.** G.SKILL says it is "still confirming how the links were changed and whether any other part of our systems was affected." The notice repeats the signs to check for: an installer of about 105 MB (the genuine Trident Z Lighting Control download is about 7.5 MB), a download history showing gskill.cfd, and startup entries named "Twake Desktop" or "PiCoor.exe." It warns that a clean antivirus scan may not mean a computer is safe, and that anyone who ran the file should reinstall Windows after securing their accounts from a clean device.
+>
+> The Dec 7, 2026 addendum above describes the earlier notice. We name no attacker and do not guess at one.
+
 ## Free tools, trainings, and runbooks
 
 - [Microsoft Sysinternals Autoruns](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns) lists everything that starts at logon, including entries Task Manager does not show.
@@ -245,9 +258,10 @@ This page now includes a Dec 7, 2026 addendum on G.SKILL's official security not
 | --- | --- | --- |
 | Dec 5, 2026 | Page created as a draft for breaking Short episode IA-015. The YouTube link is empty. | Initial draft, awaiting script approval and a video URL |
 | Dec 7, 2026 | Added an addendum on G.SKILL's Dec 7, 2026 security notice, which confirms unauthorized modifications to software download links, says the affected links were removed on Dec 5, 2026 (UTC+8 date), and advises users who downloaded from the official site on or after Nov 30, 2026, not to run those files and to do a clean Windows install if they already did. Updated the Status line, the timeline, the checklist, and the sources. The earlier wording that G.SKILL had not published a statement was true when this page was first published and is left as the Dec 5 record. | Official G.SKILL security notice, verified Dec 7, 2026 |
+| Dec 15, 2026 | Added a Dec 15, 2026 update on G.SKILL's replacement security notice: the link-modification window is now Nov 30 to Dec 5, 2026 (UTC+8), more products are listed (WigiDash, Phoenix Blade, RIPJAWS KM570, KM780, MX780, SR910 and SV710 software or firmware), and G.SKILL is reviewing whether member-account and RMA data was accessed. Added a timeline row. Earlier text is unchanged. | New information, re-verified against primary sources on Dec 15, 2026 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-015. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Last updated Dec 7, 2026, to record G.SKILL's official security notice, including the Dec 5, 2026 (UTC+8 date) link removal and the Nov 30, 2026 advice window. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Update Dec 15, 2026: added a dated update on G.SKILL's replacement security notice and one timeline row, checked against the notice on Dec 15, 2026. Last updated Dec 7, 2026, to record G.SKILL's official security notice, including the Dec 5, 2026 (UTC+8 date) link removal and the Nov 30, 2026 advice window. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

@@ -2,7 +2,7 @@
 title: "Updating isn't enough: Ledger tells some Taproot users to move funds after a signing flaw"
 date: 2026-12-12
 slug: ledger-taproot-signing-flaw-dec-2026
-summary: "Ledger says a flaw in a randomness function in its software development kit can let a private key be recovered once that key has signed enough transactions. It says Taproot Bitcoin accounts (addresses starting with bc1p) that sent bitcoin with a Ledger Bitcoin app older than version 2.6.0 may be at risk, along with seven other device apps. Ledger's steps are in order: update first, then move the funds, because signatures already on the blockchain stay public. The recovery phrase is not affected. Ledger says about 1 BTC has been found in transactions consistent with potential exploitation, and that the figure may change. Outside analysts report larger numbers that Ledger has not confirmed."
+summary: "Ledger says a flaw in a randomness function in its device operating system (Ledger OS) can let a private key be recovered once that key has signed enough transactions. It says Taproot Bitcoin accounts (addresses starting with bc1p) that sent bitcoin with a Ledger Bitcoin app older than version 2.6.0 may be at risk, along with seven other device apps. Ledger's steps are in order: update first, then move the funds, because signatures already on the blockchain stay public. The recovery phrase is not affected. Ledger says about 1 BTC has been found in transactions consistent with potential exploitation, and that the figure may change. Outside analysts report larger numbers that Ledger has not confirmed."
 youtube: "https://youtu.be/FIi4pvCBwDc"
 tags:
   - ledger
@@ -16,20 +16,23 @@ severity: High
 status: confirmed by Ledger's own support pages and posts; drain totals and the cause of every reported loss not confirmed
 episode: "IA-066"
 pillar: Incidents and breaches
-updated: 2026-12-12
+updated: 2026-12-15
 draft: false
 corrections:
   - date: 2026-12-12
     change: Page created for breaking Short IA-066.
     reason: Initial publication
+  - date: 2026-12-15
+    change: "Corrected the root cause. We wrote that the flaw was in a randomness function in Ledger's SDK, following Ledger's Dec 11, 2026 post on X. Ledger's Dec 15, 2026 technical report places it in the Ledger OS function cx_bn_rng(), and says the SDK used that function's output as the signature nonce. Updated the summary and added dated notes where the page said SDK. Also added a Dec 15, 2026 update: Ledger learned of the issue on Dec 10, 2026 at 19:00 UTC through its bug bounty, and its support page, updated 12/15/2026, now gives Nano S users a path (Bitcoin app 2.2.10, then move funds). Added timeline rows. Earlier text is otherwise unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against Ledger's own support pages and posts, the code changes it points to, the outside analysts who reported drained addresses, and the outlets that covered it. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
 
 ## TL;DR
 
-- **What:** Ledger says a randomness function in its software development kit (SDK), the shared code its device apps use, made the one-time values used in some signatures slightly uneven. With enough signatures from the same key, that key can be recovered (sources 1, 6).
-- **Status:** Ledger says its investigation is complete and fixes are available: Bitcoin app 2.6.0 and new Ledger OS versions. Its technical report is not out yet (sources 6, 14).
+- **What:** Ledger says a randomness function in its software development kit (SDK), the shared code its device apps use, made the one-time values used in some signatures slightly uneven. With enough signatures from the same key, that key can be recovered (sources 1, 6). (Update Dec 15, 2026: Ledger's technical report places the root cause in the Ledger OS function cx_bn_rng(), not in the SDK itself. See the corrections log.)
+- **Status:** Ledger says its investigation is complete and fixes are available: Bitcoin app 2.6.0 and new Ledger OS versions. Its technical report is not out yet (sources 6, 14). Update Dec 15, 2026: Ledger published its technical report on Dec 15, 2026. See the Dec 15, 2026 update under Broader context and lessons learned.
 - **Who:** Taproot Bitcoin accounts (addresses starting with bc1p) that sent bitcoin with a Ledger Bitcoin app older than version 2.6.0. Ledger also lists seven other device apps: Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi and Solar (sources 1, 6).
 - **Exploited?** Ledger says about 1 BTC has been identified in transactions consistent with potential exploitation. That is not the same as confirmed theft of that amount, and the figure may change (source 5).
 - **Do this now:** update first, then move the funds. Ledger's steps are in order, and updating alone does not protect an account that has already signed, because past signatures stay public on the blockchain (sources 1, 10).
@@ -47,7 +50,7 @@ corrections:
 
 - **Check your account type:** in Ledger Wallet, open Accounts and look at the label next to each Bitcoin account. If none says Taproot, your Bitcoin accounts are not affected. All Taproot addresses start with bc1p (source 2).
 - **If it is a Taproot account:** open it and look at the transactions. Only Received transactions means you are not affected, but update the Bitcoin app to 2.6.0 before you send from it. At least one Sent transaction made before you updated means you are affected. Swaps and sales count as sends. If you are not sure which app version you had at the time, treat it as affected (source 2).
-- **If you have a Ledger Nano S:** any send counts, because version 2.6.0 is not available for the Nano S (source 2).
+- **If you have a Ledger Nano S:** any send counts, because version 2.6.0 is not available for the Nano S (source 2). (Update Dec 15, 2026: Ledger's support page now gives Nano S users a path: update the Bitcoin app to version 2.2.10 first, then move funds. See the Dec 15, 2026 update under Broader context and lessons learned.)
 - **If you use one of the seven other apps:** Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi or Solar. Ledger says to update, then move the funds if you signed many transactions from the same address (source 6).
 - **If you use bc1q, SegWit or Legacy Bitcoin accounts only:** Ledger says they are not at risk from this flaw (source 1).
 
@@ -63,14 +66,17 @@ Later the same day Ledger said its investigation was complete. It named the root
 | Oct 19, 2026, 07:06 | PR #574 is merged. | GitHub |
 | Nov 12, 2026 | Time of day not published. Bitcoin app 2.6.0 is dated; its changelog does not mention the signing change. | Ledger changelog |
 | Dec 1, 2026, 15:38 | The first of 22 Taproot addresses that Bitquery counts as emptied in a first wave. | Bitquery |
+| Dec 10, 2026, 19:00 | Ledger says its security team receives a bug bounty report describing the Taproot key-recovery issue. | Ledger technical report |
 | Dec 10, 2026, 22:32 | Robert Clarke warns publicly that old Ledger Taproot addresses can be emptied. | Robert Clarke on X |
 | Dec 11, 2026, 05:14 | Galaxy Research reports 22 emptied Taproot addresses, 1.1 BTC, and a 1,211 BTC upper limit. | Galaxy Research |
 | Dec 11, 2026, 09:40 | Ledger confirms the Taproot issue and tells affected users to update, then move funds. | Ledger on X |
+| Dec 11, 2026, 10:00 | Ledger says the Bitcoin app with synthetic nonces is also released for Nano S. | Ledger technical report |
 | Dec 11, 2026, 11:43 | Ledger says about 1 BTC is consistent with potential exploitation, and that this may change. | Ledger on X |
 | Dec 11, 2026, 16:55 | Ledger says the investigation is complete, names the SDK randomness cause and seven more apps. | Ledger on X |
 | Dec 11, 2026, 17:21 | Galaxy Research updates its count to 25 sweeps and 5.67 BTC. | Galaxy Research |
 | Dec 12, 2026, 09:17 | Ledger: "The technical investigation is complete, and fixes are available." | Ledger on X |
 | Dec 12, 2026 | Time of day not published. Bitquery reports 22 plus 422 emptied Taproot addresses; the count is not final. | Bitquery |
+| Dec 15, 2026 | Time of day not published. Ledger publishes its technical report; its support page gives Nano S users a path. | Ledger technical report; Ledger support page |
 
 **What people assume versus what the record says.**
 
@@ -102,7 +108,7 @@ This table keeps what Ledger says apart from what is not known.
 
 Some signature schemes need a fresh random value for every signature. If those values are even slightly uneven, each signature leaks a small hint about the key. One hint is useless. Many hints from the same key can be combined to recover it. Ledger says that is the case here: "The bias is small but with enough signatures from the same key, it can be exploited to recover that key" (source 6).
 
-Ledger places the fault in how its SDK converted the hardware random number generator's output into values in the required range, not in the generator itself. The same defect is why seven more device apps are on the list (source 6).
+Ledger places the fault in how its SDK converted the hardware random number generator's output into values in the required range, not in the generator itself. The same defect is why seven more device apps are on the list (source 6). (Update Dec 15, 2026: Ledger's technical report names the Ledger OS function cx_bn_rng() as the place of the fault. See the corrections log.)
 
 **The Bitcoin app fix.** A code change opened on Oct 8, 2026 and merged on Oct 19, 2026 made the Bitcoin app compute the one-time value for Taproot signatures from the message and extra randomness, as the Bitcoin signature standard BIP-340 recommends, instead of relying only on the device's random number source. It also verifies each signature after signing. Version 2.6.0 contains the change and is dated Nov 12, 2026. The changelog does not mention it (sources 12, 13).
 
@@ -136,7 +142,7 @@ There are no network indicators for this issue. The useful checks are about your
 2. If it did, update the Bitcoin app to 2.6.0 in Ledger Wallet first. Install a Ledger OS update first if one is needed to reach that version (source 1).
 3. Only then move the funds. Ledger recommends a new 24-word recovery phrase created on the updated device. At minimum, move them to a different Bitcoin account or a bc1q address. Moving them to the next address in the same Taproot account is not enough (source 1).
 4. Check the destination address on the device screen (source 1).
-5. If you have a Nano S, move your Taproot funds now to a Native SegWit (bc1q) account, with a fee high enough to confirm quickly, and do not use Taproot on that account again (source 1).
+5. If you have a Nano S, move your Taproot funds now to a Native SegWit (bc1q) account, with a fee high enough to confirm quickly, and do not use Taproot on that account again (source 1). (Update Dec 15, 2026: Ledger's support page now says Nano S users should first update the Bitcoin app to version 2.2.10, then move funds.)
 6. If you hold Ordinals, inscriptions or Runes, first move them to a new recovery phrase with an Ordinals-aware wallet (Ledger names Xverse), then move the remaining bitcoin. Ledger says this keeps them from being lost permanently (source 1).
 7. Avoid reusing Bitcoin addresses. Reuse puts more signatures on one key (source 1).
 8. Ignore anyone who contacts you offering to recover funds. Ledger says not to engage accounts claiming to be Ledger staff (source 17).
@@ -169,6 +175,15 @@ This is a case of a flaw that is fixed going forward but stays dangerous for wha
 Outside analysts counted drained addresses before Ledger spoke. Galaxy Research counted 22 on Dec 11, 2026, then 25 with 5.67 BTC later the same day. Bitquery counted 22 first-wave addresses with 1.19 BTC, then 422 more after the public warning, and says 310 by a stricter test. The counts use different methods and may overlap, so they cannot be added. Both firms say the blockchain cannot show which device signed, and Bitquery says no owner of its first 22 addresses has confirmed a theft to it. The firms also published upper limits on the bitcoin at risk (1,211 BTC and 1,646 BTC), which count Taproot addresses of any brand (sources 8, 9, 10).
 
 Open questions: when Ledger first knew, why the November changelog was silent, and how much was taken. We will add a dated update if Ledger changes its figure or steps, publishes its technical report, or says whether the seven other apps were involved in any theft.
+
+> **Update Dec 15, 2026 (Ledger technical report and a path for Nano S users):** Ledger published "OS Randomness & Signatures: A Technical Report," dated 12/15/2026 ([Ledger technical report](https://www.ledger.com/blog-os-randomness-signatures-technical-report)).
+>
+> - **Root cause, and a correction.** Ledger places the fault in a Ledger OS function, cx_bn_rng(), which returns a random number between 1 and n-1. The report says the function drew 40 random bytes but loaded them into a 64-byte working number and left the other 24 bytes at zero, then reduced modulo n-1, which is divisible by 64 for the curve Bitcoin uses. The result was that the six lowest bits of every value were always 000001. Only apps using Schnorr signatures in random-nonce mode were affected, because the SDK used the output of this function directly as the signature nonce. Our earlier text, following Ledger's Dec 11, 2026 post on X, called the cause a randomness function in the SDK. See the corrections log.
+> - **Timeline from the report.** Ledger says its security team received the report through its Bug Bounty Program on Dec 10, 2026 at 19:00 UTC (8:00 PM CET), and that the researcher shared his findings on X at 22:32 UTC. It says it found and fixed the root cause on Dec 11 and released Ledger OS with updated apps on all devices, including Nano S, at 16:55 UTC. It also says Bitcoin app 2.6.0 (Nov 12, 2026) was not a response to this issue: "It was an improvement to bring our implementation closer to the BIP340 recommendations, made before we knew about the bias."
+> - **Affected apps.** Bitcoin Taproot (app 2.5.1 and earlier on all devices except Nano S, and 2.2.9 on Nano S), Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi and Solar. Not affected: Secret Recovery Phrases and the hardware random number generator.
+> - **Nano S.** Ledger's support page, "Ledger security update: Bitcoin Taproot," now reads "Last updated: 12/15/2026" and gives Nano S users a path ([Ledger support page](https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot)). Step 1: update the Ledger Bitcoin app to version 2.2.10, installing a Ledger OS update first if one is needed to get it. Step 2, only then, move Taproot funds. Ledger recommends moving them to a new 24-word Secret Recovery Phrase generated on a device running app 2.2.10. At minimum, move them to a different Bitcoin account or a bc1q address, because moving them to the next address in the same Taproot account is not enough. The technical report adds that Nano S users should update Ledger OS to version 2.1.0, reinstall their apps and migrate to a Native SegWit (bc1q) account.
+>
+> Earlier lines on this page that say version 2.6.0 is not available for the Nano S, or that the technical report is not out yet, describe the position on Dec 11 and Dec 12, 2026. The report does not give a loss total, and we do not add one.
 
 ## Free tools, trainings, and runbooks
 
@@ -218,7 +233,8 @@ Open questions: when Ledger first knew, why the November changelog was silent, a
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 12, 2026 | Page created for breaking Short IA-066. | Initial publication |
+| Dec 15, 2026 | Corrected the root cause. We wrote that the flaw was in a randomness function in Ledger's SDK, following Ledger's Dec 11, 2026 post on X. Ledger's Dec 15, 2026 technical report places it in the Ledger OS function cx_bn_rng(), and says the SDK used that function's output as the signature nonce. Updated the summary and added dated notes where the page said SDK. Also added a Dec 15, 2026 update: Ledger learned of the issue on Dec 10, 2026 at 19:00 UTC through its bug bounty, and its support page, updated 12/15/2026, now gives Nano S users a path (Bitcoin app 2.2.10, then move funds). Added timeline rows. Earlier text is otherwise unchanged. | New information, re-verified against primary sources on Dec 15, 2026 |
 
 ## About this page
 
-This companion page is the source of truth for Intelligence Adjacent episode IA-066. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with Ledger, Galaxy, Bitquery, Cointelegraph or any organization named here. Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is financial advice or exploit guidance.
+This companion page is the source of truth for Intelligence Adjacent episode IA-066. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with Ledger, Galaxy, Bitquery, Cointelegraph or any organization named here. Times on this page are UTC only. Update Dec 15, 2026: corrected the root cause from the SDK to the Ledger OS function cx_bn_rng() (see the corrections log) and added a dated update on Ledger's technical report and its Nano S path, checked against both pages on Dec 15, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is financial advice or exploit guidance.

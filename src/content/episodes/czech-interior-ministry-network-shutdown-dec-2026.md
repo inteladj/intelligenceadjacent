@@ -18,12 +18,15 @@ severity: High
 status: ongoing; attack type, attacker and cause not confirmed
 episode: "IA-058"
 pillar: Incidents and breaches
-updated: 2026-12-11
+updated: 2026-12-15
 draft: false
 corrections:
   - date: 2026-12-11
     change: Page created for breaking Short IA-058.
     reason: Initial publication
+  - date: 2026-12-15
+    change: "Added a Dec 15, 2026 update on the Dec 14, 2026 press conference, as reported by ČTK, Radio Prague International and ISVS.CZ: a probable entry point (a trade union's internet-facing application on police infrastructure, through an account whose password dated from 2014), an indicated link to an earlier undetected intrusion from October 2023 to February 2025, citizen services working, internal systems expected to take weeks, and NemesIIS use still unconfirmed. We found no ministry page. Added a timeline row. Earlier text is unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the Czech Interior Ministry's own notices, the Digital and Information Agency's notices, the national cyber agency's alert, and the outlets that covered it. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -32,7 +35,7 @@ corrections:
 
 - **What:** the Czech Interior Ministry says it detected a "very serious and forceful" cyberattack on Dec 10, 2026 and disconnected all interconnected systems as a precaution. The Citizen Portal, the Public Administration Portal and the eDoklady digital ID app went down (sources 2, 3, 4, 6, 7).
 - **Impact on Dec 11:** services that depend on population registration, ID cards, travel documents and driver's licenses were suspended for the day. The ministry's, police and fire service websites were also down, while emergency phone lines kept working (sources 2, 4, 6, 8).
-- **Status:** forensics are ongoing. The interior minister believes the quick disconnect prevented data theft and says the state kept control of its systems. He has not confirmed that no data was taken (sources 3, 7).
+- **Status:** forensics are ongoing. The interior minister believes the quick disconnect prevented data theft and says the state kept control of its systems. He has not confirmed that no data was taken (sources 3, 7). Update Dec 15, 2026: on Dec 14 the deputy minister named a probable way in, a trade union's internet-facing application on police infrastructure, as reported by ČTK. See the Dec 15, 2026 update under Broader context and lessons learned.
 - **Not confirmed:** the attack type, the attacker and the cause. The ministry's own Dec 11 update says the cause and the originator are not yet confirmed. Officials declined to say whether it was ransomware (sources 2, 10, 15).
 - **One unconfirmed report:** Deník N reports, citing one unnamed source, that the NemesIIS flaw (CVE-2026-142748) was used. Other outlets say the ministry has not confirmed it (sources 11, 12).
 - **Do this now:** if you run Windows web servers, make sure the .NET Framework update from Dec 8, 2026 is installed and the server was restarted. That is good practice whatever the cause turns out to be (sources 13, 16). If you live in Czechia, carry your physical ID card and do not rely only on the eDoklady app (sources 2, 9).
@@ -69,6 +72,7 @@ The ministry told the public on Dec 10 that an ongoing attack forced emergency s
 | Dec 11, 2026 | Time of day not published. DIA says the Citizen Portal, PVS and eDoklady stay unavailable. | DIA |
 | Dec 11, 2026, 10:16 | The ministry posts on X that the cause and the originator are not yet confirmed. | Ministry via ISVS.CZ |
 | Dec 11, 2026, 18:20 | Deník N reports, from one unnamed source, that NemesIIS was used. Not confirmed. | Deník N |
+| Dec 14, 2026 | Time of day not published. Deputy minister names a probable way in (reported by ČTK); no ministry page found. | ČTK via Deník; Radio Prague International; ISVS.CZ |
 
 The Dec 10 post on X went out shortly before 17:00 UTC, according to Czech Television and hasici.cz. Time of day is not published for the other rows. The minister's phrase was Thursday afternoon, and we do not convert it (sources 9, 14).
 
@@ -97,7 +101,7 @@ This table keeps what is confirmed apart from what is not known.
 
 ## Technical breakdown
 
-**What is known about how.** Nothing about the mechanism is confirmed. Officials said they are examining several possible attack vectors and gave no technical details, and the investigation has not disclosed how the attackers got in (source 15). The deputy minister said the attackers did not directly target the basic registers or the administrative registry systems. The attack was unusual in the number of operations made in a very short time (sources 3, 6, 7, 10).
+**What is known about how.** Nothing about the mechanism is confirmed. Officials said they are examining several possible attack vectors and gave no technical details, and the investigation has not disclosed how the attackers got in (source 15). The deputy minister said the attackers did not directly target the basic registers or the administrative registry systems. The attack was unusual in the number of operations made in a very short time (sources 3, 6, 7, 10). (Update Dec 15, 2026: a probable entry point was named on Dec 14, 2026, as reported by ČTK. See the Dec 15, 2026 update under Broader context and lessons learned.)
 
 **Why one shutdown reached so far.** The ministry's network was not segmented in a way that could have contained the shutdown, and it still hosts systems that were legally moved to the Digital and Information Agency (DIA). Disconnecting it took out identity services run by another agency, and registers that local authorities rely on for document issuance (sources 3, 10).
 
@@ -159,6 +163,17 @@ The NemesIIS flaw is covered in [IA-035](https://intelligenceadjacent.com/episod
 
 We will add a dated update if the ministry or NÚKIB names the attack vector or a CVE, an attacker or a data theft is confirmed, or the ministry changes what it has said.
 
+> **Update Dec 15, 2026 (Dec 14 press conference, as reported):** On the evening of Dec 14, 2026, after an emergency meeting of the ministry's crisis team, Deputy Interior Minister Lukáš Klučka named a probable way in. The details below come from the Czech news agency ČTK and outlets that carry it. We found no page on the ministry's own site that describes them, so treat them as reported, not as a ministry document.
+>
+> - **Entry point.** An application used by a trade union that operates outside the ministry. It ran on a virtual server in police infrastructure and was connected to the public internet ([Radio Prague International](https://english.radio.cz/cyberattack-interior-ministry-systems-came-through-trade-union-app-8905264); [Deník, citing ČTK](https://www.denik.cz/cesko/kyberutok-na-ministerstvo-vnitra-lukas-klucka-odborovy-svaz/)).
+> - **The account.** The attacker used an account whose password dated from 2014 and had not been changed until last week. The account was last active in August 2025, then sat idle until the attack ([ISVS.CZ technical summary](https://www.isvs.cz/kyberutok-na-ministerstvo-vnitra-technicky-souhrn/); Radio Prague says the account address dates from 2014).
+> - **A link to an earlier intrusion.** Klučka said there are indications that the current attack is connected to an earlier intrusion in which an attacker moved through the ministry's network from October 2023 to February 2025 without being noticed, and which was confirmed in June 2025. ISVS.CZ says logs for most of that period do not exist.
+> - **Where things stand.** Citizen services have worked since Monday morning, Dec 14. Internal systems, including the economic system, the case-file system, the personnel system and the secure internet connection, are still down, and the interior minister says rebuilding the internal network will take weeks rather than days (Deník; ISVS.CZ).
+> - **Still not confirmed.** Who is behind the attack, whether data was taken (the minister said it probably was not), and whether NemesIIS (CVE-2026-142748) was used. ISVS.CZ also reports that Klučka said the investigation had not yet found traces of agentic AI tools.
+> - **Pushback.** On Dec 15, 2026, Aktuálně.cz, citing ČTK, reported that union organizations objected to being linked to the attack, and that one union said police had told it that the protection of personal data may have been compromised ([Aktuálně.cz](https://zpravy.aktualne.cz/domaci/kyberutok-na-vnitro-vedl-pres-server-policejniho-odboroveho-svazu-uvedl-metnar/r~aaa297444013a1e47be702c2a22fb187/)). We do not name any union, and we do not guess at who is responsible.
+>
+> The sections above that say the way in was unknown describe the position through Dec 11, 2026. The advice to patch and restart IIS and .NET servers stands on its own and does not depend on NemesIIS being the cause.
+
 ## Free tools, trainings, and runbooks
 
 - [NÚKIB alert on NemesIIS](https://nukib.gov.cz/cs/infoservis/aktuality/2496-upozorneni-na-nemesiis-aktivne-zneuzivanou-zranitelnost-v-asp-net/). Affected versions, the fix and the restart advice, in Czech.
@@ -208,7 +223,8 @@ We will add a dated update if the ministry or NÚKIB names the attack vector or 
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 11, 2026 | Page created for breaking Short IA-058. | Initial publication |
+| Dec 15, 2026 | Added a Dec 15, 2026 update on the Dec 14, 2026 press conference, as reported by ČTK, Radio Prague International and ISVS.CZ: a probable entry point (a trade union's internet-facing application on police infrastructure, through an account whose password dated from 2014), an indicated link to an earlier undetected intrusion from October 2023 to February 2025, citizen services working, internal systems expected to take weeks, and NemesIIS use still unconfirmed. We found no ministry page. Added a timeline row. Earlier text is unchanged. | New information, re-verified against primary sources on Dec 15, 2026 |
 
 ## About this page
 
-This companion page is the source of truth for Intelligence Adjacent episode IA-058. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with the Czech government, Microsoft or any organization named here. Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+This companion page is the source of truth for Intelligence Adjacent episode IA-058. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with the Czech government, Microsoft or any organization named here. Times on this page are UTC only. Update Dec 15, 2026: added a dated update on the Dec 14, 2026 press conference as reported by ČTK, and one timeline row, checked on Dec 15, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

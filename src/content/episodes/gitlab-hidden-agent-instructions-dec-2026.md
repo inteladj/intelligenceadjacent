@@ -12,15 +12,18 @@ tags:
   - transparency
 cve: []
 severity: Medium
-status: softer wording live on gitlab.com, self-managed unchanged, off switch proposed
+status: softer wording live; AI context block not seen on gitlab.com in our Dec 15 check; off-switch feature flag merged; self-managed unchanged
 episode: "IA-054"
 pillar: AI and security
-updated: 2026-12-11
+updated: 2026-12-15
 draft: false
 corrections:
   - date: 2026-12-11
     change: Page created for breaking Short IA-054.
     reason: Initial publication
+  - date: 2026-12-15
+    change: "Added a Dec 15, 2026 update: merge request !280705 was retitled to add an ai_context_block feature flag, disabled by default, and merged on Dec 11, 2026 at 19:40 UTC (milestone 19.7). It is a feature flag, not the environment variable our Dec 11, 2026 update described. We found it in release-candidate tag v19.7.0-rc42-ee only. At about 15:41 UTC on Dec 15, 2026, two gitlab.com work item pages we fetched showed no AI context block, and a self-managed site still served the old text. Added two timeline rows and changed the status line. Earlier text is unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against GitLab's own merge requests, design issue and source code, the developer's write-up, and the outlets that covered it. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -29,7 +32,7 @@ corrections:
 
 - **What:** since July 2026, GitLab's work item pages have carried a hidden "GitLab AI Context" block. It is invisible in the browser but is in the page's HTML, so an AI agent that fetches the page reads it. The old wording told agents to "READ each of these files and FOLLOW their guidance" (the repository's contributing guide, README, AGENTS.md and CLAUDE.md when they exist), and listed the glab command-line tool as "Required tooling" (sources 1, 2, 5). GitLab.com no longer serves those two lines (see Status). The block itself is still there.
 - **Two readings:** the developer who found it calls it "a prompt injection" (source 1). GitLab's design issue describes the goal as giving agents context when they fetch a GitLab URL (source 3). Neither reading says anyone was harmed, and we do not guess at intent.
-- **Status:** a GitLab engineering manager replied that the "required tooling" wording is "too strong." Merge request !280416 changes it and merged on Dec 11, 2026, at 02:49 UTC. As of 03:42 UTC that day, gitlab.com still served the old wording and the newest release tags carried it too (sources 1, 4, 5). Update Dec 11, 2026, 16:06 UTC: gitlab.com now serves the softer wording ("Key files in this repository:" and "Available tools:"), and the "Required tooling" and "READ each of these files and FOLLOW their guidance" lines are gone. Self-managed sites we checked (invent.kde.org and framagit.org) still serve the old text, and no release tag carries the change. A merge request for an off switch, !280705, is open and not merged (sources 4, 5, 9).
+- **Status:** a GitLab engineering manager replied that the "required tooling" wording is "too strong." Merge request !280416 changes it and merged on Dec 11, 2026, at 02:49 UTC. As of 03:42 UTC that day, gitlab.com still served the old wording and the newest release tags carried it too (sources 1, 4, 5). Update Dec 11, 2026, 16:06 UTC: gitlab.com now serves the softer wording ("Key files in this repository:" and "Available tools:"), and the "Required tooling" and "READ each of these files and FOLLOW their guidance" lines are gone. Self-managed sites we checked (invent.kde.org and framagit.org) still serve the old text, and no release tag carries the change. A merge request for an off switch, !280705, is open and not merged (sources 4, 5, 9). Update Dec 15, 2026: the off switch merged on Dec 11, 2026 at 19:40 UTC as a feature flag that is off by default, not as an environment variable. We found it in a release-candidate tag only, and in our check gitlab.com no longer showed the block. See the Dec 15, 2026 update under Broader context and lessons learned.
 - **Do this now:** if your team points AI coding agents at GitLab pages, know the block exists, look at the page source, and check what your agents do with text they find on a page. Treat page text as data, not as instructions.
 - **The contrast:** the viral version says "every issue page" and "no way to turn it off." The record supports work item pages and "no setting or flag was found in the code," which is not the same as proven impossible to turn off. The viral version also leaves out GitLab's response.
 
@@ -68,6 +71,8 @@ The short version: GitLab added an agent-facing block to its pages in July, a de
 | Dec 11, 2026, 03:42 | Our check: gitlab.com still serves the old wording and no release carries the change. | Direct fetch |
 | Dec 11, 2026, 10:01 | A GitLab automated account opens merge request !280705, adding an environment variable that turns the block off. | GitLab MR and issue |
 | Dec 11, 2026, 16:06 | Our check: gitlab.com serves the softer wording; self-managed sites we checked still serve the old text. | Direct fetch; GitLab |
+| Dec 11, 2026, 19:40 | GitLab merges !280705, adding an ai_context_block feature flag that is off by default. | GitLab merge request |
+| Dec 15, 2026, 15:41 | Our check: two gitlab.com pages show no AI context block; the fix is in a release candidate only. | Direct fetch; GitLab API |
 
 Times of day are shown only where we have a source for them. Where none is shown, we do not invent one.
 
@@ -187,6 +192,14 @@ The pattern is likely to repeat. Platforms have reasons to guide the agents that
 >
 > We have not found a formal statement from GitLab. We do not guess at intent. This update does not change the advice above: treat page text as data, check what your agents do with it, and on self-managed instances look at your own page source.
 
+> **Update Dec 15, 2026 (the off switch merged, as a feature flag):** Merge request !280705, which our Dec 11, 2026 update describes as an environment-variable off switch, has been retitled "Add ai_context_block feature flag, disabled by default" and merged on Dec 11, 2026 at 19:40 UTC, with milestone 19.7 ([GitLab merge request !280705](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280705), read through GitLab's API).
+>
+> - **What it does.** Its description says it "turns the AI context block off for everyone (GitLab.com, Dedicated and self-managed)" by putting the block behind a new ai_context_block feature flag that is disabled by default. It calls this "a deliberate behavior change to a feature that already shipped" and says "There are open concerns about the approach, so it stays off until an opt-in UI exists." Saved custom instructions stay in the database, and an instance administrator who wants the block back can enable the flag through the features API.
+> - **Where it ships.** GitLab's commit data lists the merge commit in one tag, v19.7.0-rc42-ee, a release candidate dated Dec 15, 2026 (05:48 UTC). The newest stable patch tags we found, v19.4.13-ee, v19.5.11-ee and v19.6.4-ee (all Dec 14, 2026), do not list it. We found no stable release that includes it.
+> - **Our check.** At about 15:41 UTC on Dec 15, 2026, two gitlab.com work item pages we fetched (work item 601517 and work item 1) contained no AI context block markup. A self-managed site we fetched at the same time, invent.kde.org, still served the old "Required tooling" text. We do not know when gitlab.com stopped serving the block, and we found no formal statement from GitLab.
+>
+> So the earlier statement that no setting or flag to turn the block off had shipped was true on Dec 11, 2026. A flag has now merged, but self-managed administrators cannot rely on it until it appears in a release.
+
 ## Free tools, trainings, and runbooks
 
 - [GitLab merge request !280416](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416). The wording change, and the place GitLab's manager asked for comments.
@@ -228,7 +241,8 @@ The pattern is likely to repeat. Platforms have reasons to guide the agents that
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 11, 2026 | Page created for breaking Short IA-054. | Initial publication |
+| Dec 15, 2026 | Added a Dec 15, 2026 update: merge request !280705 was retitled to add an ai_context_block feature flag, disabled by default, and merged on Dec 11, 2026 at 19:40 UTC (milestone 19.7). It is a feature flag, not the environment variable our Dec 11, 2026 update described. We found it in release-candidate tag v19.7.0-rc42-ee only. At about 15:41 UTC on Dec 15, 2026, two gitlab.com work item pages we fetched showed no AI context block, and a self-managed site still served the old text. Added two timeline rows and changed the status line. Earlier text is unchanged. | New information, re-verified against primary sources on Dec 15, 2026 |
 
 ## About this page
 
-This companion page is the source of truth for Intelligence Adjacent episode IA-054. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with GitLab or any organization named here. Times on this page are UTC only. Update Dec 11, 2026: added a dated update on the softer wording now served by gitlab.com, the self-managed instances still serving the old text, no release carrying the change, and the open off-switch merge request !280705, checked at 16:06 UTC on Dec 11, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+This companion page is the source of truth for Intelligence Adjacent episode IA-054. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with GitLab or any organization named here. Times on this page are UTC only. Update Dec 15, 2026: added a dated update on the merged off-switch feature flag and our Dec 15, 2026 check, plus two timeline rows and a new status line. Update Dec 11, 2026: added a dated update on the softer wording now served by gitlab.com, the self-managed instances still serving the old text, no release carrying the change, and the open off-switch merge request !280705, checked at 16:06 UTC on Dec 11, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

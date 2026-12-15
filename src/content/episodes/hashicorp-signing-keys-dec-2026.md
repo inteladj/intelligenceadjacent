@@ -14,10 +14,10 @@ tags:
   - vendor-investigating
 cve: []
 severity: High
-status: vendor investigating
+status: HCP Terraform restored; HashiCorp reports no evidence the signing keys were compromised
 episode: "IA-023"
 pillar: Breaches and incidents
-updated: 2026-12-12
+updated: 2026-12-15
 draft: false
 corrections:
   - date: 2026-12-08
@@ -26,6 +26,9 @@ corrections:
   - date: 2026-12-12
     change: "Added a Dec 11, 2026 addendum on HashiCorp's bulletin update of Dec 11, 2026 (18:25 UTC): a small subset of HCP Terraform customers has been impacted and was notified directly, and HCP Terraform services remain suspended. Added a timeline row and source 18. Added dated inline notes after the lines saying this is not a breach of customer data that anyone has reported and that nobody has reported that customer Terraform state or Vault secrets were stolen. Earlier text is unchanged."
     reason: New HashiCorp bulletin update, verified Dec 12, 2026
+  - date: 2026-12-15
+    change: "Added a Dec 15, 2026 update on HashiCorp's bulletin updates of Dec 14, 2026 (19:31 UTC) and Dec 15, 2026 (05:33 UTC): HCP Terraform is fully restored with auto-apply off until customers re-enable it, no evidence the signing keys were compromised or exfiltrated, and no unauthorized release signing from Dec 4 to Dec 12, 2026. Added two timeline rows and changed the status line. Earlier text is unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against HashiCorp's security bulletin, the researchers' own write-ups, and the outlets that reported it. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -33,7 +36,7 @@ corrections:
 ## TL;DR
 
 - **What:** HashiCorp says that on Dec 5, 2026, it identified potentially malicious activity involving its continuous integration (CI) systems (HCSEC-2026-64). Researchers at Aikido Security say two HashiCorp bot accounts pushed secret-stealing GitHub Actions workflows and Go tests to 12 HashiCorp repositories that day, and that the exposed credentials appear to include release-signing keys and publishing tokens.
-- **Status:** HashiCorp is investigating, identifying and rotating affected credentials, and restricting new software releases. It says it has not identified evidence that published community or enterprise releases were compromised. It has not said which credentials were taken, whether the signing keys left, or that rotation is complete. A second firm, SafeDep, says the signing keys were written into one-day files that have since expired, and GitHub does not show who downloaded them.
+- **Status:** HashiCorp is investigating, identifying and rotating affected credentials, and restricting new software releases. It says it has not identified evidence that published community or enterprise releases were compromised. It has not said which credentials were taken, whether the signing keys left, or that rotation is complete. A second firm, SafeDep, says the signing keys were written into one-day files that have since expired, and GitHub does not show who downloaded them. Update Dec 15, 2026: HashiCorp says HCP Terraform is fully restored, its signing-key investigation found no evidence the keys were compromised or exfiltrated, and it found no unauthorized successful release signing from Dec 4 through Dec 12, 2026. See the Dec 15, 2026 update under Broader context and lessons learned.
 - **Do this now:** If you run Terraform, Vault, Consul, or Packer, pin exact versions, keep your Terraform lock file committed, and pause automatic upgrades until HashiCorp says the credentials are rotated.
 - **The contrast:** a signed release usually means a safe release. If the signing keys are in the wrong hands, a valid signature on a new release proves less than it normally does. Versions you already installed and locked are not the worry. The next release is.
 
@@ -79,6 +82,8 @@ SafeDep, which read the same public run logs, confirms delivery to attacker serv
 | Dec 8, 2026, 21:49 | Bulletin update: signing key review complete, no evidence it was compromised. | HashiCorp |
 | Dec 9, 2026, 16:13 | Bulletin update: unauthorized access in HCP Terraform; those services suspended. | HashiCorp |
 | Dec 11, 2026, 18:25 | Bulletin update: a small subset of HCP Terraform customers impacted; HCP Terraform still suspended. | HashiCorp |
+| Dec 14, 2026, 19:31 | Bulletin update: HashiCorp prepares HCP Terraform restoration; customers will re-enable operations themselves. | HashiCorp |
+| Dec 15, 2026, 05:33 | HCP Terraform fully restored; no evidence of key compromise; no unauthorized release signing Dec 4 to 12. | HashiCorp |
 
 ## Scope and impact
 
@@ -202,6 +207,15 @@ We will add an addendum here if HashiCorp says which credentials were taken or r
 >
 > What HashiCorp has not said in this update: what data was involved, how many customers make up the "small subset," how the attacker got into the HCP Terraform environment, or whether the unauthorized access there is connected to the CI activity it identified on Dec 5, 2026. We do not assume a link. HashiCorp has not said that releases or self-managed products are affected; its Dec 9 section, still in the bulletin, says self-managed and on-premises products are not impacted and that the listed releases have been verified as authentic. ([HashiCorp bulletin HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844), [HashiCorp status page](https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W))
 
+> **Update Dec 15, 2026 (HashiCorp bulletin HCSEC-2026-64):** HashiCorp's bulletin now shows "Updated Date: December 15, 2026" and has two new sections ([HashiCorp bulletin](https://discuss.hashicorp.com/t/78844)).
+>
+> - **Dec 14, 2026, 19:31 UTC.** HashiCorp says it is preparing to restore HCP Terraform (previously Terraform Cloud) and that it will make customers re-enable operations for their own tenant. It expected return to service by 8pm Eastern on Monday, Dec 14, which is 01:00 UTC on Dec 15.
+> - **Dec 15, 2026, 05:33 UTC.** HashiCorp says: "We have fully restored service of HCP Terraform and customers can resume operations." It turned off auto-apply on all runs and workspaces, so customers must log into HCP Terraform and re-enable auto approve themselves. It extended audit-log retention for Standard and Premium tier customers back to Nov 26, 2026, until Dec 28, 2026.
+> - **What HashiCorp says it verified.** On the signing keys: "Our investigation into the exposure of the signing keys is complete and did not identify evidence that the keys were compromised or exfiltrated." On release signing: its review of recorded activity from Dec 4, 2026 through Dec 12, 2026 "identified no unauthorized successful release-signing activity." On repositories and releases: it found "no evidence that any published release was compromised," and says its published Vault, Terraform, Packer, Boundary, Consul, Nomad, Vagrant, provider, container image and package releases were verified as authentic. Third-party and community providers it does not release are out of scope.
+> - **What it did.** Inside HCP Terraform it rotated cloud, service-to-service, source-control and internal cryptography credentials and keys, changed network segmentation and access policies, and rebuilt the hosting and deployment infrastructure. It also says it removed all bots from the HashiCorp GitHub organization.
+>
+> The new sections do not say how the attacker got in, how many customers were affected, or what data was involved. The sections above that describe HCP Terraform as suspended, or the signing keys as an open question, describe the position on the dates shown.
+
 ## Free tools, trainings, and runbooks
 
 - [HashiCorp Developer, Dependency Lock File](https://developer.hashicorp.com/terraform/language/files/dependency-lock). How Terraform records and checks provider checksums.
@@ -259,9 +273,10 @@ We will add an addendum here if HashiCorp says which credentials were taken or r
 | --- | --- | --- |
 | Dec 8, 2026 | Page created for long-form episode IA-023. | Initial publication |
 | Dec 12, 2026 | Added a Dec 11, 2026 addendum: HashiCorp's bulletin update of Dec 11, 2026 (18:25 UTC) says a small subset of HCP Terraform customers has been impacted and was notified directly, and HCP Terraform services remain suspended. Added a timeline row and source 18. Added dated inline notes after "This is not a breach of customer data that anyone has reported" and "Nobody has reported that." Earlier text is unchanged. | New HashiCorp bulletin update, verified Dec 12, 2026 |
+| Dec 15, 2026 | Added a Dec 15, 2026 update on HashiCorp's bulletin updates of Dec 14, 2026 (19:31 UTC) and Dec 15, 2026 (05:33 UTC): HCP Terraform is fully restored with auto-apply off until customers re-enable it, no evidence the signing keys were compromised or exfiltrated, and no unauthorized release signing from Dec 4 to Dec 12, 2026. Added two timeline rows and changed the status line. Earlier text is unchanged. | New information, re-verified against primary sources on Dec 15, 2026 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-023. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Update Dec 9, 2026: added a dated addendum on HashiCorp's bulletin updates dated December 8 and December 9, 2026, checked against bulletin HCSEC-2026-64 on Dec 9, 2026. Later on Dec 9, 2026: extended that addendum with the UTC times HashiCorp added to its bulletin sections (21:49 UTC on Dec 8 and 16:13 UTC on Dec 9), the status page's full outage for HCP Terraform and HCP Waypoint, and what HashiCorp has not said about entry, customer data and any link to the CI incident, checked against the bulletin, the status page and BleepingComputer. Update Dec 11, 2026 (HashiCorp bulletin): added a dated addendum on HashiCorp's bulletin update of Dec 11, 2026 (18:25 UTC): a small subset of HCP Terraform customers has been impacted and was notified directly, and HCP Terraform services remain suspended; HashiCorp has not said what data was involved, how many customers, how the attacker got in, or whether this is connected to the Dec 5 CI activity. Added a timeline row, source 18, and dated inline notes next to the two earlier lines saying no customer data breach had been reported, which were left unchanged. Checked against the bulletin and the status page on Dec 12, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Update Dec 15, 2026: added a dated update on HashiCorp's bulletin sections of Dec 14, 2026 (19:31 UTC) and Dec 15, 2026 (05:33 UTC), two timeline rows, and a new status line, checked against the bulletin on Dec 15, 2026. Update Dec 9, 2026: added a dated addendum on HashiCorp's bulletin updates dated December 8 and December 9, 2026, checked against bulletin HCSEC-2026-64 on Dec 9, 2026. Later on Dec 9, 2026: extended that addendum with the UTC times HashiCorp added to its bulletin sections (21:49 UTC on Dec 8 and 16:13 UTC on Dec 9), the status page's full outage for HCP Terraform and HCP Waypoint, and what HashiCorp has not said about entry, customer data and any link to the CI incident, checked against the bulletin, the status page and BleepingComputer. Update Dec 11, 2026 (HashiCorp bulletin): added a dated addendum on HashiCorp's bulletin update of Dec 11, 2026 (18:25 UTC): a small subset of HCP Terraform customers has been impacted and was notified directly, and HCP Terraform services remain suspended; HashiCorp has not said what data was involved, how many customers, how the attacker got in, or whether this is connected to the Dec 5 CI activity. Added a timeline row, source 18, and dated inline notes next to the two earlier lines saying no customer data breach had been reported, which were left unchanged. Checked against the bulletin and the status page on Dec 12, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

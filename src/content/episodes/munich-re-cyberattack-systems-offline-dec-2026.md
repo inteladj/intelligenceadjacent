@@ -16,12 +16,15 @@ severity: Medium
 status: under investigation
 episode: "IA-026"
 pillar: Breaches and incidents
-updated: 2026-12-07
+updated: 2026-12-15
 draft: false
 corrections:
   - date: 2026-12-07
     change: Page created for breaking Short IA-026.
     reason: Initial publication
+  - date: 2026-12-15
+    change: "Added a Dec 15, 2026 update on Munich Re Group's statement of Dec 15, 2026 (no time of day): services are fully restored in its reinsurance segments and at MEAG, and in large parts of Munich Re Specialty and the ERGO Group, with the remaining systems still being restored. A German trade outlet reported that ERGO and DKV online services were still restricted. Added a timeline row and a dated note on the status line. Earlier text is unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the company's own press release and the outlets that reported it. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -29,7 +32,7 @@ corrections:
 ## TL;DR
 
 - **What:** Munich Re Group, the German reinsurance group, published a short press release on Dec 7, 2026. It says that last week it "detected and managed cyber-attacks on several Group entities" and, "as a precaution," took all its internet-facing systems offline worldwide, "affecting Munich Re, ERGO and MEAG."
-- **Status:** Recovery in stages. The company says it began a controlled restart on Dec 7, bringing services back step by step and prioritizing by business relevance. Some services remain unavailable for now, and it says full recovery "may take considerable time." It is investigating and says it is in close contact with the relevant authorities.
+- **Status:** Recovery in stages. The company says it began a controlled restart on Dec 7, bringing services back step by step and prioritizing by business relevance. Some services remain unavailable for now, and it says full recovery "may take considerable time." It is investigating and says it is in close contact with the relevant authorities. Update Dec 15, 2026: Munich Re says services are fully restored in its reinsurance segments and at MEAG, and in large parts of Munich Re Specialty and ERGO, with restoration of the remaining systems ongoing. See the Dec 15, 2026 update under Broader context and lessons learned.
 - **What is not public:** the attack type, the entry point, whether any data was accessed or taken, which group entities were directly attacked, and any date for full recovery. No source names an attacker.
 - **Do this now:** If you are a customer, broker or partner of Munich Re, ERGO or MEAG, use the company's own website or phone line for updates. ERGO's website currently shows a maintenance notice and says its phone customer service is still reachable. Be wary of emails or calls that use this news to ask for payments, logins or documents.
 - **The contrast:** the attacks were detected on "several group entities," but the precautionary shutdown covered all internet-facing systems across the three divisions. The release does not say that every division was attacked.
@@ -58,6 +61,7 @@ The release is short and does not give dates beyond "last week" and "today." It 
 
 | Time (UTC) | Event | Who says so |
 | --- | --- | --- |
+| Dec 15, 2026 | Time of day not published. Munich Re says reinsurance and MEAG are fully restored, plus large parts of ERGO. | Munich Re Group statement (via MEAG); Versicherungsjournal |
 | Not published | Time of day not published. The group says it detected and managed cyberattacks on several group entities "last week." | Munich Re press release |
 | Not published | Time of day not published. As a precaution, all internet-facing systems go offline worldwide (Munich Re, ERGO, MEAG). | Munich Re press release |
 | Dec 7, 2026, 17:30 | The press release is distributed. It announces a controlled restart "today," in stages, by business relevance. | Munich Re press release |
@@ -152,6 +156,12 @@ Munich Re is also a major modeler of cyber risk for the insurance market. On Dec
 
 We will add an addendum here if the company updates its release, discloses the attack type, entry point or data impact, names a recovery date, or if an authority publishes findings.
 
+> **Update Dec 15, 2026 (Munich Re Group statement: "Munich Re Group advances with restoring online services"):** A new statement dated Dec 15, 2026 appears on the website of its asset manager, MEAG ([MEAG press releases](https://www.meag.com/en/inform/37195.html)). It gives no time of day.
+>
+> - **What it says.** "The restoration of our internet-facing systems is now well advanced. All key systems are up and running and service has been fully restored in Munich Re's reinsurance segments, both in Life & Health and Property & Casualty, as well as at MEAG, and large parts of Munich Re Specialty and the ERGO Group." For the remaining systems, "restoration is ongoing and we continue prioritising security and diligence over speed." It says it is liaising closely with authorities and will inform customers in its business units "in line with progress as appropriate." It repeats that the group "detected co-ordinated incidents affecting several entities in early December."
+> - **What is still limited.** The statement does not name which ERGO or Munich Re Specialty services are still down. A German insurance trade outlet, Versicherungsjournal, reported on Dec 15, 2026 that, a week after the restart began, the online services of the group's insurers ERGO and DKV were still restricted ([Versicherungsjournal](https://www.versicherungsjournal.de/medienspiegel/unternehmen-und-personen/ergo-und-dkv-online-dienste-weiterhin-nur-eingeschraenkt-verfuegbar-21394), headline "Ergo und DKV: Online-Dienste weiterhin nur eingeschränkt verfügbar," where we could read only the introduction).
+> - **Still not public.** The statement gives no cause, no description of the attack, and no word on whether any data was taken. We do not guess.
+
 ## Free tools, trainings, and runbooks
 
 - [CISA, Recognize and report phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing). How to spot and confirm a suspicious message.
@@ -196,9 +206,10 @@ We will add an addendum here if the company updates its release, discloses the a
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 7, 2026 | Page created for breaking Short episode IA-026. | Initial publication |
+| Dec 15, 2026 | Added a Dec 15, 2026 update on Munich Re Group's statement of Dec 15, 2026 (no time of day): services are fully restored in its reinsurance segments and at MEAG, and in large parts of Munich Re Specialty and the ERGO Group, with the remaining systems still being restored. A German trade outlet reported that ERGO and DKV online services were still restricted. Added a timeline row and a dated note on the status line. Earlier text is unchanged. | New information, re-verified against primary sources on Dec 15, 2026 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-026. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Update Dec 15, 2026: added a dated update on Munich Re Group's Dec 15, 2026 statement and one timeline row, checked on Dec 15, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

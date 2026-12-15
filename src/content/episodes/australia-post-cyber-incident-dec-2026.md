@@ -16,12 +16,15 @@ severity: High
 status: under investigation
 episode: "IA-030"
 pillar: Breaches and incidents
-updated: 2026-12-08
+updated: 2026-12-15
 draft: false
 corrections:
   - date: 2026-12-08
     change: Page created for breaking Short IA-030.
     reason: Initial publication
+  - date: 2026-12-15
+    change: "Added a Dec 15, 2026 update on Australia Post's notices of Dec 11, 2026 (emails and letters to more affected people, and a statement that this is not a new incident) and Dec 14, 2026 (the company is aware of reports that customer and team member data is being offered for sale online). Added two timeline rows and a dated note on the line saying whether the data is for sale was not public. Earlier text is unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against Australia Post's own incident page and the outlets that reported it. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -31,7 +34,7 @@ corrections:
 - **What:** Australia Post, the government-owned postal service, says that on Friday, Dec 4, 2026, it "identified a cyber security incident involving unauthorised access to customer and team member data." It says customer data "was limited to name, address and email only." Press reports, quoting the company, put the numbers at about 5 million customers and 335,000 current and former team members.
 - **Staff data:** For team members, the company says the information that "may have been involved" includes name, email address, phone number, address and date of birth, and "in some instances salary information and Superannuation Fund name."
 - **Status:** The company says the incident "has been contained" and that there is "no impact to Australia Post's operations, products or services." It says it notified the Office of the Australian Information Commissioner (OAIC) and other authorities, and that its investigation is continuing with outside cyber security experts.
-- **What is not public:** how the attacker got in, which system held the data, who did it, whether the data has been sold or published, and exactly which people are in the roughly 5 million. No group has claimed it in the sources we checked.
+- **What is not public:** how the attacker got in, which system held the data, who did it, whether the data has been sold or published, and exactly which people are in the roughly 5 million. No group has claimed it in the sources we checked. (Update Dec 15, 2026: on Dec 14, 2026 Australia Post said it is aware of reports that the data is now being offered for sale online. See the Dec 15, 2026 update under Broader context and lessons learned.)
 - **Do this now:** Treat any call, text or email that uses your name or address as unproven, even if the details are right. Don't click links or share codes. Check parcels in the company's own app or website, and look up any phone number yourself. Turn on multifactor authentication for your email and bank.
 - **The contrast:** many people hear "5 million customers hacked" and assume bank accounts and identity are at risk. The company says no banking, card or identity-document data was involved. The practical risk it names is scams: its own advice says scammers "may already know some of your personal details."
 
@@ -66,6 +69,8 @@ The company's page is dated Dec 8, 2026, and does not print a time of day. The f
 | Dec 8, 2026, 09:47 | The Age reports the company's confirmation. | The Age |
 | Dec 8, 2026, 09:51 | iTnews quotes the notice: "approximately 5 million customers, and 335,000 current and former team members." | iTnews |
 | Dec 8, 2026, 10:20 | Reuters reports the figures, the containment and the "no banking or ID documents" statement. | Reuters via CNA |
+| Dec 11, 2026 | Time of day not published. Emails go to more affected people; Australia Post says this is not a new incident. | Australia Post |
+| Dec 14, 2026 | Time of day not published. Australia Post says it is aware of reports the data is offered for sale. | Australia Post |
 | Not published | How the attacker got in, who did it, and whether data was sold or published. | None |
 
 Where no time of day is published, we do not invent one. The 08:38, 09:47, 09:51 and 10:20 times are the outlets' own timestamps converted to UTC, and the Reuters time is approximate.
@@ -162,6 +167,13 @@ Public wording will keep shifting. Early reports differ on which fields customer
 
 We will add an addendum here if the company names the system or method, a group claims the incident or publishes data, the number of people notified changes, or a regulator opens an investigation.
 
+> **Update Dec 15, 2026 (Australia Post's notices of Dec 11 and Dec 14):** Australia Post's [cyber security incident page](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident) has two entries newer than our page. Neither gives a time of day.
+>
+> - **Dec 11, 2026.** Some current and former team members and customers who had not previously received an email will now get one advising that they were impacted. Australia Post says: "This is not a new cyber security incident." It began contacting people on Dec 8 and did not have current email addresses for everyone, so it has found alternative addresses, and people without a valid email will get a letter where address information is available.
+> - **Update: Dec 14, 2026.** "Australia Post is aware of reports that data relating to Australia Post customers and current and former team members is now being offered for sale online." It adds that it continues to work closely with regulators, authorities and cyber security experts as part of its ongoing investigation.
+>
+> The company page does not say who is offering the data, where, how much of it, or whether Australia Post has verified the offer. We name no seller or group and do not guess. Our earlier table row saying it was not disclosed whether the data is for sale or published is now partly answered: the company says it is aware of reports that it is being offered for sale.
+
 ## Free tools, trainings, and runbooks
 
 - [Australia Post, cyber security incident page](https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident). The company's own notice and FAQ, with its enquiry lines.
@@ -210,9 +222,10 @@ We will add an addendum here if the company names the system or method, a group 
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 8, 2026 | Page created for breaking Short episode IA-030. | Initial publication |
+| Dec 15, 2026 | Added a Dec 15, 2026 update on Australia Post's notices of Dec 11, 2026 (emails and letters to more affected people, and a statement that this is not a new incident) and Dec 14, 2026 (the company is aware of reports that customer and team member data is being offered for sale online). Added two timeline rows and a dated note on the line saying whether the data is for sale was not public. Earlier text is unchanged. | New information, re-verified against primary sources on Dec 15, 2026 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-030. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Update Dec 15, 2026: added a dated update on Australia Post's notices of Dec 11, 2026 and Dec 14, 2026 and two timeline rows, checked on Dec 15, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

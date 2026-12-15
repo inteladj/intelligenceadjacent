@@ -17,9 +17,12 @@ severity: Medium
 status: disclosed
 episode: "IA-009"
 pillar: Breaches and incidents
-updated: 2026-12-11
+updated: 2026-12-15
 draft: false
 corrections:
+  - date: 2026-12-15
+    change: "Added a Dec 15, 2026 update on College Board's official page update of Dec 11, 2026, 9:00 p.m. EST (Dec 12, 2026, 02:00 UTC): students can now create new accounts on all College Board sites, the remaining professional account functions are targeted for next week, and CSS Profile and IDOC are still being restored. Added a timeline row. Earlier text is unchanged."
+    reason: "New information, re-verified against primary sources on Dec 15, 2026"
   - date: 2026-12-11
     change: Logged the Dec 10, 2026, 23:15 UTC official page update, "Update on Restoration and Investigation Efforts." It names the Institutional Document Service (IDOC) alongside CSS Profile, says College Board is targeting "the next several weeks" for restoring some functionality, says an updated account creation process is in place for education professionals and student account creation is in final testing, and says the investigation now includes "a review of any impact on personal information."
     reason: College Board revised its security page
@@ -36,7 +39,7 @@ corrections:
 ## TL;DR
 
 - **What:** College Board has identified unauthorized activity in the systems students and professionals use to create new College Board accounts and to submit CSS Profile applications for financial aid. It says that access allowed the actors to see basic account information for a subset of users and to start password resets in some cases.
-- **Status:** The official update was first published on Nov 27, 2026, and was revised on Nov 29, 2026, at 19:00 UTC. College Board updated the page again on Dec 1, 2026, at 23:30 UTC, and retitled it "College Board Security Incident: Latest Updates." CSS Profile and new-account creation remained unavailable. Update Dec 11, 2026 (page updated Dec 10, 23:15 UTC, checked 16:07 UTC on Dec 11): College Board now names the Institutional Document Service (IDOC) alongside CSS Profile, is "targeting the next several weeks" for restoring some functionality, has introduced an updated account creation process for education professionals, and says student account creation is in final testing. Its investigation now includes a review of any impact on personal information.
+- **Status:** The official update was first published on Nov 27, 2026, and was revised on Nov 29, 2026, at 19:00 UTC. College Board updated the page again on Dec 1, 2026, at 23:30 UTC, and retitled it "College Board Security Incident: Latest Updates." CSS Profile and new-account creation remained unavailable. Update Dec 11, 2026 (page updated Dec 10, 23:15 UTC, checked 16:07 UTC on Dec 11): College Board now names the Institutional Document Service (IDOC) alongside CSS Profile, is "targeting the next several weeks" for restoring some functionality, has introduced an updated account creation process for education professionals, and says student account creation is in final testing. Its investigation now includes a review of any impact on personal information. Update Dec 15, 2026: College Board's Dec 11, 2026 update (02:00 UTC on Dec 12) says students can now create new accounts on all its sites and targets "next week" for the remaining professional account functions. CSS Profile and IDOC are still being restored. See the Dec 15, 2026 update under Broader context and lessons learned.
 - **What is not confirmed:** how many users are in the "subset," whether CSS Profile application contents were copied, the name of a third-party vendor College Board described to the press, or a confirmed technical finding that a specific AI tool was used.
 - **Do this now:** If you get a password-reset email, do not click the link. Open a browser, type CollegeBoard.org, and use Forgot Password there. College Board says it will never ask for your previous password or Social Security number in that process.
 - **Then:** If your account was disabled, follow the official Contact Us path below. If a CSS Profile is still due, email each college's financial aid office in writing. File the FAFSA on StudentAid.gov if it is also due; that form is separate and is not part of this outage.
@@ -79,6 +82,7 @@ College Board told BleepingComputer there was a vulnerability in the signup page
 | Nov 29, 2026, 19:00 | Official page revised, adding help paths, proactive resets, one-time codes, and a flexibility request. | Official update page caption |
 | Dec 1, 2026, 23:30 | Official page updated and retitled "College Board Security Incident: Latest Updates." Password-reset emails to affected users; Dec 5 SAT is on; "verification code" wording; CSS Profile still unavailable. | Official update page, Dec 1, 2026, 23:30 UTC |
 | Dec 10, 2026, 23:15 | Official page update "Update on Restoration and Investigation Efforts": IDOC named with CSS Profile; some functionality targeted for "the next several weeks"; updated account creation for education professionals; student account creation in final testing; investigation includes any impact on personal information. | Official update page, Dec 10, 2026, 23:15 UTC |
+| Dec 12, 2026, 02:00 | Official page update (stamped Dec 11, 9:00 p.m. EST): students can now create new accounts on all College Board sites; remaining professional account functions targeted for next week; CSS Profile and IDOC still being restored. | Official update page |
 
 College Board has not published when the unauthorized activity began, when it was detected, or how long password resets could be initiated.
 
@@ -176,6 +180,10 @@ CSS Profile deadlines are set by colleges, not by College Board, and some were c
 >
 > The advice above has not changed: do not click a reset link, type the site yourself, and keep telling each college's financial aid office about any CSS Profile deadline in writing.
 
+> **Update Dec 15, 2026 (College Board's Dec 11 update on student accounts):** College Board's [security incident page](https://newsroom.collegeboard.org/securityupdate) now reads "Last Updated December 11, 2026," with a new "Latest Update" stamped 9:00 p.m. EST on Dec 11, which is 02:00 UTC on Dec 12, 2026. Under "Update on Student Account Creation" it says: "students, including those registering for upcoming exams, can now create new accounts on all College Board sites." It adds: "We are targeting next week to restore the remaining account management functions for professionals."
+>
+> On CSS Profile and the Institutional Document Service (IDOC), it says it is "continuing to work on restoring" them and points back to its Dec 10 update, which targeted "the next several weeks" for some functionality. The new update replaces the Dec 10 line that student account creation was "in the final stages of testing." We checked on Dec 15, 2026, and the page has no newer update. It still gives no count of affected users.
+
 ## Free tools, trainings, and runbooks
 
 - [College Board: Security Incident Updates](https://newsroom.collegeboard.org/securityupdate): the official record, including the disabled-account request path and reset-email guidance.
@@ -225,6 +233,7 @@ No factual corrections yet.
 
 | Date | Change | Reason |
 | --- | --- | --- |
+| Dec 15, 2026 | Added a Dec 15, 2026 update on College Board's official page update of Dec 11, 2026, 9:00 p.m. EST (Dec 12, 2026, 02:00 UTC): students can now create new accounts on all College Board sites, the remaining professional account functions are targeted for next week, and CSS Profile and IDOC are still being restored. Added a timeline row. Earlier text is unchanged. | New information, re-verified against primary sources on Dec 15, 2026 |
 | Dec 10, 2026, 23:15 UTC | Official page updated with "Update on Restoration and Investigation Efforts." IDOC is named alongside CSS Profile; some functionality is targeted for "the next several weeks"; an updated account creation process exists for education professionals and student account creation is in final testing; the investigation now includes a review of any impact on personal information. | Official update page, Dec 10, 2026, 23:15 UTC |
 | Dec 1, 2026, 23:30 UTC | Official page updated and retitled "College Board Security Incident: Latest Updates." College Board is initiating a password reset and emailing affected users; a FAQ confirms the Dec 5, 2026 SAT is on (sign in at CollegeBoard.org beforehand; you may need Forgot Password); "authentication code" is now "verification code"; CSS Profile is still unavailable. | Official update page, Dec 1, 2026, 23:30 UTC |
 | Dec 1, 2026 | Page created | Initial publication |
@@ -235,6 +244,6 @@ This companion page is the source of truth for Intelligence Adjacent episode IA-
 
 The long-form video is [https://youtu.be/TaP14W7jMHU](https://youtu.be/TaP14W7jMHU) (video ID TaP14W7jMHU). Companion Shorts: [Don't click the College Board reset. Type the site yourself.](https://youtu.be/p-zFZ7E_Yrw) (video ID p-zFZ7E_Yrw) and [College Board hasn't said SAT scores were stolen](https://youtu.be/XaAI63fDaVw) (video ID XaAI63fDaVw).
 
-Times on this page are UTC only. Where College Board has not published a time of day, we say so rather than guess. If College Board updates its security page, the change will be recorded in the corrections log above.
+Times on this page are UTC only. Update Dec 15, 2026: added a dated update on College Board's page update of Dec 12, 2026, 02:00 UTC, plus one timeline row, checked on Dec 15, 2026. Where College Board has not published a time of day, we say so rather than guess. If College Board updates its security page, the change will be recorded in the corrections log above.
 
 Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

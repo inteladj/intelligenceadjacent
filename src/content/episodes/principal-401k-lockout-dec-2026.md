@@ -143,6 +143,8 @@ Two other organizations that handle retirement money reported incidents within a
 
 No source connects these incidents to each other or names a shared cause. The NYCERS vendor has not been named (sources 9, 10).
 
+> **Update Dec 14, 2026 (Principal service update):** Principal's service update page, marked "Last updated: December 14, 2026," says: "We are actively bringing our systems back online and continue to make progress in restoring critical services. Customers can now log in and view their accounts. Call centers can also verify balances. We are working to restore full functionality as soon as possible." The page gives no time of day for this update. It still says: "We do not yet have a confirmed date for full restoration." It also still says: "Our investigation into the nature and scope of this incident, including what information was involved, remains ongoing." And: "We do not have additional details to share about the nature of the activity at this time." So Principal says customers can log in and view their accounts again, but full functionality is not restored yet, and the type of incident is still not confirmed. ([Principal service update](https://www.principal.com/service-update))
+
 The lesson people assume is that a long outage means money is gone. The reality here is different: a company can take its own systems offline on purpose, keep the investments in place, and still leave savers unable to act for days. Access is part of the service.
 
 ## Free tools, trainings, and runbooks

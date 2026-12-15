@@ -58,6 +58,7 @@ function zoneLeak(text) {
 // listing pages (home, episodes index with its tag filter, RSS, corrections). Only that one pattern
 // is skipped, and only inside those files or inside markup blocks that link to that slug.
 // Every other timezone or place pattern still applies everywhere, including on that page.
+// The IA-040 entry in src/data/podcast.json gets the same one-word exemption (see maskTexasInPodcastEntry).
 const texasNewsFactSlug = 'state-unemployment-systems-attacks-dec-2026';
 const texasPattern = new RegExp('\\b' + phrase('Tex', 'as') + '\\b', 'i');
 
@@ -102,7 +103,27 @@ function maskTexasInSlugBlocks(text) {
   return masked;
 }
 
+// The same news fact is allowed in that one episode's entry in the podcast data file (its feed description).
+// Only the entry whose slug is the news-fact slug is masked, and only for that one word; every other
+// entry in the file and every other pattern is still checked.
+function maskTexasInPodcastEntry(text, relative) {
+  if (relative.split(path.sep).join('/') !== 'src/data/podcast.json') return text;
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return text;
+  }
+  for (const episode of data.episodes ?? []) {
+    if (episode.slug === texasNewsFactSlug && typeof episode.description === 'string') {
+      episode.description = episode.description.replace(new RegExp(texasPattern.source, 'gi'), '');
+    }
+  }
+  return JSON.stringify(data);
+}
+
 function zoneLeakForFile(text, relative) {
+  text = maskTexasInPodcastEntry(text, relative);
   if (isTexasNewsFactPage(relative)) {
     for (const pattern of zonePatterns) {
       if (pattern.source === texasPattern.source) continue;

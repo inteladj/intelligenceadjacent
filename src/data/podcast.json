@@ -16,6 +16,176 @@
   "copyright": "Intelligence Adjacent",
   "episodes": [
     {
+      "ia": "IA-071",
+      "episodeNumber": 71,
+      "guid": "intelligenceadjacent.com/podcast/ia-071",
+      "title": "US victims paid Akira ransomware about $400 million, the FBI says. Police just hit its servers",
+      "description": "Police in 12 countries hit Akira ransomware's infrastructure on Dec 9, 2026, and announced it on Dec 14. Officials say more than 300 servers and domains were seized or disrupted, more than 750 servers were copied as evidence, and one suspect was arrested in Romania. Akira's leak site reportedly kept listing victims afterward. Here's what the Justice Department, Europol, Eurojust and CISA say was stopped, what wasn't, and what to do now.\n\nCompanion notes and sources: https://intelligenceadjacent.com/episodes/akira-ransomware-takedown-operation-dystopia-dec-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-14T19:44:50Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/akira-ransomware-takedown-operation-dystopia-dec-2026/",
+      "slug": "akira-ransomware-takedown-operation-dystopia-dec-2026",
+      "youtubeUrl": "https://youtu.be/0cgXbD7RxAM",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-071/ia-071-akira-ransomware-takedown-operation-dystopia-dec-2026.mp3",
+        "bytes": 6758868,
+        "durationSeconds": 421,
+        "file": "ia-071-akira-ransomware-takedown-operation-dystopia-dec-2026.mp3"
+      }
+    },
+    {
+      "ia": "IA-061",
+      "episodeNumber": 61,
+      "guid": "intelligenceadjacent.com/podcast/ia-061",
+      "title": "Principal says your 401(k) money is safe, so why are millions still locked out of their accounts?",
+      "description": "Principal Financial Group says it found suspicious activity late on Dec 2, 2026, and took its customer-facing systems offline on Dec 3. It says retirement savings are secure and remain invested, yet as of Dec 12 savers still can't move investments, borrow or withdraw, and there's no confirmed date for full restoration. Here's what the company, its SEC filing and employers' filings confirm, what it still hasn't said, and what to do today.\n\nCompanion notes and sources: https://intelligenceadjacent.com/episodes/principal-401k-lockout-dec-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-12T16:21:44Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/principal-401k-lockout-dec-2026/",
+      "slug": "principal-401k-lockout-dec-2026",
+      "youtubeUrl": "https://youtu.be/cellD7T8j80",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-061/ia-061-principal-401k-lockout-dec-2026.mp3",
+        "bytes": 5846049,
+        "durationSeconds": 364,
+        "file": "ia-061-principal-401k-lockout-dec-2026.mp3"
+      }
+    },
+    {
+      "ia": "IA-048",
+      "episodeNumber": 48,
+      "guid": "intelligenceadjacent.com/podcast/ia-048",
+      "title": "Japan's airport outage wasn't a cyberattack. The bigger story is a three-year booking breach",
+      "description": "Japan's Dec 9, 2026 airport outage was a configuration change, not a cyberattack, according to Amadeus and Japan Airlines, and no source links it to the breach. The bigger story is separate: someone read passenger booking records at the same supplier for about three years, and more than a dozen airlines are still counting. Here's what's confirmed, what's only reported, and what to do if you've flown.\n\nCompanion notes and sources: https://intelligenceadjacent.com/episodes/amadeus-booking-data-breach-dec-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-12T14:00:01Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/amadeus-booking-data-breach-dec-2026/",
+      "slug": "amadeus-booking-data-breach-dec-2026",
+      "youtubeUrl": "https://youtu.be/j1Wn8F8jfRE",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-048/ia-048-amadeus-booking-data-breach-dec-2026.mp3",
+        "bytes": 5644169,
+        "durationSeconds": 351,
+        "file": "ia-048-amadeus-booking-data-breach-dec-2026.mp3"
+      }
+    },
+    {
+      "ia": "IA-044",
+      "episodeNumber": 44,
+      "guid": "intelligenceadjacent.com/podcast/ia-044",
+      "title": "No exploit, no password: a simple tool switched off alarms on 300+ industrial controllers",
+      "description": "No exploit and no password. The industrial security firm Dragos says a small tool it calls TURNTAG rewrote alarm, bypass and limit settings on more than 300 internet-exposed industrial controllers in late July 2026, days after a lockout wave hit more than 100 US water utilities. Who did it is disputed, and the AI part is a low-confidence finding. Here's what's confirmed, who's claiming what, and what to do.\n\nCompanion notes and sources: https://intelligenceadjacent.com/episodes/turntag-ics-malware-exposed-controllers-dec-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-14T14:02:10Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/turntag-ics-malware-exposed-controllers-dec-2026/",
+      "slug": "turntag-ics-malware-exposed-controllers-dec-2026",
+      "youtubeUrl": "https://youtu.be/qhvuOh8Bt6g",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-044/ia-044-turntag-ics-malware-exposed-controllers-dec-2026.mp3",
+        "bytes": 7473992,
+        "durationSeconds": 465,
+        "file": "ia-044-turntag-ics-malware-exposed-controllers-dec-2026.mp3"
+      }
+    },
+    {
+      "ia": "IA-040",
+      "episodeNumber": 40,
+      "guid": "intelligenceadjacent.com/podcast/ia-040",
+      "title": "Attackers hit state unemployment systems. Check the email and bank account on your claim",
+      "description": "Unemployment portals went dark in several US states in early December 2026. Texas calls it a cyber incident, Maryland a cybersecurity incident, Wisconsin took its portal offline as a precaution, and the US Labor Department has an open criminal investigation. One unnamed official told the AP that AI attacks hit at least 17 states; no agency has confirmed that count or the AI label. Here's what's on the record, how claim hijacking redirects payments, and what to check on your claim.\n\nCompanion notes and sources: https://intelligenceadjacent.com/episodes/state-unemployment-systems-attacks-dec-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-10T17:11:45Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/state-unemployment-systems-attacks-dec-2026/",
+      "slug": "state-unemployment-systems-attacks-dec-2026",
+      "youtubeUrl": "https://youtu.be/4y3cc9599hc",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-040/ia-040-state-unemployment-systems-attacks-dec-2026.mp3",
+        "bytes": 5747819,
+        "durationSeconds": 357,
+        "file": "ia-040-state-unemployment-systems-attacks-dec-2026.mp3"
+      }
+    },
+    {
+      "ia": "IA-036",
+      "episodeNumber": 36,
+      "guid": "intelligenceadjacent.com/podcast/ia-036",
+      "title": "Attackers hit Microsoft's web server hours after the fix. A default setup is enough",
+      "description": "Attackers began trying a newly fixed flaw in Microsoft's web server within hours of the Dec 8, 2026 patch. A default setup with ASP.NET turned on is enough. The patch is only step one: restart, install both updates, check for a break-in, then rotate your keys.\n\nCompanion notes and sources: https://intelligenceadjacent.com/episodes/nemesiis-exploited-iis-aspnet-dec-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-09T20:56:45Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/nemesiis-exploited-iis-aspnet-dec-2026/",
+      "slug": "nemesiis-exploited-iis-aspnet-dec-2026",
+      "youtubeUrl": "https://youtu.be/VM7SsmHNNWo",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-036/ia-036-nemesiis-exploited-iis-aspnet-dec-2026.mp3",
+        "bytes": 5764532,
+        "durationSeconds": 358,
+        "file": "ia-036-nemesiis-exploited-iis-aspnet-dec-2026.mp3"
+      }
+    },
+    {
+      "ia": "IA-029",
+      "episodeNumber": 29,
+      "guid": "intelligenceadjacent.com/podcast/ia-029",
+      "title": "How a GPU Driver Flaw Reached 5.7 Million Payment App Users",
+      "description": "NHN Payco says hackers took personal data on about 5.7 million individual members, plus about 360,000 merchants counted separately. The way in, per an NHN official quoted by Yonhap, was a breach at NHN Cloud that started with a flaw in a graphics chip driver.\n\nIn its Dec 8, 2026 notice, the Korean payment app says an external attack on \"the infrastructure service\" it uses began late on Nov 28, 2026 (UTC); the attacker took administrator rights through a software vulnerability and installed malware in the server management area, and data left on Dec 5, 2026. Login passwords, payment passwords and card numbers weren't taken, per the company. Names, addresses, phone numbers and bank account numbers left encrypted with the keys not leaked; birth dates and the CI identity key left in the clear. NHN Cloud's own Dec 6, 2026 notice says an outsider broke into a container at the National AI Data Center through vulnerabilities in some NVIDIA graphics drivers. The notice from Payco does not name NHN Cloud, the exact flaw is unpublished, and reports that a driver patch had not been applied are not confirmed by either company.\n\nThis episode covers how a driver bug can climb from a container to a whole data center, what was taken and why it still matters, the week between the first intrusion and the theft, and what to do now. Nobody has said who did it, and we don't guess.\n\nCompanion notes, timeline, item list and every source: https://intelligenceadjacent.com/episodes/nhn-cloud-payco-breach-dec-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-11T14:10:55Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/nhn-cloud-payco-breach-dec-2026/",
+      "slug": "nhn-cloud-payco-breach-dec-2026",
+      "youtubeUrl": "https://youtu.be/un54ZOiLfsI",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-029/ia-029-nhn-cloud-payco-breach-dec-2026.mp3",
+        "bytes": 6595829,
+        "durationSeconds": 410,
+        "file": "ia-029-nhn-cloud-payco-breach-dec-2026.mp3"
+      }
+    },
+    {
+      "ia": "IA-023",
+      "episodeNumber": 23,
+      "guid": "intelligenceadjacent.com/podcast/ia-023",
+      "title": "HashiCorp Pauses New Releases Over a CI Break-In",
+      "description": "HashiCorp has confirmed suspicious activity in the systems that build its software. It hasn't said whether the keys that sign its releases were taken.\n\nOn Dec 7, 2026, HashiCorp's security bulletin HCSEC-2026-64 said it identified potentially malicious activity involving its CI systems on Dec 5, 2026. It is rotating affected credentials and restricting new software releases, and says it has not found evidence that published releases were compromised. Researchers at Aikido, SafeDep and StepSecurity say two of HashiCorp's own bot accounts pushed secret-stealing GitHub Actions workflows to 12 repositories, and that the exposed credentials appear to include release-signing keys. Whether anyone actually obtained those keys is not shown publicly.\n\nThis episode covers how rogue code ran without ever being merged, the three ways secrets left, what the researchers agree and disagree on, why the versions in your Terraform lock file stay protected, and what would settle the question. Nobody has said who did it, and we don't guess.\n\nCompanion notes, timeline, indicators and every source: https://intelligenceadjacent.com/episodes/hashicorp-signing-keys-dec-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-08T16:20:16Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/hashicorp-signing-keys-dec-2026/",
+      "slug": "hashicorp-signing-keys-dec-2026",
+      "youtubeUrl": "https://youtu.be/E-p-igOnsV4",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-023/ia-023-hashicorp-signing-keys-dec-2026.mp3",
+        "bytes": 5641200,
+        "durationSeconds": 351,
+        "file": "ia-023-hashicorp-signing-keys-dec-2026.mp3"
+      }
+    },
+    {
+      "ia": "IA-021",
+      "episodeNumber": 21,
+      "guid": "intelligenceadjacent.com/podcast/ia-021",
+      "title": "Exchange Zero-Day: The Fix Admins Were Told to Remove in July",
+      "description": "Update Dec 7, 2026: CISA added this flaw to its Known Exploited Vulnerabilities catalog; federal agencies must act by Dec 10. Details in the notes.\n\nMicrosoft's stopgap for a new, already exploited Exchange zero-day is the same mitigation it said admins could remove after the July update. There's no patch yet.\n\nOn Dec 6, 2026, Microsoft disclosed CVE-2026-145693 (CVSS 9.3), a cross-site scripting flaw in Outlook on the web for on-premises Exchange Server. A crafted email, viewed in Outlook on the web, can run script in the user's session and read or send mail as that user. Exchange Online is not affected. Exchange 2016 and 2019 are out of support and won't be fixed.\n\nThis episode covers how one email becomes mailbox access (and why it isn't zero-click), the May to December timeline, four ways the \"automatic\" mitigation may not be on, what the July campaign on the May bug left behind, and what to check today. No attacker or victims have been named for the December attacks.\n\nCompanion notes, timeline, commands and every source: https://intelligenceadjacent.com/episodes/exchange-owa-zero-day-cve-2026-145693/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-07T14:57:25Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/exchange-owa-zero-day-cve-2026-145693/",
+      "slug": "exchange-owa-zero-day-cve-2026-145693",
+      "youtubeUrl": "https://youtu.be/gOjrHTCGlIk",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-021/ia-021-exchange-owa-zero-day-cve-2026-145693.mp3",
+        "bytes": 6307857,
+        "durationSeconds": 392,
+        "file": "ia-021-exchange-owa-zero-day-cve-2026-145693.mp3"
+      }
+    },
+    {
+      "ia": "IA-016",
+      "episodeNumber": 16,
+      "guid": "intelligenceadjacent.com/podcast/ia-016",
+      "title": "DoorDash says AI tools got attackers in. Here's what it won't say",
+      "description": "DoorDash says attackers used \"automated AI tools.\" It hasn't said how they got in, which tools, or how many people were hit.\n\nOn Dec 3, 2026, DoorDash said unauthorized actors used automated AI tools to gain access to user information. The vast majority was contact data: names, emails, phone numbers, and delivery addresses or drop-off locations, plus delivery counts and some referral bonus amounts for a small subset of Dashers. Passwords, payment cards, and full bank details were not accessed, according to the company. The count, the entry point, and the tools are not disclosed.\n\nThis episode covers the notice word for word, the Oct 22 to Nov 25, 2026 window in the notification letter, what was taken, what's missing, and two separate AI cases from the same week that are NOT connected to DoorDash: an AWS MadPot decoy that caught a suspected AI agent running 94 actions in 12.7 minutes, and the American Bar Association's website outage. Then what to do if you order, deliver, or defend a website.\n\nCompanion notes, timeline and every source: https://intelligenceadjacent.com/episodes/doordash-ai-tools-incident-nov-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-05T14:46:11Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/doordash-ai-tools-incident-nov-2026/",
+      "slug": "doordash-ai-tools-incident-nov-2026",
+      "youtubeUrl": "https://youtu.be/38LCdAZSDkw",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-016/ia-016-doordash-ai-tools-incident-nov-2026.mp3",
+        "bytes": 8077919,
+        "durationSeconds": 503,
+        "file": "ia-016-doordash-ai-tools-incident-nov-2026.mp3"
+      }
+    },
+    {
       "ia": "IA-013",
       "episodeNumber": 13,
       "guid": "intelligenceadjacent.com/podcast/ia-013",

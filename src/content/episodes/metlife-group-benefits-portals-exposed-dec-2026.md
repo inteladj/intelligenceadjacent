@@ -1,9 +1,9 @@
 ---
-title: "MetLife says data in its US group benefits portals was exposed. It hasn't said what data or whose"
+title: "MetLife confirms data was exposed in its US benefits portals. No count and no data types yet"
 date: 2026-12-15
 slug: metlife-group-benefits-portals-exposed-dec-2026
 summary: "MetLife told the SEC on Dec 15, 2026 that it identified a security event in its U.S. Group Benefits portals on Nov 18, 2026, took some systems offline for less than a day, and has now determined that certain data in those portals was exposed. It says it is not aware of any fraudulent or attempted misuse and does not believe the incident is material. It has not said how many people were affected, what data was exposed, or how it happened."
-youtube: ""
+youtube: "https://youtu.be/9Gd-CZHrTOs"
 tags:
   - metlife
   - sec-8-k

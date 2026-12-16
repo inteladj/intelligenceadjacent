@@ -16,7 +16,7 @@ severity: High
 status: confirmed by the company's own page, notice and SEC filing; kind of incident, data involvement and restoration date not disclosed
 episode: "IA-061"
 pillar: Incidents and breaches
-updated: 2026-12-15
+updated: 2026-12-16
 draft: false
 corrections:
   - date: 2026-12-12
@@ -25,6 +25,9 @@ corrections:
   - date: 2026-12-15
     change: "Added a Dec 15, 2026 update: Principal's service update page (marked Last updated: December 15, 2026, no time of day) and a CEO letter say systems are back online, customers can log in and view balances, and retirement customers can transact, with some service delays expected. Added a timeline row and a dated note on the status line. Earlier text is unchanged."
     reason: "New information, re-verified against primary sources on Dec 15, 2026"
+  - date: 2026-12-16
+    change: "Added an Update Dec 16, 2026: Principal's Form 8-K, signed Dec 15, 2026 and accepted on EDGAR at 22:23 UTC that day, says the blackout period under the Principal Select Savings Plan, Principal's own employee savings plan, began Dec 3, 2026 and ended as of Dec 15, 2026. During it, participants could not direct or diversify investments, request loans or request distributions. The filing says all customers can log in and view account balances, retirement customers can transact, the company continues to work to restore full functionality, it believes its response contained the suspicious activity, and it does not expect a material financial impact. It does not name the type of incident or say whether data was taken. Added a timeline row and source 24. Earlier text is unchanged."
+    reason: "New information, re-verified against the primary source on Dec 16, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the company's own service page, blackout notice, CEO letter and SEC filing, employers' SEC filings, the statements of two other retirement systems, and the outlets that reported on them. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -68,6 +71,7 @@ The company says it found suspicious activity late on Dec 2, 2026, began contain
 | Dec 11, 2026 | Time of day not published. CEO letter; automated pension and annuity payments restored | Principal (3) |
 | Dec 12, 2026, 14:30 | Service page still dated Dec 11; no confirmed restoration date | Principal (1), our check |
 | Dec 15, 2026 | Time of day not published. Principal says systems are back online; retirement customers can transact. | Principal service update; Principal CEO letter |
+| Dec 15, 2026, 22:23 | Form 8-K accepted: the blackout on Principal's own employee savings plan began Dec 3 and ended as of Dec 15, 2026. | Principal Form 8-K (SEC) |
 
 ## Scope and impact
 
@@ -159,6 +163,15 @@ No source connects these incidents to each other or names a shared cause. The NY
 
 The lesson people assume is that a long outage means money is gone. The reality here is different: a company can take its own systems offline on purpose, keep the investments in place, and still leave savers unable to act for days. Access is part of the service.
 
+> **Update Dec 16, 2026 (the blackout end date):** Principal Financial Group filed a second Form 8-K about the incident, under Item 5.04, Temporary Suspension of Trading Under Registrant's Employee Benefit Plans, and Item 8.01, Other Events. It is signed Dec 15, 2026, and EDGAR shows it accepted at 22:23 UTC on Dec 15, 2026 ([SEC Form 8-K](https://www.sec.gov/Archives/edgar/data/1126328/000110465926137427/tm2631884d1_8k.htm); source 24).
+>
+> - **The blackout.** The filing says that on Dec 10, 2026, the Benefit Plans Administration Committee, as administrator of the Principal Select Savings Plan, gave notice of a blackout period under the Plan "due to a temporary service interruption following the Company, which serves as the Plan's recordkeeper, identifying suspicious activity and proactively taking its systems offline as a precautionary measure to protect customer information." It says: "The Blackout Period began December 3, 2026 and ended as of December 15, 2026." During the blackout, participants and beneficiaries "were temporarily unable to direct or diversify investments in their individual accounts (including transactions involving the Company's common stock held through the Plan), request loans or request a distribution."
+> - **Directors and officers.** On Dec 14, 2026, the company gave notice of the blackout to its directors and executive officers under Section 306(a) of the Sarbanes-Oxley Act. The filing says advance notice "was not possible due to events that were unforeseeable and circumstances that were beyond the reasonable control of the Company."
+> - **Current status.** "As of the date of this Current Report on Form 8-K, all customers are able to log into their accounts and view account balances, and Retirement customers can transact. The Company continues to work to restore full functionality of its technology environment. At this time, the Company believes that its rapid response efforts successfully contained the suspicious activity." It also says that, based on information currently available, it "does not believe the incident has had, or is reasonably likely to have, a material impact on the Company's financial condition or results of operations."
+> - **What it does not say.** The filing does not name the type of incident or say whether any data was taken. It says the company "continues to investigate the scope and impact of the incident and will provide notifications to affected parties and applicable regulators as appropriate."
+>
+> The blackout dates in this filing are for Principal's own employee savings plan. The earlier updates on this page describe the position on the dates shown.
+
 ## Free tools, trainings, and runbooks
 
 - CISA, Recognize and report phishing: https://www.cisa.gov/secure-our-world/recognize-and-report-phishing
@@ -194,6 +207,7 @@ The lesson people assume is that a long outage means money is gone. The reality 
 21. [CISA, "Recognize and report phishing"](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing). Used for: verifying messages through a known channel.
 22. [FTC, ReportFraud](https://reportfraud.ftc.gov). Used for: where to report scam contacts.
 23. [FTC, IdentityTheft.gov](https://www.identitytheft.gov/Info-Lost-or-Stolen). Used for: recovery steps if information is later confirmed exposed.
+24. [Principal Financial Group, Inc., Form 8-K, Items 5.04 and 8.01 (signed Dec 15, 2026; accepted on EDGAR Dec 15, 2026, 22:23 UTC)](https://www.sec.gov/Archives/edgar/data/1126328/000110465926137427/tm2631884d1_8k.htm). Used for: the Update Dec 16, 2026: the blackout period under the Principal Select Savings Plan beginning Dec 3, 2026 and ending as of Dec 15, 2026; what participants could not do during it; the Dec 14, 2026 notice to directors and executive officers; all customers able to log in and view balances and retirement customers able to transact; full functionality still being restored; the activity believed contained; and no expected material financial impact.
 
 ### Research and inspiration
 
@@ -215,7 +229,8 @@ The lesson people assume is that a long outage means money is gone. The reality 
 
 - Dec 12, 2026: Page created for long-form IA-061.
 - Dec 15, 2026: Added a Dec 15, 2026 update: Principal's service update page (marked Last updated: December 15, 2026, no time of day) and a CEO letter say systems are back online, customers can log in and view balances, and retirement customers can transact, with some service delays expected. Added a timeline row and a dated note on the status line. Earlier text is unchanged.
+- Dec 16, 2026: Added an Update Dec 16, 2026: Principal's Form 8-K, signed Dec 15, 2026 and accepted on EDGAR at 22:23 UTC that day, says the blackout period under the Principal Select Savings Plan, Principal's own employee savings plan, began Dec 3, 2026 and ended as of Dec 15, 2026. During it, participants could not direct or diversify investments, request loans or request distributions. The filing says all customers can log in and view account balances, retirement customers can transact, the company continues to work to restore full functionality, it believes its response contained the suspicious activity, and it does not expect a material financial impact. It does not name the type of incident or say whether data was taken. Added a timeline row and source 24. Earlier text is unchanged.
 
 ## About this page
 
-This page is the companion to the Intelligence Adjacent video on the Principal 401(k) lockout. It separates what the company and filings confirm from what is only reported. It does not name an attacker, because none is confirmed. The video narration uses a synthetic voice, and a human reviewed the research. Dates are month-day-year and times are UTC. Update Dec 15, 2026: added a dated update on Principal's statement that its systems are back online and one timeline row, checked on Dec 15, 2026.
+This page is the companion to the Intelligence Adjacent video on the Principal 401(k) lockout. It separates what the company and filings confirm from what is only reported. It does not name an attacker, because none is confirmed. The video narration uses a synthetic voice, and a human reviewed the research. Dates are month-day-year and times are UTC. Update Dec 16, 2026: added a dated update on Principal's Dec 15, 2026 Form 8-K, which says the blackout on its own employee savings plan ended as of Dec 15, 2026, plus one timeline row and source 24, checked on Dec 16, 2026. Update Dec 15, 2026: added a dated update on Principal's statement that its systems are back online and one timeline row, checked on Dec 15, 2026.

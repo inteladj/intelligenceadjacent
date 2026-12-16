@@ -17,12 +17,15 @@ severity: Medium
 status: confirmed by the maintainer and three security-firm reports; real-world impact, how the account was taken and who did it are not established
 episode: "IA-062"
 pillar: AI and security
-updated: 2026-12-12
+updated: 2026-12-16
 draft: false
 corrections:
   - date: 2026-12-12
     change: Page created for breaking Short IA-062.
     reason: Initial publication
+  - date: 2026-12-16
+    change: "Correction and update Dec 16, 2026: in GitHub issue 955, at Dec 15, 2026, 19:35 UTC, the maintainer said his earlier note that the images were clean was wrong, and that he deleted every container image version built from the affected commits (0.18.1, 0.18.2, the old 0.18, 0, their -all and -core variants, the sha- tags for those commits and the per-architecture manifests, 30 package versions in total). He says :0.18, :0, :0.18.0 and their variants are rebuilt from the v0.18.0 tag, :latest points to the same build, and :main to the cleaned main. He gives the exposure windows: the 0.18.1 images were built Dec 10, 2026 at 17:21 UTC and the :0.18 and 0.18.2 images at 21:06 UTC, and all were removed on Dec 15; installing from git main or the v0.18.2 tag carried the loader between Dec 10, 17:21 UTC and Dec 11, 03:43 UTC. Anyone who pulled :0.18, :0.18.1 or :0.18.2 between Dec 10 and Dec 15 should remove that image and pull again. This page said those tags still served malicious images when checked on Dec 12, 2026, which is no longer the case. Our check of the registry on Dec 16, 2026 found 427 tags, no 0.18.1 or 0.18.2 tags, and :0.18, :0.18.0 and :latest pointing to images built from commit 7e5c5b94 (version 0.18.0) on Dec 15, 2026 at about 19:32 UTC. Added a dated correction note after the TL;DR, a dated update under Broader context and lessons learned, two timeline rows and source 21. Earlier text is kept as the record of the Dec 12, 2026 position."
+    reason: "New information, re-verified against the primary source on Dec 16, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against the maintainer's own statement, three independent security-firm reports, the package registries' public records, and the project's public GitHub history. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -38,6 +41,8 @@ corrections:
 | 0.18.1 | 3 to 4 hours | 0.18.0 |
 | --- | --- | --- |
 | The malicious PyPI version | About how long it was on PyPI (our estimate from 17:06 to the quarantine) | The last legitimate release |
+
+> **Correction Dec 16, 2026:** the TL;DR above and the summary say to avoid the Docker image tags 0.18, 0.18.1 and 0.18.2, which still served malicious images when we checked on Dec 12, 2026. On Dec 15, 2026, the maintainer deleted the image versions built from the affected commits and rebuilt :0.18, :0 and :0.18.0 from the clean v0.18.0. Anyone who pulled :0.18, :0.18.1 or :0.18.2 between Dec 10 and Dec 15, 2026 should remove that image and pull again. See the Update Dec 16, 2026 under Broader context and lessons learned.
 
 ## Am I affected?
 
@@ -81,6 +86,8 @@ A reporter whose issue links SafeDep's analysis reported the malicious release i
 | Dec 11, 2026, 03:46 | The maintainer confirms the release was not his and says credentials were likely stolen. | Maintainer, issue 955 |
 | Dec 11, 2026 | Time of day not published. Socket publishes its dynamic analysis of both payloads. | Socket |
 | Dec 12, 2026, 14:27 | Our check: PyPI lists 0.18.0 as latest; Docker tags 0.18, 0.18.1 and 0.18.2 still serve malicious images. | PyPI, GHCR (our check) |
+| Dec 15, 2026, 15:45 | A user notes the affected image builds were still on GHCR, so pulling :0.18 still returned the dropper. | GitHub issue 955 |
+| Dec 15, 2026, 19:35 | Maintainer: his earlier "images were clean" note was wrong; affected images deleted, tags rebuilt from v0.18.0. | Maintainer, issue 955 |
 
 **What people assume versus what the record says.**
 
@@ -195,6 +202,17 @@ Third, the clean-up was slow and uneven. PyPI and the MCP Registry were fixed wi
 
 **Open questions:** how the account was accessed; whether any real user was affected; what the Mac script would have done; whether the project's plugin update file, which a commit changed for 0.18.1 on Dec 10 and the cleanup restored, delivered anything. The maintainer says a fuller advisory will follow. We will add a dated update if it does, or if a clean release ships.
 
+> **Update Dec 16, 2026 (the container images):** On Dec 15, 2026 at 19:35 UTC, the maintainer replied in [GitHub issue 955](https://github.com/54yyyu/zotero-mcp/issues/955) to a user who had noted at 15:45 UTC that day that the affected builds were still on GHCR, so anyone pulling :0.18 still got the dropper (source 21).
+>
+> - **The earlier note.** The maintainer wrote: "you were right, and my earlier note that the images were clean was wrong. I had only checked the first page of tags."
+> - **What was deleted and rebuilt.** He says he "deleted every image version built from the affected commits: `0.18.1`, `0.18.2`, the old `0.18`, `0`, their `-all` and `-core` variants, the `sha-` tags for those commits, and the per-architecture manifests behind them (30 package versions in total)," and then checked all 427 remaining tags. He says `:0.18`, `:0`, `:0.18.0` and their `-all` and `-core` variants are rebuilt from the `v0.18.0` tag, `:latest` points to the same build, and `:main` to the cleaned main.
+> - **Exposure windows.** Per the maintainer, the `0.18.1` images were built Dec 10, 2026 at 17:21 UTC, and the `:0.18` and `0.18.2` images at 21:06 UTC; all were removed on Dec 15. Installing from git `main` or the `v0.18.2` tag also carried the loader, between Dec 10, 2026 at 17:21 UTC and Dec 11, 2026 at 03:43 UTC.
+> - **What to do.** "If you pulled `:0.18`, `:0.18.1` or `:0.18.2` between 10 December and today, remove that image and pull again." He adds that the loader only acts on macOS and Windows hosts, so a Linux container should not have run it, but those images did carry the loader and the payload files.
+> - **Our check.** On Dec 16, 2026, the registry listed 427 tags, with no `0.18.1` or `0.18.2` tags. `:0.18`, `:0.18.0` and `:latest` pointed to images whose labels show commit `7e5c5b94` and version 0.18.0, built Dec 15, 2026 at about 19:32 UTC, and `:main` to the cleaned main commit `9c67ea98`.
+> - **Still open.** The maintainer says the PyPI account and the MCP Registry namespace are still open on his side, and that credentials are being rotated from a clean device.
+>
+> The lines above that say the Docker tags still served malicious images describe our check on Dec 12, 2026.
+
 ## Free tools, trainings, and runbooks
 
 - [PyPI: Trusted publishers](https://docs.pypi.org/trusted-publishers/). How publishing from a workflow works, and what a provenance record does and does not show.
@@ -230,6 +248,7 @@ Third, the clean-up was slow and uneven. PyPI and the MCP Registry were fixed wi
 18. [GitHub, cleanup commit 9c67ea98](https://github.com/54yyyu/zotero-mcp/commit/9c67ea98). Removes the downloader and withdraws 0.18.1.
 19. [PyPI docs, Trusted publishers](https://docs.pypi.org/trusted-publishers/). Background on provenance and what it proves.
 20. [Model Context Protocol, introduction](https://modelcontextprotocol.io). Background on MCP servers.
+21. [Maintainer, GitHub issue 955 comment (Dec 15, 2026, 19:35 UTC), and a user comment (Dec 15, 2026, 15:45 UTC)](https://github.com/54yyyu/zotero-mcp/issues/955#issuecomment-7747354280). Used for: the Correction and Update Dec 16, 2026: the maintainer saying his earlier note that the images were clean was wrong, the deletion of the 30 affected image versions, the rebuild of :0.18, :0, :0.18.0 and :latest from v0.18.0, the exposure windows, and the advice to remove and re-pull images pulled between Dec 10 and Dec 15. Our registry check on Dec 16, 2026 used [GitHub Container Registry, zotero-mcp images](https://github.com/54yyyu/zotero-mcp/pkgs/container/zotero-mcp).
 21. [Zotero](https://www.zotero.org). Background on the reference manager; the project in this story is a separate community add-on.
 
 ## Corrections log
@@ -237,7 +256,8 @@ Third, the clean-up was slow and uneven. PyPI and the MCP Registry were fixed wi
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 12, 2026 | Page created for breaking Short IA-062. | Initial publication |
+| Dec 16, 2026 | Correction and update Dec 16, 2026: in GitHub issue 955, at Dec 15, 2026, 19:35 UTC, the maintainer said his earlier note that the images were clean was wrong, and that he deleted every container image version built from the affected commits (0.18.1, 0.18.2, the old 0.18, 0, their -all and -core variants, the sha- tags for those commits and the per-architecture manifests, 30 package versions in total). He says :0.18, :0, :0.18.0 and their variants are rebuilt from the v0.18.0 tag, :latest points to the same build, and :main to the cleaned main. He gives the exposure windows: the 0.18.1 images were built Dec 10, 2026 at 17:21 UTC and the :0.18 and 0.18.2 images at 21:06 UTC, and all were removed on Dec 15; installing from git main or the v0.18.2 tag carried the loader between Dec 10, 17:21 UTC and Dec 11, 03:43 UTC. Anyone who pulled :0.18, :0.18.1 or :0.18.2 between Dec 10 and Dec 15 should remove that image and pull again. This page said those tags still served malicious images when checked on Dec 12, 2026, which is no longer the case. Our check of the registry on Dec 16, 2026 found 427 tags, no 0.18.1 or 0.18.2 tags, and :0.18, :0.18.0 and :latest pointing to images built from commit 7e5c5b94 (version 0.18.0) on Dec 15, 2026 at about 19:32 UTC. Added a dated correction note after the TL;DR, a dated update under Broader context and lessons learned, two timeline rows and source 21. Earlier text is kept as the record of the Dec 12, 2026 position. | New information, re-verified against the primary source on Dec 16, 2026 |
 
 ## About this page
 
-This companion page is the source of truth for Intelligence Adjacent episode IA-062. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with Zotero, PyPI, Socket, SafeDep, StepSecurity, GitHub, Docker or any organization named here. Times on this page are UTC only. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+This companion page is the source of truth for Intelligence Adjacent episode IA-062. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content. Intelligence Adjacent is independent and is not affiliated with Zotero, PyPI, Socket, SafeDep, StepSecurity, GitHub, Docker or any organization named here. Times on this page are UTC only. Update Dec 16, 2026: recorded in the corrections log that the maintainer deleted the affected container image versions on Dec 15, 2026 and rebuilt the tags from v0.18.0, and added a dated update, two timeline rows and source 21, checked on Dec 16, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

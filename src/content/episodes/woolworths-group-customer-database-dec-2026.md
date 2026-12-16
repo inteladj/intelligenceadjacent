@@ -15,7 +15,7 @@ severity: High
 status: investigating
 episode: "IA-014"
 pillar: Breaches and incidents
-updated: 2026-12-08
+updated: 2026-12-16
 draft: false
 corrections:
   - date: 2026-12-04
@@ -27,6 +27,9 @@ corrections:
   - date: 2026-12-07
     change: Added a Dec 7, 2026 addendum on the company's statement that a sample of data claimed to relate to its customers has been published online and has not been verified, and that the breach is under active criminal investigation with the New South Wales Police Force-Cybercrime Squad. Recorded an unverified dark-web seller's claim of 10.3 million records, a 93 GB file, and a price of US$100,000 to US$200,000. Updated the Status line, the timeline, and the sources. The Dec 7 wording is now also on the company's newsroom page, which we had not found when the first reports appeared.
     reason: New company statement and reporting, verified Dec 7, 2026
+  - date: 2026-12-16
+    change: "Added an Update Dec 16, 2026: Woolworths Group's ASX announcement \"Further update on criminal cyber incidents,\" released Dec 16, 2026 at 06:10 UTC, carries a letter from its CEO dated Dec 16, 2026. The letter says \"our online services will not be restored until the new year\" and that they \"will return in stages once we know they are safe.\" It says every Woolworths store across Australia and New Zealand is open and receiving regular deliveries, but many have gaps in supply, and that some Woolworths supermarket and BIG W products can be delivered via DoorDash in Australia and, from Dec 16, in a number of New Zealand locations. It gives no new details on data, says credit card information was not accessed, and says the company cannot provide more information while its systems remain offline and the criminal investigation continues. This follows the Dec 14, 2026 statement that the Group was not yet able to provide a restoration timeline. Added a timeline row and source 14. Earlier text is unchanged."
+    reason: "New information, re-verified against the primary source on Dec 16, 2026"
 ---
 
 > **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against primary records. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
@@ -83,6 +86,7 @@ The same Sydney Morning Herald report describes a post on a dark-web forum from 
 | Dec 7, 2026 | Time of day not published. AAP reports the same Monday company statement. | AAP, quoting the company |
 | Dec 8, 2026, 03:49 | Woolworths Group tells the ASX of a further cyber security incident; online shopping and Everyday Rewards services shut. | Woolworths Group ASX announcement; time via Market Index and Bold Investors |
 | Dec 8, 2026, 04:11 | ABC News reports the chief executive's video apology and Endeavour's BWS and Dan Murphy's online disruptions. | ABC News |
+| Dec 16, 2026, 06:10 | CEO letter in ASX announcement: online services "will not be restored until the new year". | Woolworths Group ASX announcement |
 
 ## What was taken, and what it means
 
@@ -181,6 +185,15 @@ The useful lesson for operators is older than this incident: data you keep "just
 
 This page now includes a Dec 7, 2026 addendum on the company's statement that a sample of data claimed to relate to customers has been published online and has not been verified, and that New South Wales Police are investigating. A dark-web seller's 10.3 million-record claim remains unverified. We will add another update if the company verifies the published data, confirms a victim count, or names an attacker.
 
+> **Update Dec 16, 2026:** Woolworths Group lodged an ASX announcement, "Further update on criminal cyber incidents," released at 06:10 UTC on Dec 16, 2026. It carries a letter to customers from the company's CEO, dated Dec 16, 2026 ([Woolworths Group ASX announcement](https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03175492-2A1717344); source 14).
+>
+> - **Online services.** The letter says: "We know many of you need to plan for the week ahead, so we want you to know that our online services will not be restored until the new year." It adds: "These services will return in stages once we know they are safe." On Dec 14, 2026, the company had said it was "not yet able to provide a timeline on when all services and systems will be restored."
+> - **Stores.** "Every single Woolworths store across Australia and New Zealand is open and receiving regular deliveries, but many are experiencing gaps in supply." The letter says distribution centres are rerouting supplies "using a mix of manual and existing systems," and that customers shopping in store "can still earn points at the checkout and use your Everyday Rewards dollars, Bank for Christmas balances and eligible discounts."
+> - **Delivery alternative.** "A range of Woolworths supermarket and BIG W products can be delivered via DoorDash in Australia and from today, in a number of New Zealand locations."
+> - **Data.** "In early December, we shared available details of the data accessed by cyber criminals. Credit card information was not accessed. We are unable to provide more information while our systems remain offline and the criminal investigation continues." The letter gives no count of affected people and names no attacker. It repeats that the company "will never call or send you a message asking for your password or banking details."
+>
+> The Dec 14, 2026 update above describes the company's position on that date.
+
 ## Free tools, trainings, and runbooks
 
 - [Woolworths Group incident statement](https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html). The company's own wording on what was accessed, what was not, and what customers should do. Use this, not a forwarded text, as the official description until a later notice replaces it.
@@ -206,6 +219,7 @@ This page now includes a Dec 7, 2026 addendum on the company's statement that a 
 11. [AAP, "Woolworths warns customer details could be on dark web" (Dec 7, 2026)](https://aapnews.aap.com.au/news/woolworths-warns-customer-details-could-be-on-dark-web). Used for: independent quotation of the same Monday company statement, including that a sample of data claimed to relate to customers has been published online and that the data has not been verified.
 12. [Woolworths Group Limited, ASX announcement, "Woolworths Group investigating further cyber security incident" (Dec 8, 2026, 03:49 UTC)](https://announcements.asx.com.au/asxpdf/20261208/pdf/077ly3k78h6261.pdf). Used for: the Dec 8, 2026 update: the company's statement that it is investigating a further cyber security incident; the "potential unauthorised activity by cyber criminals across additional systems" wording and the precautionary isolation of impacted systems; the temporary shutdown of online shopping and Everyday Rewards services for Woolworths Supermarkets in Australia and New Zealand, BIG W and Milkrun; in-store shopping continuing as normal; and work with the Australian Signals Directorate and the National Office of Cyber Security.
 13. [ABC News, "Woolworths shuts down online shopping after further cybersecurity incident" (Dec 8, 2026, posted 04:11 UTC)](https://www.abc.net.au/news/2026-12-08/woolworths-shuts-down-website-over-cyber-incident/107475488). Used for: the Dec 8, 2026 update: the chief executive's video apology; and Endeavour Group's statement that BWS and Dan Murphy's online pick-up and deliver now services are disrupted because of shared technology systems provided by Woolworths Group.
+14. [Woolworths Group Limited, ASX announcement, "Further update on criminal cyber incidents" (Dec 16, 2026, 06:10 UTC), with a letter to customers from the CEO](https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03175492-2A1717344). Used for: the Update Dec 16, 2026: online services "will not be restored until the new year" and will return in stages; stores open with supply gaps; DoorDash delivery in Australia and some New Zealand locations; no new data details and credit card information not accessed. Release time from the ASX company announcements listing.
 
 ### Research and inspiration
 
@@ -228,9 +242,10 @@ This page now includes a Dec 7, 2026 addendum on the company's statement that a 
 | Dec 4, 2026 | Page created as a draft for breaking Short episode IA-014. The YouTube link is empty. | Initial draft, awaiting script approval and a video URL |
 | Dec 4, 2026 | Added the public YouTube URL and set draft to false. | Breaking Short published |
 | Dec 7, 2026 | Added an addendum on the company's statement that a sample of data claimed to relate to its customers has been published online and has not been verified, and that the breach is under investigation with the New South Wales Police Force-Cybercrime Squad. Recorded an unverified dark-web seller's claim of 10.3 million records, a 93 GB file, and a price of US$100,000 to US$200,000. Updated the Status line, the timeline, and the sources. The Dec 7 wording is now also on the company's newsroom page. | New company statement and reporting, verified Dec 7, 2026 |
+| Dec 16, 2026 | Added an Update Dec 16, 2026: Woolworths Group's ASX announcement "Further update on criminal cyber incidents," released Dec 16, 2026 at 06:10 UTC, carries a letter from its CEO dated Dec 16, 2026. The letter says "our online services will not be restored until the new year" and that they "will return in stages once we know they are safe." It says every Woolworths store across Australia and New Zealand is open and receiving regular deliveries, but many have gaps in supply, and that some Woolworths supermarket and BIG W products can be delivered via DoorDash in Australia and, from Dec 16, in a number of New Zealand locations. It gives no new details on data, says credit card information was not accessed, and says the company cannot provide more information while its systems remain offline and the criminal investigation continues. This follows the Dec 14, 2026 statement that the Group was not yet able to provide a restoration timeline. Added a timeline row and source 14. Earlier text is unchanged. | New information, re-verified against the primary source on Dec 16, 2026 |
 
 ## About this page
 
 This companion page is the source of truth for Intelligence Adjacent episode IA-014. It was prepared with AI-assisted research and drafting. A human reviewed the claims, the links, and the recommendations. The narration uses a synthetic voice, and the YouTube upload is labeled as altered or synthetic content.
 
-Times on this page are UTC only. Last updated Dec 7, 2026, to record the company's statement that a sample of data claimed to relate to customers has been published online and has not been verified, and that New South Wales Police are investigating. Update Dec 8, 2026: added the company's ASX announcement of a further cyber security incident and the temporary shutdown of online shopping and Everyday Rewards services, checked against the ASX announcement and ABC News at 13:55 UTC on Dec 8, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.
+Times on this page are UTC only. Last updated Dec 7, 2026, to record the company's statement that a sample of data claimed to relate to customers has been published online and has not been verified, and that New South Wales Police are investigating. Update Dec 8, 2026: added the company's ASX announcement of a further cyber security incident and the temporary shutdown of online shopping and Everyday Rewards services, checked against the ASX announcement and ABC News at 13:55 UTC on Dec 8, 2026. Update Dec 16, 2026: added the company's ASX announcement of Dec 16, 2026, 06:10 UTC, with a CEO letter saying online services will not be restored until the new year, plus a timeline row and source 14, checked on Dec 16, 2026. Corrections go to [hello@intelligenceadjacent.com](mailto:hello@intelligenceadjacent.com). Nothing here is legal advice or exploit guidance.

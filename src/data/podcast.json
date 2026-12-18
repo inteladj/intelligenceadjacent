@@ -16,6 +16,23 @@
   "copyright": "Intelligence Adjacent",
   "episodes": [
     {
+      "ia": "IA-075",
+      "episodeNumber": 75,
+      "guid": "intelligenceadjacent.com/podcast/ia-075",
+      "title": "Not hackers, Microsoft says: its own security scan set off an Azure outage that canceled 287 flights",
+      "description": "Microsoft says one of its own internal, authorized security scans set off a hidden bug that took part of Azure Storage offline on Dec 13, 2026. Storage in multiple regions failed for about 11 hours, 26 dependent Azure services were hit, and India's civil aviation ministry says IndiGo canceled 287 flights. Microsoft says it found no evidence of malicious activity or unauthorized access. Here's what its Preliminary Post Incident Review says happened, why recovery took all night, and what's worth checking in your own setup.\n\nCompanion notes and sources: https://intelligenceadjacent.com/episodes/azure-storage-outage-security-scan-dec-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-18T14:00:11Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/azure-storage-outage-security-scan-dec-2026/",
+      "slug": "azure-storage-outage-security-scan-dec-2026",
+      "youtubeUrl": "https://youtu.be/kutfjbyKCt0",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-075/ia-075-azure-storage-outage-security-scan-dec-2026.mp3",
+        "bytes": 6994185,
+        "durationSeconds": 435,
+        "file": "ia-075-azure-storage-outage-security-scan-dec-2026.mp3"
+      }
+    },
+    {
       "ia": "IA-071",
       "episodeNumber": 71,
       "guid": "intelligenceadjacent.com/podcast/ia-071",

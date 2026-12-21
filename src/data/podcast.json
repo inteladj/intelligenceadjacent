@@ -16,6 +16,23 @@
   "copyright": "Intelligence Adjacent",
   "episodes": [
     {
+      "ia": "IA-076",
+      "episodeNumber": 76,
+      "guid": "intelligenceadjacent.com/podcast/ia-076",
+      "title": "Companies are pointing to AI after cyberattacks. Cyber agencies say it's known attacks, just faster",
+      "description": "Allstate, Athene and RadNet all mentioned AI in SEC filings about cyber incidents this month, but they mean three different things. Allstate says it now believes its attacks were AI-driven. Athene's AI line is its CEO talking about the whole industry. RadNet reports a rise in AI-driven attempts without saying which incident, if any, involved AI. Cyber agencies in Switzerland, the UK and the US say the AI tools behind this wave run known attack chains against existing weaknesses, just far faster. Here's what the filings actually say, what machine speed looked like with the NemesIIS flaw, and what to do about it.\n\nCompanion notes and sources: https://intelligenceadjacent.com/episodes/ai-driven-attacks-sec-filings-dec-2026/\n\nThis episode was prepared with AI-assisted research and drafting, and the narration is a synthetic voice. A human reviewed the claims, links, and recommendations.",
+      "pubDate": "2026-12-21T14:00:16Z",
+      "notesUrl": "https://intelligenceadjacent.com/episodes/ai-driven-attacks-sec-filings-dec-2026/",
+      "slug": "ai-driven-attacks-sec-filings-dec-2026",
+      "youtubeUrl": "https://youtu.be/sCtkFJlQjyc",
+      "mp3": {
+        "url": "https://github.com/inteladj/intelligenceadjacent/releases/download/podcast-ia-076/ia-076-ai-driven-attacks-sec-filings-dec-2026.mp3",
+        "bytes": 8248480,
+        "durationSeconds": 514,
+        "file": "ia-076-ai-driven-attacks-sec-filings-dec-2026.mp3"
+      }
+    },
+    {
       "ia": "IA-075",
       "episodeNumber": 75,
       "guid": "intelligenceadjacent.com/podcast/ia-075",

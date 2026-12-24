@@ -2,7 +2,7 @@
 title: "Not hackers, Microsoft says: its own security scan set off an Azure outage that canceled 287 flights"
 date: 2026-12-18
 slug: azure-storage-outage-security-scan-dec-2026
-summary: "Between 17:20 UTC on Dec 13, 2026 and 04:30 UTC on Dec 14, 2026, part of Azure Storage failed in multiple regions, taking 26 dependent Azure services with it; the last storage came back at 11:55 UTC. Microsoft's Preliminary Post Incident Review says a latent defect in the Host Agent was triggered by one of its own internal, authorized security scans, and a safety design took affected servers offline. Microsoft says it found no evidence of malicious activity or unauthorized access, and customer data durability was not at risk. India's civil aviation ministry says IndiGo canceled 287 flights. A Final PIR is due in about 14 days."
+summary: "Between 17:20 UTC on Dec 13, 2026 and 11:55 UTC on Dec 14, 2026, part of Azure Storage failed across 57 public Azure regions, and services that depend on it failed with it. Microsoft's Post Incident Review says a latent defect in the Host Agent was triggered by one of its own internal, authorized security scans, and a safety design took affected servers offline. Microsoft says it found no evidence of malicious activity or unauthorized access, and customer data durability was not at risk. India's civil aviation ministry says IndiGo canceled 287 flights. Microsoft's updated review of Dec 24, 2026 no longer calls itself Preliminary."
 youtube: "https://youtu.be/kutfjbyKCt0"
 tags:
   - azure
@@ -13,30 +13,33 @@ tags:
   - resilience
 cve: []
 severity: Medium
-status: confirmed outage, mitigated; root cause per Microsoft's Preliminary PIR, Final PIR pending
+status: confirmed outage, mitigated; root cause per Microsoft's Post Incident Review, updated Dec 24, 2026
 episode: "IA-075"
 pillar: Incidents and breaches
-updated: 2026-12-18
+updated: 2026-12-24
 draft: false
 corrections:
   - date: 2026-12-18
     change: Page created for long-form IA-075.
     reason: Initial publication
+  - date: 2026-12-24
+    change: "Added an Update Dec 24, 2026 entry after the timeline for Microsoft's updated Post Incident Review, which replaced the Preliminary PIR. Updated current-state lines that the updated review changed: the review's status and the Final PIR wording, the service count and list (26 services replaced by 20 service-by-service sections; Azure Synapse Analytics added, Azure DevOps, Azure Elastic SAN and Microsoft Fabric no longer listed), the region scope (57 public Azure regions, no more than 10% of Storage nodes in any one region), the opening impact window (now to 11:55 UTC on Dec 14, 2026), and the repair items (new resilience configuration changes, estimated completion January 2027). Source 1 now cites the updated review."
+    reason: "New information, re-verified against Microsoft's updated Post Incident Review on Dec 24, 2026"
 ---
 
-> **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against Microsoft's Preliminary Post Incident Review for tracking ID YG6T-SK8, Microsoft's own statements, affected companies' status pages, and independent coverage. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
+> **How this was made.** This page uses AI-assisted source gathering, timeline cross-checking, and claim checking against Microsoft's Post Incident Review for tracking ID YG6T-SK8 (first the Preliminary PIR, then the updated review checked on Dec 24, 2026), Microsoft's own statements, affected companies' status pages, and independent coverage. A human reviewed every claim, link, and recommendation before publication. The video narration uses a synthetic voice.
 
 ## TL;DR
 
-- **What:** Between 17:20 UTC on Dec 13, 2026 and 04:30 UTC on Dec 14, 2026, a subset of Azure Storage infrastructure failed across multiple Azure public cloud regions. Microsoft lists 26 dependent services that were affected, including Virtual Machines, SQL Database, Cosmos DB and Key Vault. More than 99.9% of affected data access was back by 04:30 UTC, and the rest by 11:55 UTC on Dec 14 (source 1).
+- **What:** Between 17:20 UTC on Dec 13, 2026 and 11:55 UTC on Dec 14, 2026, a subset of Azure Storage infrastructure failed across multiple Azure public cloud regions. Microsoft says 57 public Azure regions experienced some impact. Its updated review describes the affected services one by one in 20 sections, including Azure Storage, Virtual Machines, SQL Database, Cosmos DB and Key Vault. More than 99.9% of affected data access was back by 04:30 UTC, and the rest by 11:55 UTC on Dec 14 (source 1).
 - **Cause, per Microsoft:** a latent software defect in the Host Agent, the service that manages each server's health, made it stop on a subset of servers. Microsoft says "the defect was triggered by one of our internal, authorized security scans." A safety design then took those servers offline until they could be verified as healthy (source 1).
 - **Not an attack:** Microsoft says "We found no evidence of malicious activity or unauthorized access." It also says customer data durability was not at risk (source 1).
 - **Do this now:** if you run workloads on Azure, set up Service Health alerts, list which of your systems depend on Azure Storage, and know what a storage failover would cost you before you need one (sources 6, 13, 16).
 - **The contrast:** early coverage framed this as a bad update, and some people assumed an attack. Microsoft's review says neither: its own authorized security scan hit a bug that was already there, and the scan ended at about 18:25 UTC. Most of the outage was the time it took to recover (sources 1, 3).
 
-| 26 | About 11 hours | 287 |
+| 57 | About 11 hours | 287 |
 | --- | --- | --- |
-| Dependent Azure services Microsoft lists as affected | From impact start to 99.9% of data access restored | IndiGo flights canceled on Dec 14, per India's civil aviation ministry |
+| Public Azure regions Microsoft says experienced some impact | From impact start to 99.9% of data access restored | IndiGo flights canceled on Dec 14, per India's civil aviation ministry |
 
 ## Am I affected?
 
@@ -44,14 +47,14 @@ corrections:
 
 - **You use an app or service that went down that weekend:** there is nothing for you to fix. This was not a breach, and Microsoft says customer data durability was not at risk. You do not need to change passwords because of this outage (source 1).
 - **You flew, or tried to fly, IndiGo on Dec 14, 2026:** India's civil aviation ministry says 287 flights were canceled. Reporting says passengers were offered a refund or a free rebooking. Check IndiGo's own channels for your booking (sources 7, 8).
-- **Your organization runs on Azure:** look at your Service Health history for tracking ID YG6T-SK8. It shows whether your subscriptions were notified. Microsoft has not published a list of regions or a customer count (sources 1, 15).
+- **Your organization runs on Azure:** look at your Service Health history for tracking ID YG6T-SK8. It shows whether your subscriptions were notified. Microsoft's updated review lists affected regions for Storage and for most of the services it describes, and says 57 public Azure regions experienced some impact. It has not published a customer count (sources 1, 15).
 - **You use a service that runs on Azure, such as PowerSchool, Snowflake, MongoDB Atlas or Elastic Cloud:** these companies posted their own notices. Check each provider's status history for its own timeline (sources 5, 6, 10).
 
 ## What happened
 
 On Sunday, Dec 13, 2026, part of Azure Storage stopped serving requests. Microsoft says a subset of storage infrastructure across multiple public cloud regions failed, and customers whose data sat on the affected servers saw failed storage operations, higher latency or intermittent availability (source 1).
 
-Because so much of Azure is built on storage, the failure spread upward. Microsoft's review names 26 affected services: Azure AI Search, App Service, Application Insights, Backup, Container Registry, Cosmos DB, Data Explorer, Database for PostgreSQL flexible server, Databricks, DevOps, Elastic SAN, Event Hubs, Health Data Services, IoT Hub, Key Vault, Kubernetes Service, Log Analytics, Logic Apps, Monitor, Service Bus, SQL Database, SQL Managed Instance, Storage, Virtual Machine Scale Sets, Virtual Machines, and Microsoft Fabric (source 1).
+Because so much of Azure is built on storage, the failure spread upward. Microsoft's updated review describes the impact in 20 service-by-service sections: Azure Storage, Azure AI Search, Azure App Service, Azure Application Insights / Log Analytics, Azure Backup, Azure Container Registry, Azure Cosmos DB, Azure Data Explorer, Azure Database for PostgreSQL flexible server, Azure Databricks, Azure Event Hubs / Service Bus, Azure Health Data Services, Azure IoT Hub, Azure Key Vault, Azure Kubernetes Service, Azure Logic Apps, Azure Monitor / Azure Log Analytics, Azure SQL Database / SQL Managed Instance, Azure Synapse Analytics, and Azure Virtual Machines / Virtual Machine Scale Sets (source 1).
 
 During the outage, Microsoft's status updates pointed at the Host Agent, which The Register and others reported is also called RDAgent. Microsoft said it saw "indications of memory corruption" and that a recent software or configuration change might be involved. It said early on that it had found no evidence of a cybersecurity event. The Register's headline summed up the early read as "Bad update, not a cyberattack" (sources 3, 4).
 
@@ -78,9 +81,21 @@ Microsoft's Preliminary Post Incident Review (PIR), posted to its status history
 | Dec 14, 2026 | Time of day not published. IndiGo cancels 287 flights, about 12% of its schedule | India's civil aviation ministry (sources 7, 9) |
 | Not published | Microsoft posts the Preliminary PIR; we first saw it at 01:54 UTC on Dec 17, 2026 | Microsoft (source 1) |
 
+> **Update Dec 24, 2026:** Microsoft has replaced its Preliminary Post Incident Review for tracking ID YG6T-SK8 with an updated review titled "Post Incident Review (PIR)". The page no longer says "Preliminary", and it no longer says a Final PIR will follow. Our checks of the status history still saw the Preliminary PIR at 01:52 UTC on Dec 24, 2026 and saw the updated review at 13:51 UTC on Dec 24, 2026; Microsoft gives no time for the change. We compared the live page with the Internet Archive copy of the Preliminary PIR saved at 23:42 UTC on Dec 21, 2026. What changed:
+>
+> - **Root cause:** unchanged. Microsoft still says a latent defect in the Host Agent was triggered by one of its internal, authorized security scans, and that it "found no evidence of malicious activity or unauthorized access." The updated review adds that the defect "has been in the service since it was first created."
+> - **Why the scan got through:** Microsoft says that, at the time of the incident, the scan "was treated as an operational security assessment, not a software deployment," so it was "not subject to the same 'safe deployment practices'" used for software deployments. Microsoft says it "has since extended these progressive rollout safeguards to all security scans, including future executions of this scan," starting with a limited scope and expanding progressively, "including across Availability Zones and regions."
+> - **After the scan:** the scan ended at about 18:25 UTC on Dec 13, 2026, but "left the host management service in an unstable state, which led a subset of servers to an eventual crash."
+> - **Scope:** "Although 57 public Azure regions experienced some impact, no more than 10% of Storage nodes in any one region were affected during the incident." The updated review also lists affected regions for Storage and for most of the services it describes.
+> - **Impact window:** the opening line now runs from 17:20 UTC on Dec 13, 2026 to 11:55 UTC on Dec 14, 2026, where the Preliminary PIR's opening line ended at 04:30 UTC. The recovery milestones are unchanged: more than 99.9% of affected data access was restored by 04:30 UTC, and the remaining storage by 11:55 UTC.
+> - **Services:** the single list of 26 services is replaced by 20 service-by-service sections, each with its own window and, for most, affected regions: Azure Storage, Azure AI Search, Azure App Service, Azure Application Insights / Log Analytics, Azure Backup, Azure Container Registry, Azure Cosmos DB, Azure Data Explorer, Azure Database for PostgreSQL flexible server, Azure Databricks, Azure Event Hubs / Service Bus, Azure Health Data Services, Azure IoT Hub, Azure Key Vault, Azure Kubernetes Service, Azure Logic Apps, Azure Monitor / Azure Log Analytics, Azure SQL Database / SQL Managed Instance, Azure Synapse Analytics, and Azure Virtual Machines / Virtual Machine Scale Sets. Azure Synapse Analytics is new. Azure DevOps, Azure Elastic SAN and Microsoft Fabric are no longer listed. Microsoft adds that Premium Disk V2 and Ultra Disks were not impacted, and that it replayed affected Log Analytics data and "confirmed no data loss in the reported scope."
+> - **Repairs:** a new item says Microsoft is "rolling out configuration changes to make the system more resilient while waiting for the more permanent fix to roll out," with an estimated completion of January 2027. The permanent Host Agent fix is still estimated for April 2027.
+>
+> This page's current-state lines on the review's status, the service count and list, regions, and the repair items now follow the updated review. Earlier wording is described here. The response timeline is unchanged in the updated review (source 1).
+
 ## Scope and impact
 
-Microsoft has not published how many customers, regions or servers were affected. It describes "a subset" of storage infrastructure "across multiple Azure public cloud regions." Counts you may see elsewhere, such as a 37-region tally, come from outside trackers, not Microsoft (sources 1, 23).
+Microsoft's updated review says "Although 57 public Azure regions experienced some impact, no more than 10% of Storage nodes in any one region were affected during the incident." It lists the regions where one or more Storage clusters were affected, and gives affected regions for most of the services it describes. It has not published how many customers or servers were affected, and it still describes "a subset" of storage infrastructure. Counts you may see elsewhere, such as a 37-region tally, come from outside trackers, not Microsoft (sources 1, 23).
 
 Named impact, each from the organization itself or from credible reporting:
 
@@ -111,7 +126,7 @@ Geo-redundancy did not help much. During the outage, Microsoft warned that secon
 | Server software | Host Agent (RDAgent) stopped on a subset of servers | Microsoft (sources 1, 3) |
 | Platform safety | Servers taken offline until verified healthy | Microsoft (source 1) |
 | Storage | Failed operations, latency, intermittent availability | Microsoft (source 1) |
-| Dependent services | 26 services listed, from Virtual Machines to Microsoft Fabric | Microsoft (source 1) |
+| Affected services | 20 service-by-service sections, from Azure Storage to Virtual Machines and Virtual Machine Scale Sets | Microsoft (source 1) |
 
 ## Detection and indicators
 
@@ -123,7 +138,7 @@ There are no indicators of compromise, because Microsoft says there was no compr
 
 > If you see posts claiming hackers broke into Azure Storage, Microsoft's position is "We found no evidence of malicious activity or unauthorized access." We found no credible report that contradicts it (source 1).
 
-> The Final PIR may add detail about the scan and the defect. Treat the Preliminary PIR as Microsoft's current account, not the last word (source 1).
+> Microsoft's updated Post Incident Review of Dec 24, 2026 no longer says a Final PIR will follow. Treat it as Microsoft's current account (source 1).
 
 ## Protect yourself roadmap
 
@@ -170,12 +185,13 @@ It also lands at a hard time for Microsoft's cloud. Ars Technica and GeekWire no
 
 Microsoft's repair list, from the PIR:
 
-- The triggering scan completed, so the conditions are gone (completed).
+- The triggering scan has stopped, so the conditions are gone (completed).
 - New scans, including future runs of this one, roll out progressively from a limited scope (completed).
 - Recovery tooling automation enhanced for broad scenarios (completed).
-- A permanent fix to the Host Agent, deployed with safe deployment practices (estimated completion April 2027).
+- Configuration changes to make the system more resilient while the permanent fix rolls out (estimated completion January 2027).
+- In the longer term, a permanent fix to the Host Agent, deployed with safe deployment practices (estimated completion April 2027).
 
-A Final PIR is due after Microsoft's internal retrospective, generally within 14 days (source 1).
+Microsoft's updated review of Dec 24, 2026 no longer says a Final PIR will follow (source 1).
 
 ## Free tools, trainings, and runbooks
 
@@ -189,7 +205,7 @@ A Final PIR is due after Microsoft's internal retrospective, generally within 14
 
 ### Cited and authoritative
 
-1. [Microsoft Azure, "Preliminary Post Incident Review (PIR) - Azure Storage and dependent services - Failures and unavailability in multiple regions," tracking ID YG6T-SK8 (incident dated Dec 13, 2026)](https://azure.status.microsoft/en-us/status/history/?trackingId=YG6T-SK8). Used for: the impact window, the 26 dependent services, the Host Agent defect, the safety design, the security-scan trigger and its end time, the no-evidence finding, data durability, the response timeline, the repair items and the Final PIR timing.
+1. [Microsoft Azure, "Post Incident Review (PIR) - Azure Storage and dependent services - Failures and unavailability in multiple regions," tracking ID YG6T-SK8 (incident dated Dec 13, 2026; updated review checked Dec 24, 2026, compared with the Preliminary PIR in the Internet Archive copy of Dec 21, 2026)](https://azure.status.microsoft/en-us/status/history/?trackingId=YG6T-SK8). Used for: the impact window, the affected services, the 57 public Azure regions and the 10% per-region limit, the Host Agent defect, the safety design, the security-scan trigger and its end time, the no-evidence finding, data durability, the response timeline, the repair items, and, for the Update Dec 24, 2026, the review's updated status, the scan's exemption from safe deployment practices, the unstable state after the scan, and the January 2027 resilience changes.
 2. [Microsoft, "Microsoft responds to Azure storage outage" (Dec 13, 2026)](https://news.microsoft.com/events/microsoft-responds/2026/live-news/). Used for: Microsoft's public restoration statement.
 3. [The Register, "Microsoft's latest outage is mostly over" (Dec 13, 2026)](https://www.theregister.com/off-prem/2026/12/13/microsofts-latest-outage-is-mostly-over/5316267). Used for: Microsoft's early status wording on the Host Agent (RDAgent), memory corruption and a suspected recent change, the early no-cybersecurity-event finding, and the "Bad update" headline.
 4. [Ars Technica, "A month after declaring 'Code Red,' Microsoft suffers another outage" (Dec 14, 2026)](https://arstechnica.com/gadgets/2026/12/microsoft-cloud-reliability-woes-continue-with-11-hour-azure-outage/). Used for: independent account of the mitigation update, the tooling and permissions delay, and the Nov 12, 2026 Microsoft 365 outage context.
@@ -224,6 +240,7 @@ A Final PIR is due after Microsoft's internal retrospective, generally within 14
 | Date | Change | Reason |
 | --- | --- | --- |
 | Dec 18, 2026 | Page created for long-form IA-075. | Initial publication |
+| Dec 24, 2026 | Added an Update Dec 24, 2026 entry after the timeline for Microsoft's updated Post Incident Review, which replaced the Preliminary PIR. Updated current-state lines that the updated review changed: the review's status and the Final PIR wording, the service count and list (26 services replaced by 20 service-by-service sections; Azure Synapse Analytics added, Azure DevOps, Azure Elastic SAN and Microsoft Fabric no longer listed), the region scope (57 public Azure regions, no more than 10% of Storage nodes in any one region), the opening impact window (now to 11:55 UTC on Dec 14, 2026), and the repair items (new resilience configuration changes, estimated completion January 2027). Source 1 now cites the updated review. | New information, re-verified against Microsoft's updated Post Incident Review on Dec 24, 2026 |
 
 ## About this page
 

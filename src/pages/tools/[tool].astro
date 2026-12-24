@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import { episodesUsingTool, getTools, purposeLabel, type Tool } from '../../lib/library';
+
+export async function getStaticPaths() {
+  return getTools().map((tool) => ({ params: { tool: tool.slug }, props: { tool } }));
+}
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+const episodes = await episodesUsingTool(tool);
+const description = `${tool.name}: ${tool.summary} Official link, Kali tool page, and the Intelligence Adjacent episodes that use it.`;
+---
+
+<Base title={tool.name} description={description}>
+  <p class="kicker"><a href="/tools/">Tools</a></p>
+  <h1>{tool.name}</h1>
+  <p class="lede">{tool.summary}</p>
+  <p class="meta-row"><span class="badge">{purposeLabel(tool.purpose)}</span></p>
+  <ul class="tool-links">
+    <li><a href={tool.official} rel="noopener">Official repo or site</a></li>
+    {tool.kali && <li><a href={tool.kali} rel="noopener">Kali tool page</a></li>}
+  </ul>
+
+  <div class="section-heading section-gap">
+    <h2 id="episodes">Episodes that use {tool.name}</h2>
+  </div>
+  {
+    episodes.length === 0 ? (
+      <p class="empty-state">No episode uses this tool yet. Episodes will be listed here as they publish.</p>
+    ) : (
+      <div class="cards">
+        {episodes.map((episode) => (
+          <EpisodeCard episode={episode} level="h3" />
+        ))}
+      </div>
+    )
+  }
+</Base>

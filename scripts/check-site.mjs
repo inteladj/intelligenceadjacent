@@ -191,6 +191,9 @@ const required = [
   '404.html',
   'rss.xml',
   'podcast/index.html',
+  'topics/index.html',
+  'tools/index.html',
+  'news-archive/index.html',
   'podcast.xml',
   'podcast-cover.jpg',
   'badges/spotify-podcast-badge.svg',
@@ -268,14 +271,37 @@ function publishedEpisodeOrder() {
 
 const episodeOrder = publishedEpisodeOrder();
 
+// Episodes that set format: closed-loop are the new direction; every other episode is news-era.
+function closedLoopSlugs() {
+  const dir = path.join(root, 'src/content/episodes');
+  const set = new Set();
+  if (!fs.existsSync(dir)) return set;
+  for (const name of fs.readdirSync(dir).filter((item) => item.endsWith('.md'))) {
+    const front = read(path.join(dir, name)).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+    const slug = front.match(/^slug:\s*["']?([a-z0-9-]+)/m)?.[1] ?? '';
+    if (/^draft:\s*true\s*$/m.test(front)) continue;
+    if (slug && /^format:\s*["']?closed-loop["']?\s*$/m.test(front)) set.add(slug);
+  }
+  return set;
+}
+const closedLoop = closedLoopSlugs();
+const latestClosedLoop = episodeOrder.find((item) => closedLoop.has(item.slug));
+
 const home = fs.existsSync(path.join(dist, 'index.html')) ? read(path.join(dist, 'index.html')) : '';
-if (!home.includes('tired of the hype')) fail('home page is missing the positioning line');
-if (!home.includes('Security news, minus the hype.')) fail('home page is missing the tagline');
+if (!home.includes('find the root cause, and learn to fix and detect them')) {
+  fail('home page is missing the closing-the-loop promise');
+}
+if (!home.includes('Offensive security, closed loop.')) fail('home page is missing the tagline');
+for (const href of ['/topics/', '/tools/', '/news-archive/']) {
+  if (!home.includes('href="' + href + '"')) fail('home page is missing the link to ' + href);
+}
 if (!home.includes('/wordmark-lockup.svg')) fail('home page is missing the wordmark');
 const latestEpisode = episodeOrder[0];
 if (!latestEpisode) fail('no published episode to check on the home page');
-else if (!home.includes(latestEpisode.slug)) {
-  fail(`home page is missing the latest episode (${latestEpisode.episode || latestEpisode.slug})`);
+else if (latestClosedLoop && !home.includes(latestClosedLoop.slug)) {
+  fail(`home page is missing the latest closing-the-loop episode (${latestClosedLoop.episode || latestClosedLoop.slug})`);
+} else if (!latestClosedLoop && !home.includes('href="/news-archive/"')) {
+  fail('home page is missing the News archive link while there are no closing-the-loop episodes');
 }
 if (home.includes('First episode coming soon.')) fail('home page still shows the empty state');
 
@@ -332,6 +358,36 @@ if (!episodeHtml.includes('class="timeline"')) fail('episode page is missing the
 if (!episodeHtml.includes('Nov 16, 07:51') || !episodeHtml.includes('Nov 16, 22:24')) fail('episode timeline is missing its UTC times');
 if (episodeHtml.includes('<th>Time (UTC)</th>')) fail('episode timeline is still a scrolling table');
 if (!episodeHtml.includes('data-label="Date"')) fail('episode notes tables are missing wrap labels');
+
+// Main navigation: Topics, Tools and News archive are linked; the podcast is de-emphasized and
+// stays reachable from the footer only. The podcast page and feed must still build (checked above).
+const headerOf = (html) => html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '';
+const footerOf = (html) => html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+const homeHeader = headerOf(home);
+for (const href of ['/episodes/', '/topics/', '/tools/', '/news-archive/', '/about/']) {
+  if (!homeHeader.includes('href="' + href + '"')) fail('main navigation is missing the link to ' + href);
+}
+if (homeHeader.includes('href="/podcast/"')) fail('main navigation still links the podcast');
+if (!footerOf(home).includes('href="/podcast/"')) fail('footer is missing the podcast link');
+
+// News archive: lists every published news-era episode, links each at its unchanged /episodes/ URL,
+// and lists no closing-the-loop episode.
+const archive = fs.existsSync(path.join(dist, 'news-archive/index.html'))
+  ? read(path.join(dist, 'news-archive/index.html'))
+  : '';
+const archiveSlugs = new Set([...archive.matchAll(/href="\/episodes\/([a-z0-9-]+)\//g)].map((match) => match[1]));
+for (const item of episodeOrder) {
+  if (closedLoop.has(item.slug)) {
+    if (archiveSlugs.has(item.slug)) fail(`news archive lists the closing-the-loop episode ${item.slug}`);
+  } else if (!archiveSlugs.has(item.slug)) {
+    fail(`news archive is missing the news-era episode ${item.slug}`);
+  }
+}
+
+// Every topic and series hub must build.
+for (const relative of ['topics/web-apps/', 'topics/active-directory/', 'topics/cloud/', 'topics/ai-security/', 'series/kali-tools-closed-loop/']) {
+  if (!fs.existsSync(path.join(dist, relative, 'index.html'))) fail(`missing dist/${relative}index.html`);
+}
 
 const mockBits = ['SSHole', 'sshole-cve-2026-123158', 'CVE-2026-123158'];
 for (const file of builtText) {
@@ -489,7 +545,7 @@ function stripFencesAndComments(body) {
   return body.replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '');
 }
 
-function headingOrderIssues(body, relative) {
+function headingOrderIssues(body, relative, allowClosedLoop = false) {
   const h2 = [...body.matchAll(/^## (.+)$/gm)].map((item) => item[1].trim());
   const requiredSeen = h2.filter((heading) => REQUIRED_H2.includes(heading));
   if (requiredSeen.join('\n') !== REQUIRED_H2.join('\n')) {
@@ -500,6 +556,7 @@ function headingOrderIssues(body, relative) {
   const technical = h2.indexOf('Technical breakdown');
   for (const heading of extras) {
     const index = h2.indexOf(heading);
+    if (allowClosedLoop && CLOSED_LOOP_H2.includes(heading)) continue;
     if (!ALLOWED_IMPACT_H2.includes(heading)) {
       fail(`${relative} has an unexpected heading "## ${heading}"`);
       continue;
@@ -593,8 +650,152 @@ function detectionHtmlIssues(html, relative) {
   }
 }
 
-function checkTightenedNotes(relative, body, html) {
-  headingOrderIssues(body, relative);
+// Closing-the-loop notes pages (front matter format: closed-loop) keep every IA-003 section and add
+// these sections, each in a fixed slot. Pages without that field are never asked for them, so past
+// pages and any news-era page render and pass exactly as before.
+const CLOSED_LOOP_H2 = [
+  'Lab setup outline',
+  'Root cause',
+  'The fix',
+  'Detection content',
+  'Tools used',
+  'AI workflow and prompts',
+];
+// Each new section must sit after one of after and before the before heading in the page's h2 order.
+const CLOSED_LOOP_SLOTS = {
+  'Lab setup outline': { after: ['What happened', ...ALLOWED_IMPACT_H2], before: 'Technical breakdown' },
+  'Root cause': { after: ['Technical breakdown'], before: 'Detection and indicators' },
+  'The fix': { after: ['Root cause'], before: 'Detection and indicators' },
+  'Detection content': { after: ['Detection and indicators'], before: 'Protect yourself roadmap' },
+  'Tools used': { after: ['Free tools, trainings, and runbooks'], before: 'Sources' },
+  'AI workflow and prompts': { after: ['Tools used'], before: 'Sources' },
+};
+const CLOSED_LOOP_H3 = {
+  'Tools used': ['Demo the risk', 'Detect it'],
+  'AI workflow and prompts': ['Where AI helped', 'Where AI was wrong or needed checking', 'Prompts'],
+};
+const TOOL_TABLE_HEADERS = ['Tool', 'Used for', 'Official link', 'Kali tool page'];
+
+function h2List(body) {
+  return [...body.matchAll(/^## (.+)$/gm)].map((item) => item[1].trim());
+}
+
+function closedLoopHeadingIssues(body, relative) {
+  const h2 = h2List(body);
+  const extras = h2.filter((heading) => !REQUIRED_H2.includes(heading) && !ALLOWED_IMPACT_H2.includes(heading));
+  for (const heading of extras) {
+    if (!CLOSED_LOOP_H2.includes(heading)) fail(`${relative} has an unexpected heading "## ${heading}"`);
+  }
+  for (const heading of CLOSED_LOOP_H2) {
+    const count = h2.filter((item) => item === heading).length;
+    if (count === 0) {
+      fail(`${relative} is a closing-the-loop page and is missing "## ${heading}"`);
+      continue;
+    }
+    if (count > 1) fail(`${relative} has "## ${heading}" more than once`);
+    const index = h2.indexOf(heading);
+    const slot = CLOSED_LOOP_SLOTS[heading];
+    const afterIndexes = slot.after.map((item) => h2.lastIndexOf(item)).filter((item) => item !== -1);
+    const before = h2.indexOf(slot.before);
+    if (afterIndexes.length === 0 || before === -1 || index <= Math.max(...afterIndexes) || index >= before) {
+      fail(`${relative} heading "## ${heading}" must sit between "${slot.after[0]}" and "${slot.before}"`);
+    }
+  }
+  const rootCause = h2.indexOf('Root cause');
+  const fix = h2.indexOf('The fix');
+  if (rootCause !== -1 && fix !== -1 && fix < rootCause) {
+    fail(`${relative} heading "## The fix" must come after "## Root cause"`);
+  }
+  const toolsUsed = h2.indexOf('Tools used');
+  const ai = h2.indexOf('AI workflow and prompts');
+  if (toolsUsed !== -1 && ai !== -1 && ai < toolsUsed) {
+    fail(`${relative} heading "## AI workflow and prompts" must come after "## Tools used"`);
+  }
+  for (const [heading, required] of Object.entries(CLOSED_LOOP_H3)) {
+    if (!h2.includes(heading)) continue;
+    const section = sectionBetween(body, `## ${heading}`, (line) => line.startsWith('## '));
+    const h3 = [...section.matchAll(/^### (.+)$/gm)].map((item) => item[1].trim());
+    for (const sub of required) {
+      if (!h3.includes(sub)) fail(`${relative} is missing "### ${sub}" under "## ${heading}"`);
+    }
+  }
+  for (const heading of CLOSED_LOOP_H2) {
+    if (!h2.includes(heading)) continue;
+    const section = sectionBetween(body, `## ${heading}`, (line) => line.startsWith('## '));
+    if (section.replace(/^### .+$/gm, '').trim().length < 20) fail(`${relative} section "## ${heading}" is empty`);
+  }
+}
+
+let toolSlugCache = null;
+function knownToolSlugs() {
+  if (toolSlugCache) return toolSlugCache;
+  toolSlugCache = new Set();
+  const file = path.join(root, 'src/data/tools.json');
+  if (fs.existsSync(file)) {
+    try {
+      for (const tool of JSON.parse(read(file)).tools ?? []) toolSlugCache.add(tool.slug);
+    } catch {
+      fail('src/data/tools.json is not valid JSON');
+    }
+  }
+  return toolSlugCache;
+}
+
+function frontList(front, field) {
+  const inline = front.match(new RegExp(`^${field}:\\s*\\[([^\\]]*)\\]\\s*$`, 'm'));
+  if (inline) {
+    return inline[1].split(',').map((item) => item.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+  }
+  const block = front.match(new RegExp(`^${field}:\\s*\\n((?:\\s+-\\s+.*\\n?)+)`, 'm'));
+  if (!block) return [];
+  return block[1].split('\n').map((line) => line.replace(/^\s+-\s+/, '').trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+}
+
+function toolLinkIssues(body, front, relative, draft = false) {
+  const section = sectionBetween(body, '## Tools used', (line) => line.startsWith('## '));
+  if (section) {
+    const tables = markdownTables(section);
+    if (tables.length === 0) {
+      fail(`${relative} Tools used needs a table with headers "${TOOL_TABLE_HEADERS.join(' | ')}"`);
+    }
+    for (const table of tables) {
+      if (table.headers.join('|') !== TOOL_TABLE_HEADERS.join('|')) {
+        fail(`${relative} Tools used table headers must be "${TOOL_TABLE_HEADERS.join(' | ')}" (found "${table.headers.join(' | ')}")`);
+      }
+    }
+    const links = [...section.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((match) => match[1]);
+    if (!links.some((link) => !/^https:\/\/(www\.)?kali\.org\//.test(link))) {
+      fail(`${relative} Tools used must link at least one official repo or project site`);
+    }
+    for (const link of links) {
+      if (/kali\.org/.test(link) && !/^https:\/\/www\.kali\.org\/tools\//.test(link)) {
+        fail(`${relative} Tools used links a Kali page that is not under https://www.kali.org/tools/ (${link})`);
+      }
+    }
+  }
+  const known = knownToolSlugs();
+  const listed = frontList(front, 'tools');
+  for (const slug of listed) {
+    if (!known.has(slug)) fail(`${relative} front matter lists unknown tool "${slug}" (add it to src/data/tools.json)`);
+  }
+  // A scaffolded draft may still have an empty tools list; published pages must list their tools.
+  if (listed.length === 0 && !draft) fail(`${relative} is a closing-the-loop page and lists no tools in front matter`);
+}
+
+function hubFieldIssues(front, relative) {
+  const hubsFile = path.join(root, 'src/data/hubs.ts');
+  if (!fs.existsSync(hubsFile)) return;
+  const hubSource = read(hubsFile);
+  const known = new Set([...hubSource.matchAll(/slug:\s*'([a-z0-9-]+)'/g)].map((match) => match[1]));
+  for (const field of ['topics', 'series']) {
+    for (const slug of frontList(front, field)) {
+      if (!known.has(slug)) fail(`${relative} front matter lists unknown ${field} slug "${slug}" (see src/data/hubs.ts)`);
+    }
+  }
+}
+
+function checkTightenedNotes(relative, body, html, allowClosedLoop = false) {
+  headingOrderIssues(body, relative, allowClosedLoop);
   timelineCellIssues(body, relative);
   detectionFenceIssues(body, relative);
   proseArrowIssues(body, relative);
@@ -672,7 +873,9 @@ function checkEpisodeMarkdown(file, text) {
 
   const slugMatch = front.match(/^slug:\s*["']?([a-z0-9-]+)/m);
   const youtubeEmpty = /^youtube:\s*(""|''|$)/m.test(front) || !/^youtube:\s*/m.test(front);
-  return { slug: slugMatch ? slugMatch[1] : '', youtubeEmpty };
+  const closedLoopPage = /^format:\s*["']?closed-loop["']?\s*$/m.test(front);
+  const draft = /^draft:\s*true\s*$/m.test(front);
+  return { slug: slugMatch ? slugMatch[1] : '', youtubeEmpty, closedLoop: closedLoopPage, draft };
 }
 
 const episodeFiles = fs.existsSync(episodesDir)
@@ -701,7 +904,18 @@ for (const file of episodeFiles) {
   }
   if (!LEGACY_NOTES_SLUGS.has(info.slug)) {
     const body = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
-    checkTightenedNotes(path.relative(root, file), body, html);
+    checkTightenedNotes(path.relative(root, file), body, html, info.closedLoop);
+  }
+  const front = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+  const relative = path.relative(root, file);
+  hubFieldIssues(front, relative);
+  if (info.closedLoop) {
+    const body = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+    closedLoopHeadingIssues(body, relative);
+    toolLinkIssues(body, front, relative, info.draft);
+    if (html && !info.draft && !html.includes('class="episode-library"')) {
+      fail(`dist/episodes/${info.slug}/index.html is missing the topics and tools links for a closing-the-loop episode`);
+    }
   }
 }
 

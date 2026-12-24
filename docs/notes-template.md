@@ -56,6 +56,32 @@ If the story needs an inventory but is not a data take (for example a vulnerabil
 
 If there is nothing concrete to inventory, omit the impact section and go straight from What happened to Technical breakdown. Do not place an impact heading anywhere else, and do not invent a third heading for this slot.
 
+## Closing-the-loop notes pages
+
+From the channel's closing-the-loop direction, a long-form notes page can opt in with front matter `format: closed-loop`. Start one from `episode-template-closed-loop.md`, or run `npm run new:episode -- --slug <slug> --episode IA-000 --title "Episode title" --closed-loop`.
+
+A closing-the-loop page keeps every section, component and rule above, in the same order. It adds six sections, each in a fixed slot:
+
+| New section | Slot | What it holds |
+| --- | --- | --- |
+| `## Lab setup outline` | After What happened (and the impact section, if there is one), before Technical breakdown | The practice environment, so viewers can rebuild it on lab or owned targets only |
+| `## Root cause` | After Technical breakdown, before Detection and indicators | The code, configuration, design or process flaw, cited to the advisory, CVE, commit or post-mortem |
+| `## The fix` | After Root cause, before Detection and indicators | The patch, configuration or design fix, and why it removes the root cause |
+| `## Detection content` | After Detection and indicators, before Protect yourself roadmap | Sigma, YARA, Suricata, Zeek or vendor detection content, linked to official sources |
+| `## Tools used` | After Free tools, trainings, and runbooks, before Sources | `### Demo the risk` and `### Detect it`, each with a table headed `Tool`, `Used for`, `Official link`, `Kali tool page` |
+| `## AI workflow and prompts` | After Tools used, before Sources | `### Where AI helped`, `### Where AI was wrong or needed checking`, and `### Prompts` |
+
+Tool links go to the official repo or project site, plus the Kali tool page (`https://www.kali.org/tools/...`) when the tool is packaged in Kali. Never link mirrors.
+
+Optional front matter for these pages:
+
+- `tools`: tool slugs from `src/data/tools.json`. Each listed tool's page links this episode. Required (not empty) once the page is published.
+- `topics` and `series`: hub slugs from `src/data/hubs.ts`. A hub also picks up episodes whose tags match its tag list.
+
+`npm run check:site` applies these rules only to pages with `format: closed-loop`. It checks that the six sections exist, are in their slots, and are not empty; that Tools used and AI workflow and prompts have their subheadings; that the Tools used tables use the headers above and link at least one official source; that Kali links sit under `https://www.kali.org/tools/`; and that `tools`, `topics` and `series` name known slugs. A page without `format: closed-loop` is checked exactly as before, and a closing-the-loop heading on such a page still fails as unexpected.
+
+Pages without `format: closed-loop` are news-era episodes. They are listed in the News archive at `/news-archive/` and keep their `/episodes/<slug>/` URLs. Past episode pages are not backfilled or edited.
+
 ## Timeline rules
 
 Write times in UTC only, but do not put the letters `UTC` in the time cell. The column header already says Time (UTC).

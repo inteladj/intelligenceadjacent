@@ -6,9 +6,11 @@ export const site = {
   name: 'Intelligence Adjacent',
   url: 'https://intelligenceadjacent.com',
   email: 'hello@intelligenceadjacent.com',
-  tagline: 'Security news, minus the hype.',
+  tagline: 'Offensive security, closed loop.',
+  promise:
+    'See how real attacks work, find the root cause, and learn to fix and detect them, with AI and open-source tools doing the heavy lifting.',
   description:
-    "Security news, explained by someone who's tired of the hype. What happened, whether it matters to you, and exactly what to do about it.",
+    'See how real attacks work, find the root cause, and learn to fix and detect them, with AI and open-source tools doing the heavy lifting.',
   youtube: 'https://www.youtube.com/@intelligenceadjacent',
   x: 'https://x.com/inteladj',
   xLabel: 'X (@inteladj)',

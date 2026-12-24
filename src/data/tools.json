@@ -1,0 +1,179 @@
+{
+  "catalog": "https://www.kali.org/tools/",
+  "tools": [
+    {
+      "slug": "nmap",
+      "name": "Nmap",
+      "purpose": "demo",
+      "summary": "Network mapper used to find hosts, open ports and exposed services.",
+      "official": "https://nmap.org/",
+      "kali": "https://www.kali.org/tools/nmap/"
+    },
+    {
+      "slug": "ffuf",
+      "name": "ffuf",
+      "purpose": "demo",
+      "summary": "Fast web fuzzer used to find hidden pages, files and parameters.",
+      "official": "https://github.com/ffuf/ffuf",
+      "kali": "https://www.kali.org/tools/ffuf/"
+    },
+    {
+      "slug": "gobuster",
+      "name": "Gobuster",
+      "purpose": "demo",
+      "summary": "Directory, DNS and virtual-host brute forcer used in web reconnaissance.",
+      "official": "https://github.com/OJ/gobuster",
+      "kali": "https://www.kali.org/tools/gobuster/"
+    },
+    {
+      "slug": "nuclei",
+      "name": "Nuclei",
+      "purpose": "both",
+      "summary": "Template-based scanner that checks for known vulnerabilities.",
+      "official": "https://github.com/projectdiscovery/nuclei",
+      "kali": "https://www.kali.org/tools/nuclei/"
+    },
+    {
+      "slug": "metasploit-framework",
+      "name": "Metasploit Framework",
+      "purpose": "demo",
+      "summary": "Exploitation framework, used only against lab targets.",
+      "official": "https://github.com/rapid7/metasploit-framework",
+      "kali": "https://www.kali.org/tools/metasploit-framework/"
+    },
+    {
+      "slug": "burp-suite",
+      "name": "Burp Suite Community",
+      "purpose": "demo",
+      "summary": "Web testing proxy for inspecting and replaying HTTP requests.",
+      "official": "https://portswigger.net/burp/communitydownload",
+      "kali": "https://www.kali.org/tools/burpsuite/"
+    },
+    {
+      "slug": "impacket",
+      "name": "Impacket",
+      "purpose": "demo",
+      "summary": "Python classes for working with Windows and Active Directory network protocols.",
+      "official": "https://github.com/fortra/impacket",
+      "kali": "https://www.kali.org/tools/impacket/"
+    },
+    {
+      "slug": "bloodhound",
+      "name": "BloodHound",
+      "purpose": "demo",
+      "summary": "Maps attack paths through Active Directory permissions and sessions.",
+      "official": "https://github.com/SpecterOps/BloodHound",
+      "kali": "https://www.kali.org/tools/bloodhound/"
+    },
+    {
+      "slug": "sqlmap",
+      "name": "sqlmap",
+      "purpose": "demo",
+      "summary": "Automates detection and testing of SQL injection flaws, lab only.",
+      "official": "https://github.com/sqlmapproject/sqlmap",
+      "kali": "https://www.kali.org/tools/sqlmap/"
+    },
+    {
+      "slug": "responder",
+      "name": "Responder",
+      "purpose": "demo",
+      "summary": "Answers LLMNR, NBT-NS and MDNS queries, used to show name-resolution poisoning and relay risk.",
+      "official": "https://github.com/lgandx/Responder",
+      "kali": "https://www.kali.org/tools/responder/"
+    },
+    {
+      "slug": "atomic-red-team",
+      "name": "Atomic Red Team",
+      "purpose": "demo",
+      "summary": "Library of small, mapped tests that simulate attacker techniques.",
+      "official": "https://github.com/redcanaryco/atomic-red-team"
+    },
+    {
+      "slug": "ghidra",
+      "name": "Ghidra",
+      "purpose": "both",
+      "summary": "Reverse-engineering suite for analyzing binaries.",
+      "official": "https://github.com/NationalSecurityAgency/ghidra",
+      "kali": "https://www.kali.org/tools/ghidra/"
+    },
+    {
+      "slug": "garak",
+      "name": "garak",
+      "purpose": "demo",
+      "summary": "Vulnerability scanner for large language models, including prompt injection.",
+      "official": "https://github.com/NVIDIA/garak"
+    },
+    {
+      "slug": "sigma",
+      "name": "Sigma",
+      "purpose": "detect",
+      "summary": "Generic signature format for log-based detection rules.",
+      "official": "https://github.com/SigmaHQ/sigma"
+    },
+    {
+      "slug": "yara",
+      "name": "YARA",
+      "purpose": "detect",
+      "summary": "Pattern-matching tool for identifying malware and suspicious files.",
+      "official": "https://github.com/VirusTotal/yara",
+      "kali": "https://www.kali.org/tools/yara/"
+    },
+    {
+      "slug": "zeek",
+      "name": "Zeek",
+      "purpose": "detect",
+      "summary": "Network security monitor that turns traffic into structured logs.",
+      "official": "https://github.com/zeek/zeek"
+    },
+    {
+      "slug": "suricata",
+      "name": "Suricata",
+      "purpose": "detect",
+      "summary": "Network threat detection engine for intrusion detection and prevention.",
+      "official": "https://suricata.io/"
+    },
+    {
+      "slug": "velociraptor",
+      "name": "Velociraptor",
+      "purpose": "detect",
+      "summary": "Endpoint visibility and investigation tool.",
+      "official": "https://github.com/velocidex/velociraptor"
+    },
+    {
+      "slug": "osquery",
+      "name": "osquery",
+      "purpose": "detect",
+      "summary": "Lets you query the operating system with SQL for monitoring and investigation.",
+      "official": "https://github.com/osquery/osquery"
+    },
+    {
+      "slug": "wazuh",
+      "name": "Wazuh",
+      "purpose": "detect",
+      "summary": "Open-source security monitoring platform.",
+      "official": "https://wazuh.com/"
+    },
+    {
+      "slug": "hayabusa",
+      "name": "Hayabusa",
+      "purpose": "detect",
+      "summary": "Fast Windows event log hunting and timeline tool.",
+      "official": "https://github.com/Yamato-Security/hayabusa"
+    },
+    {
+      "slug": "osv-scanner",
+      "name": "OSV-Scanner",
+      "purpose": "detect",
+      "summary": "Finds known vulnerabilities in project dependencies using the OSV database.",
+      "official": "https://github.com/google/osv-scanner"
+    },
+    {
+      "slug": "gitleaks",
+      "name": "Gitleaks",
+      "purpose": "detect",
+      "summary": "Scans git repositories and files for leaked secrets.",
+      "official": "https://github.com/gitleaks/gitleaks",
+      "kali": "https://www.kali.org/tools/gitleaks/"
+    }
+  ]
+}

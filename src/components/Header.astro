@@ -4,6 +4,9 @@ import { site } from '../config';
 const path = Astro.url.pathname;
 const links = [
   { href: '/episodes/', label: 'Episodes' },
+  { href: '/topics/', label: 'Topics' },
+  { href: '/tools/', label: 'Tools' },
+  { href: '/news-archive/', label: 'News archive' },
   { href: '/about/', label: 'About' },
   { href: '/support/', label: 'Support' },
   { href: '/corrections/', label: 'Corrections' },
@@ -11,6 +14,8 @@ const links = [
 
 function isCurrent(href: string): boolean {
   if (href === '/episodes/') return path.startsWith('/episodes');
+  if (href === '/topics/') return path.startsWith('/topics') || path.startsWith('/series');
+  if (href === '/tools/') return path.startsWith('/tools');
   return path === href;
 }
 ---

@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import { getNewsArchiveEpisodes } from '../../lib/library';
+
+const episodes = await getNewsArchiveEpisodes();
+const description =
+  'News episodes from before the channel moved to offensive security that closes the loop. Every notes page keeps its original link and content.';
+---
+
+<Base title="News archive" description={description}>
+  <p class="kicker">Archive</p>
+  <h1>News archive</h1>
+  <p class="lede">{description}</p>
+  <p>
+    These pages are kept as published, including their dated updates and corrections. Newer episodes
+    are listed under <a href="/episodes/">Episodes</a> and by <a href="/topics/">topic</a>.
+  </p>
+  {
+    episodes.length > 0 && (
+      <p class="filter-count">{episodes.length === 1 ? '1 episode' : `${episodes.length} episodes`}</p>
+    )
+  }
+  {
+    episodes.length === 0 ? (
+      <p class="empty-state">No news-era episodes.</p>
+    ) : (
+      <div class="cards">
+        {episodes.map((episode) => (
+          <EpisodeCard episode={episode} />
+        ))}
+      </div>
+    )
+  }
+</Base>

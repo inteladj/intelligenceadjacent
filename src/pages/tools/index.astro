@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { episodesUsingTool, getTools, kaliCatalog, purposeLabel, toolPath } from '../../lib/library';
+
+const tools = await Promise.all(
+  getTools().map(async (tool) => ({ tool, count: (await episodesUsingTool(tool)).length })),
+);
+const groups = [
+  { id: 'demo', title: 'Tools to show the risk in a lab', items: tools.filter(({ tool }) => tool.purpose !== 'detect') },
+  { id: 'detect', title: 'Tools to detect it', items: tools.filter(({ tool }) => tool.purpose === 'detect') },
+];
+const description =
+  'Open-source tools used in Intelligence Adjacent episodes to show a risk in a lab and to detect it, with each tool\'s official link, Kali tool page, and the episodes that use it.';
+---
+
+<Base title="Tools" description={description}>
+  <p class="kicker">Open-source tools</p>
+  <h1>Tools</h1>
+  <p class="lede">{description}</p>
+  <p>
+    Links go to each tool's official repo or project site, plus its page in the{' '}
+    <a href={kaliCatalog}>Kali Tools listing</a> when the tool is packaged in Kali. Use offensive tools
+    only in a lab or on systems you own or are authorized to test.
+  </p>
+  {
+    groups.map((group) => (
+      <>
+        <div class="section-heading section-gap">
+          <h2 id={group.id}>{group.title}</h2>
+        </div>
+        <div class="cards">
+          {group.items.map(({ tool, count }) => (
+            <article class="card hub-card">
+              <p class="card-meta">
+                <span>{purposeLabel(tool.purpose)}</span>
+                <span>{count === 1 ? '1 episode' : `${count} episodes`}</span>
+              </p>
+              <h3>
+                <a href={toolPath(tool)}>{tool.name}</a>
+              </h3>
+              <p>{tool.summary}</p>
+            </article>
+          ))}
+        </div>
+      </>
+    ))
+  }
+</Base>

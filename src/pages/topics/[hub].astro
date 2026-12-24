@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import { episodesInHub, getHubs, isClosedLoop, type Hub } from '../../lib/library';
+
+export async function getStaticPaths() {
+  return getHubs('topic').map((hub) => ({ params: { hub: hub.slug }, props: { hub } }));
+}
+
+interface Props {
+  hub: Hub;
+}
+
+const { hub } = Astro.props;
+const episodes = await episodesInHub(hub);
+const current = episodes.filter(isClosedLoop).length;
+---
+
+<Base title={hub.title} description={hub.summary}>
+  <p class="kicker"><a href="/topics/">Topic</a></p>
+  <h1>{hub.title}</h1>
+  <p class="lede">{hub.summary}</p>
+  <p class="filter-count">
+    {episodes.length === 1 ? '1 episode' : `${episodes.length} episodes`}
+    {episodes.length > 0 && current < episodes.length && ' (including news-era episodes)'}
+  </p>
+  {
+    episodes.length === 0 ? (
+      <p class="empty-state">No episodes in this topic yet. New episodes will be listed here as they publish.</p>
+    ) : (
+      <div class="cards">
+        {episodes.map((episode) => (
+          <EpisodeCard episode={episode} />
+        ))}
+      </div>
+    )
+  }
+  <p class="section-gap"><a href="/topics/">All topics and series</a></p>
+</Base>

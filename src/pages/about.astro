@@ -3,30 +3,57 @@ import Base from '../layouts/Base.astro';
 import { site } from '../config';
 
 const description =
-  'Intelligence Adjacent is an anonymous explainer channel. Primary sources, practical steps, public corrections, and disclosed AI assistance.';
+  'Intelligence Adjacent shows how real attacks work, finds the root cause, and explains the fix and detection, with AI and open-source tools. Anonymous, with public corrections.';
 ---
 
 <Base title="About" description={description}>
   <p class="kicker">The channel</p>
   <h1>About</h1>
   <div class="prose narrow">
+    <p>{site.promise}</p>
     <p>
-      Intelligence Adjacent explains AI, security, and tech news from the sources: what happened, what is
-      confirmed and what is only claimed, and the steps that protect you, from one laptop to a whole company.
+      Intelligence Adjacent covers offensive security that closes the loop. Each episode starts from a
+      real, well-documented attack or technique, follows it to the root cause, and finishes with the fix
+      and how to detect it. AI is used as a force multiplier at every step, and the established
+      open-source tools are named and linked, because that knowledge is already public and leaving it
+      out would not help anyone.
+    </p>
+    <p>
       It is made by one anonymous person with AI assistance. You do not get their name, face, location, or
       employer. The notes have to stand on the sources.
     </p>
-    <h2>What an episode is</h2>
+    <h2>How an episode closes the loop</h2>
+    <ol>
+      <li><strong>The attack.</strong> The moment the attack succeeds in a lab, and the question the episode answers.</li>
+      <li><strong>Why it worked.</strong> The attack chain: what the attacker reached, what trust was misplaced, and the impact.</li>
+      <li><strong>Root cause.</strong> The code, configuration, design or process flaw that made the attack possible, citing the advisory, CVE or write-up.</li>
+      <li><strong>The fix.</strong> The patch, configuration change or design fix, and why it removes the root cause rather than the symptom.</li>
+      <li><strong>How to detect it.</strong> What the attack looks like in logs or network traffic, with official detection content and tools.</li>
+      <li><strong>Tools used.</strong> The open-source tools used to show the risk in a lab and to detect it, linked to official repos, project sites and <a href="https://www.kali.org/tools/">Kali tool pages</a>.</li>
+      <li><strong>How AI sped it up.</strong> Where AI helped at each step, and where it got things wrong and needed checking.</li>
+    </ol>
     <p>
-      A video, and a page that goes further than the video. What happened. Whether it matters to you.
-      The steps to protect yourself. Extra tips and instructions that did not fit on screen. Every source,
-      and what it was used for.
+      Demonstrations run only in labs and on systems the channel controls. The site links official tools
+      and explains what they do; it does not host exploit code.
+    </p>
+    <h2>Companion notes</h2>
+    <p>
+      Every long-form episode has a notes page that goes further than the video. For closing-the-loop
+      episodes it holds the lab setup outline, the root-cause write-up, the fix, detection content, the
+      tools used with their official and Kali links, the AI workflow and prompts, every source, and a
+      dated corrections log. You can browse episodes by <a href="/topics/">topic or series</a>, or see
+      which episodes use each tool on the <a href="/tools/">Tools</a> page.
+    </p>
+    <h2>Earlier news episodes</h2>
+    <p>
+      Before this direction, the channel explained AI, security and tech news. Those episodes and their
+      notes pages are still available, unchanged, in the <a href="/news-archive/">News archive</a>.
     </p>
     <h2>How the work is done</h2>
     <ul>
-      <li>Primary sources first: vendor advisories, NVD, CISA, commit history, and the researcher's own write-up when there is one.</li>
+      <li>Primary sources first: vendor advisories, NVD, CISA, commit history, post-mortems, official tool documentation, and the researcher's own write-up when there is one.</li>
       <li>Show the work. If a number is on the page, the source for that number is on the page.</li>
-      <li>Other people's blogs and detection rules are labeled as research and inspiration, not as the record.</li>
+      <li>Tool links go to the official repo, project site or Kali tool page, never to mirrors.</li>
       <li>Each claim is labeled confirmed, reported, or claimed. Unconfirmed stays unconfirmed.</li>
     </ul>
     <h2>Corrections</h2>
@@ -37,9 +64,9 @@ const description =
     </p>
     <h2>AI assistance</h2>
     <p>
-      AI helps find sources, line up timelines, and check claims against the primary records. A human
-      reviews every claim, every link, and every recommendation before publication. The narration in the
-      videos is AI-generated, and every video is labeled as altered or synthetic content on YouTube.
+      AI helps find sources, analyze code and attack chains, draft detections, and check claims against
+      the primary records. A human reviews every claim, every link, and every recommendation before
+      publication. The narration in the videos is AI-generated, and every video is labeled as altered or synthetic content on YouTube.
     </p>
     <p>It is a channel and the notes that go with the videos. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
   </div>

@@ -2,12 +2,15 @@
 /**
  * Scaffold a new notes page from episode-template.md.
  * Usage: npm run new:episode -- --slug my-slug --episode IA-000 --title "Episode title"
+ * Add --closed-loop to start from episode-template-closed-loop.md (the IA-003 outline plus the
+ * closing-the-loop sections) instead of episode-template.md.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
-const templatePath = path.join(root, 'episode-template.md');
+const closedLoop = process.argv.includes('--closed-loop');
+const templatePath = path.join(root, closedLoop ? 'episode-template-closed-loop.md' : 'episode-template.md');
 const episodesDir = path.join(root, 'src/content/episodes');
 
 function arg(name, fallback = '') {
@@ -26,7 +29,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
   console.error(
-    'Usage: npm run new:episode -- --slug my-slug [--episode IA-000] [--title "Episode title"]',
+    'Usage: npm run new:episode -- --slug my-slug [--episode IA-000] [--title "Episode title"] [--closed-loop]',
   );
   console.error('The slug must be lowercase letters, numbers, and hyphens.');
   process.exit(1);

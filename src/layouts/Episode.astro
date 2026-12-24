@@ -3,6 +3,7 @@ import type { Episode } from '../lib/episodes';
 import Base from './Base.astro';
 import { site } from '../config';
 import { episodePath, formatDate, isoDate, readingMinutes, statusClass, youtubeHref } from '../lib/format';
+import { hubPath, hubsForEpisode, toolPath, toolsForEpisode } from '../lib/library';
 
 interface Heading {
   depth: number;
@@ -20,6 +21,11 @@ const data = episode.data;
 const toc = headings.filter((heading) => heading.depth === 2);
 const video = youtubeHref(data.youtube);
 const minutes = readingMinutes(episode.body);
+// Only closing-the-loop episodes (format: closed-loop) get the topic, series and tool links,
+// so news-era episode pages render exactly as before apart from the shared site header and footer.
+const closedLoop = data.format === 'closed-loop';
+const libraryHubs = closedLoop ? await hubsForEpisode(episode) : [];
+const libraryTools = closedLoop ? toolsForEpisode(episode) : [];
 const showUpdated = data.updated && data.updated.getTime() !== data.date.getTime();
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -90,6 +96,34 @@ const jsonLd = {
               <a class="tag" href={`/episodes/#${tag}`}>{tag}</a>
             ))}
           </p>
+        )
+      }
+      {
+        (libraryHubs.length > 0 || libraryTools.length > 0) && (
+          <div class="episode-library">
+            {libraryHubs.length > 0 && (
+              <p>
+                <span class="episode-library-label">Topics and series: </span>
+                {libraryHubs.map((hub, index) => (
+                  <>
+                    {index > 0 && ', '}
+                    <a href={hubPath(hub)}>{hub.title}</a>
+                  </>
+                ))}
+              </p>
+            )}
+            {libraryTools.length > 0 && (
+              <p>
+                <span class="episode-library-label">Tools used: </span>
+                {libraryTools.map((tool, index) => (
+                  <>
+                    {index > 0 && ', '}
+                    <a href={toolPath(tool)}>{tool.name}</a>
+                  </>
+                ))}
+              </p>
+            )}
+          </div>
         )
       }
     </header>

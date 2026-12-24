@@ -1,0 +1,24 @@
+---
+import type { Hub } from '../data/hubs';
+import { episodesInHub, hubPath } from '../lib/library';
+
+interface Props {
+  hub: Hub;
+  level?: 'h2' | 'h3';
+}
+
+const { hub, level = 'h3' } = Astro.props;
+const Title = level;
+const count = (await episodesInHub(hub)).length;
+---
+
+<article class="card hub-card">
+  <p class="card-meta">
+    <span>{hub.kind === 'series' ? 'Series' : 'Topic'}</span>
+    <span>{count === 1 ? '1 episode' : `${count} episodes`}</span>
+  </p>
+  <Title>
+    <a href={hubPath(hub)}>{hub.title}</a>
+  </Title>
+  <p>{hub.summary}</p>
+</article>

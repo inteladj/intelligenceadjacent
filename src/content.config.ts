@@ -30,6 +30,13 @@ const episodes = defineCollection({
     episode: z.string().optional(),
     updated: z.coerce.date().optional(),
     pillar: z.string().optional(),
+    // Closing-the-loop episodes set `format: closed-loop`. Episodes without it are news-era
+    // episodes and are listed in the News archive. Past pages are never edited to add it.
+    format: z.literal('closed-loop').optional(),
+    // Optional hub and series slugs (see src/data/hubs.ts) and tool slugs (see src/data/tools.json).
+    topics: z.array(slug).default([]),
+    series: z.array(slug).default([]),
+    tools: z.array(slug).default([]),
     draft: z.boolean().default(false),
     corrections: z
       .array(

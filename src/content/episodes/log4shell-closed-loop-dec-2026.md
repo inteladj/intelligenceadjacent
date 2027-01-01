@@ -4,7 +4,7 @@ date: 2026-12-24
 updated: 2026-12-24
 slug: log4shell-closed-loop-dec-2026
 summary: "A closed-loop breakdown of Log4Shell (CVE-2021-44228, CVE-2021-45046, and CVE-2021-45105): how attacker-controlled log text triggered outbound JNDI lookups, why the lookup feature collapsed a core trust boundary, why it took Log4j 2.15.0, 2.16.0, and 2.17.0 to close the attack surface, and how defenders detect and validate the risk in an isolated lab using Log4Shell-specific open-source tools."
-youtube: ""
+youtube: "https://youtu.be/jOmePtjcjuQ"
 tags:
   - log4shell
   - log4j
